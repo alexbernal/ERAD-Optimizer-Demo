@@ -1,0 +1,65 @@
+{
+  "profile_id": "dell_poweredge_r760xa_2xl40s",
+  "vendor": "Dell",
+  "model": "PowerEdge R760xa",
+  "category": "gpu_inference",
+  "form_factor": "2U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 2,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 1500,
+    "idle_power_watts": 250,
+    "typical_power_watts": 1000,
+    "max_power_watts": 1700
+  },
+  "memory": {
+    "max_gb": 4096,
+    "type": "DDR5",
+    "channels": 16
+  },
+  "gpu": {
+    "count": 2,
+    "model": "L40S",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 48,
+    "tdp_per_gpu_watts": 350
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Dell iDRAC",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": false
+    }
+  },
+  "common_use_cases": [
+    "Inference",
+    "Generative AI",
+    "Video transcoding"
+  ],
+  "market_prevalence": "high"
+}

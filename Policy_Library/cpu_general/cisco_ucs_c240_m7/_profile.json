@@ -1,0 +1,56 @@
+{
+  "profile_id": "cisco_ucs_c240_m7",
+  "vendor": "Cisco",
+  "model": "UCS C240 M7",
+  "category": "cpu_general",
+  "form_factor": "2U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 2,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 700,
+    "idle_power_watts": 160,
+    "typical_power_watts": 420,
+    "max_power_watts": 850
+  },
+  "memory": {
+    "max_gb": 8192,
+    "type": "DDR5",
+    "channels": 16
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C3",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Cisco IMC"
+  },
+  "common_use_cases": [
+    "Unified computing",
+    "Virtualization",
+    "Enterprise"
+  ],
+  "market_prevalence": "high"
+}

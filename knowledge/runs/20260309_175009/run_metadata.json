@@ -1,0 +1,358 @@
+{
+  "run_id": "20260309_175009",
+  "started_at": "2026-03-09T17:50:09.844217",
+  "sections": {
+    "C04_raw_metrics": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C04_raw_metrics.parquet",
+      "rows": 1000,
+      "columns": [
+        "ts",
+        "host",
+        "machine_id",
+        "uptime_sec",
+        "cpu_percent",
+        "load1",
+        "load5",
+        "load15",
+        "mem_total_bytes",
+        "mem_used_bytes",
+        "mem_available_bytes",
+        "mem_percent",
+        "swap_total_bytes",
+        "swap_used_bytes",
+        "swap_percent",
+        "disk_root_percent",
+        "disk_read_bps",
+        "disk_write_bps",
+        "net_recv_bps",
+        "net_send_bps",
+        "gpu_count",
+        "gpu_util_avg",
+        "gpu_mem_used_avg",
+        "gpu_temp_avg",
+        "gpu_power_avg",
+        "gpu_power_total",
+        "total_power_watts",
+        "_state",
+        "_hour",
+        "_is_weekend"
+      ],
+      "saved_at": "2026-03-09T17:50:23.579556",
+      "scores": {
+        "records": 1000,
+        "hosts": 4,
+        "null_pct": 0.0,
+        "days": 30
+      }
+    },
+    "S0_raw_data": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/S0_raw_data.parquet",
+      "rows": 1000,
+      "columns": [
+        "ts",
+        "host",
+        "machine_id",
+        "uptime_sec",
+        "cpu_percent",
+        "load1",
+        "load5",
+        "load15",
+        "mem_total_bytes",
+        "mem_used_bytes",
+        "mem_available_bytes",
+        "mem_percent",
+        "swap_total_bytes",
+        "swap_used_bytes",
+        "swap_percent",
+        "disk_root_percent",
+        "disk_read_bps",
+        "disk_write_bps",
+        "net_recv_bps",
+        "net_send_bps",
+        "gpu_count",
+        "gpu_util_avg",
+        "gpu_mem_used_avg",
+        "gpu_temp_avg",
+        "gpu_power_avg",
+        "gpu_power_total",
+        "total_power_watts",
+        "_state",
+        "_hour",
+        "_is_weekend"
+      ],
+      "saved_at": "2026-03-09T17:50:26.041644",
+      "scores": {
+        "raw_records": 1000,
+        "unique_hosts": 4,
+        "null_pct": 0.0,
+        "date_range_days": 30
+      }
+    },
+    "C06_exploration_summary": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C06_exploration_summary.parquet",
+      "rows": 1,
+      "columns": [
+        "total_records",
+        "unique_hosts",
+        "date_range",
+        "duration_days"
+      ],
+      "saved_at": "2026-03-09T17:50:32.821739",
+      "scores": {
+        "total_records": 1000,
+        "unique_hosts": 4
+      }
+    },
+    "C09_feature_matrix": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C09_feature_matrix.parquet",
+      "rows": 1000,
+      "columns": [
+        "ts",
+        "host",
+        "machine_id",
+        "uptime_sec",
+        "cpu_percent",
+        "load1",
+        "load5",
+        "load15",
+        "mem_total_bytes",
+        "mem_used_bytes",
+        "mem_available_bytes",
+        "mem_percent",
+        "swap_total_bytes",
+        "swap_used_bytes",
+        "swap_percent",
+        "disk_root_percent",
+        "disk_read_bps",
+        "disk_write_bps",
+        "net_recv_bps",
+        "net_send_bps",
+        "gpu_count",
+        "gpu_util_avg",
+        "gpu_mem_used_avg",
+        "gpu_temp_avg",
+        "gpu_power_avg",
+        "gpu_power_total",
+        "total_power_watts",
+        "_state",
+        "_hour",
+        "_is_weekend"
+      ],
+      "saved_at": "2026-03-09T17:50:42.197597",
+      "scores": {
+        "rows": 1000,
+        "features": 4,
+        "null_rows_dropped": 0
+      }
+    },
+    "C10_scaled_features": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C10_scaled_features.parquet",
+      "rows": 1000,
+      "columns": [
+        "cpu_percent",
+        "total_power_watts",
+        "mem_percent",
+        "gpu_util_avg",
+        "row_idx"
+      ],
+      "saved_at": "2026-03-09T17:50:44.920712",
+      "scores": {
+        "mean_abs_scale": 0.8119906123733492,
+        "std_mean": 1.0
+      }
+    },
+    "C11_elbow_curve": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C11_elbow_curve.parquet",
+      "rows": 2,
+      "columns": [
+        "k",
+        "inertia",
+        "silhouette"
+      ],
+      "saved_at": "2026-03-09T17:50:50.293230",
+      "scores": {
+        "optimal_k_by_silhouette": 2
+      }
+    },
+    "C12_cluster_assignments": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C12_cluster_assignments.parquet",
+      "rows": 1000,
+      "columns": [
+        "ts",
+        "host",
+        "machine_id",
+        "uptime_sec",
+        "cpu_percent",
+        "load1",
+        "load5",
+        "load15",
+        "mem_total_bytes",
+        "mem_used_bytes",
+        "mem_available_bytes",
+        "mem_percent",
+        "swap_total_bytes",
+        "swap_used_bytes",
+        "swap_percent",
+        "disk_root_percent",
+        "disk_read_bps",
+        "disk_write_bps",
+        "net_recv_bps",
+        "net_send_bps",
+        "gpu_count",
+        "gpu_util_avg",
+        "gpu_mem_used_avg",
+        "gpu_temp_avg",
+        "gpu_power_avg",
+        "gpu_power_total",
+        "total_power_watts",
+        "_state",
+        "_hour",
+        "_is_weekend",
+        "cluster_label"
+      ],
+      "saved_at": "2026-03-09T17:50:57.616405",
+      "scores": {
+        "silhouette_score": 0.4888,
+        "n_clusters": 5,
+        "inertia": 561.08
+      }
+    },
+    "C13_centroids": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C13_centroids.parquet",
+      "rows": 5,
+      "columns": [
+        "cpu_percent",
+        "total_power_watts",
+        "mem_percent",
+        "gpu_util_avg"
+      ],
+      "saved_at": "2026-03-09T17:51:10.821413",
+      "scores": {
+        "n_centroids": 5,
+        "power_range_watts": 2132.9
+      }
+    },
+    "C14_state_definitions": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C14_state_definitions.parquet",
+      "rows": 5,
+      "columns": [
+        "cpu_percent",
+        "total_power_watts",
+        "mem_percent",
+        "gpu_util_avg",
+        "state_label"
+      ],
+      "saved_at": "2026-03-09T17:51:21.501358",
+      "scores": {
+        "n_states": 5
+      }
+    },
+    "C15_state_objects": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/C15_state_objects.parquet",
+      "rows": 5,
+      "columns": [
+        "state_id",
+        "state_name",
+        "cluster_index",
+        "sample_count",
+        "sample_pct",
+        "centroid_cpu_percent",
+        "centroid_total_power_watts",
+        "centroid_mem_percent",
+        "centroid_gpu_util_avg"
+      ],
+      "saved_at": "2026-03-09T17:51:40.747049",
+      "scores": {
+        "n_states": 5,
+        "largest_state_pct": 42.5
+      }
+    },
+    "S1_clustering": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/S1_clustering.parquet",
+      "rows": 1000,
+      "columns": [
+        "ts",
+        "host",
+        "machine_id",
+        "uptime_sec",
+        "cpu_percent",
+        "load1",
+        "load5",
+        "load15",
+        "mem_total_bytes",
+        "mem_used_bytes",
+        "mem_available_bytes",
+        "mem_percent",
+        "swap_total_bytes",
+        "swap_used_bytes",
+        "swap_percent",
+        "disk_root_percent",
+        "disk_read_bps",
+        "disk_write_bps",
+        "net_recv_bps",
+        "net_send_bps",
+        "gpu_count",
+        "gpu_util_avg",
+        "gpu_mem_used_avg",
+        "gpu_temp_avg",
+        "gpu_power_avg",
+        "gpu_power_total",
+        "total_power_watts",
+        "_state",
+        "_hour",
+        "_is_weekend",
+        "cluster_label",
+        "state_name"
+      ],
+      "saved_at": "2026-03-09T17:53:33.154229",
+      "scores": {
+        "silhouette_score": 0.4888,
+        "n_states_found": 5,
+        "n_states_config": 5
+      }
+    },
+    "S1_centroids": {
+      "parquet": "/Users/victorgarcia/Desktop/ZON-Radiance/Optimizer_DEV_ab/ERAD_Process/knowledge/runs/20260309_175009/S1_centroids.parquet",
+      "rows": 5,
+      "columns": [
+        "cpu_percent",
+        "total_power_watts",
+        "mem_percent",
+        "gpu_util_avg"
+      ],
+      "saved_at": "2026-03-09T17:53:33.158524",
+      "scores": {
+        "centroid_count": 5
+      }
+    }
+  },
+  "scores": {
+    "records": 1000,
+    "hosts": 4,
+    "null_pct": 0.0,
+    "days": 30,
+    "raw_records": 1000,
+    "unique_hosts": 4,
+    "date_range_days": 30,
+    "total_records": 1000,
+    "rows": 1000,
+    "features": 4,
+    "null_rows_dropped": 0,
+    "mean_abs_scale": 0.8119906123733492,
+    "std_mean": 1.0,
+    "optimal_k_by_silhouette": 2,
+    "silhouette_score": 0.4888,
+    "n_clusters": 5,
+    "inertia": 561.08,
+    "n_centroids": 5,
+    "power_range_watts": 2132.9,
+    "n_states": 5,
+    "largest_state_pct": 42.5,
+    "n_states_found": 5,
+    "n_states_config": 5,
+    "centroid_count": 5
+  },
+  "config_used": {},
+  "findings": [],
+  "warnings": []
+}

@@ -1,0 +1,55 @@
+{
+  "profile_id": "lenovo_thinkedge_se455_v3",
+  "vendor": "Lenovo",
+  "model": "ThinkEdge SE455 V3",
+  "category": "edge_compact",
+  "form_factor": "1U",
+  "cpu": {
+    "vendor": "AMD",
+    "family": "EPYC 8004",
+    "codename": "Siena",
+    "sockets": 1,
+    "cores_per_socket": 64,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.0
+  },
+  "power": {
+    "tdp_watts": 350,
+    "idle_power_watts": 70,
+    "typical_power_watts": 220,
+    "max_power_watts": 400
+  },
+  "memory": {
+    "max_gb": 768,
+    "type": "DDR5",
+    "channels": 6
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C2",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Lenovo XCC"
+  },
+  "common_use_cases": [
+    "Rugged edge",
+    "Telco",
+    "Manufacturing"
+  ],
+  "market_prevalence": "medium"
+}

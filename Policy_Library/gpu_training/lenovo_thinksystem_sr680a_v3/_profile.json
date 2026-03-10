@@ -1,0 +1,62 @@
+{
+  "profile_id": "lenovo_thinksystem_sr680a_v3",
+  "vendor": "Lenovo",
+  "model": "ThinkSystem SR680a V3",
+  "category": "gpu_training",
+  "form_factor": "4U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 2,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 6500,
+    "idle_power_watts": 950,
+    "typical_power_watts": 4500,
+    "max_power_watts": 6800
+  },
+  "memory": {
+    "max_gb": 4096,
+    "type": "DDR5",
+    "channels": 16
+  },
+  "gpu": {
+    "count": 8,
+    "model": "A100 SXM4",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 80,
+    "tdp_per_gpu_watts": 400
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1"
+    ],
+    "governors_available": [
+      "performance",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Lenovo XCC",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": true
+    }
+  },
+  "common_use_cases": [
+    "ML training",
+    "Enterprise AI",
+    "HPC"
+  ],
+  "market_prevalence": "high"
+}

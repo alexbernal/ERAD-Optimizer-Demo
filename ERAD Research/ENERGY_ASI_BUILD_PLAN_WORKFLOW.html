@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy ASI Build Plan — Workflow Diagram</title>
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border-color: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --accent-purple: #a371f7;
+            --accent-cyan: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-red: #f85149;
+            --accent-orange: #db6d28;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 24px 32px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .header .status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            background: rgba(63, 185, 80, 0.15);
+            border: 1px solid var(--accent-green);
+            border-radius: 16px;
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .summary-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .summary-card .value {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+        
+        .summary-card .label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .workflow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .phase-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+        
+        .phase-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+        
+        .phase-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: white;
+        }
+        
+        .phase-number.phase-1 { background: var(--accent-cyan); }
+        .phase-number.phase-2 { background: var(--accent-purple); }
+        .phase-number.phase-3 { background: var(--accent-orange); }
+        .phase-number.phase-4 { background: var(--accent-green); }
+        .phase-number.phase-5 { background: var(--accent-yellow); }
+        
+        .connector-line {
+            width: 2px;
+            flex-grow: 1;
+            min-height: 40px;
+            background: linear-gradient(180deg, var(--border-color) 0%, transparent 100%);
+        }
+        
+        .phase-card {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .phase-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 4px 24px rgba(163, 113, 247, 0.15);
+        }
+        
+        .phase-card.expanded {
+            border-color: var(--accent-cyan);
+        }
+        
+        .phase-header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .phase-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .phase-goal {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .phase-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        
+        .badge-complete { background: rgba(63, 185, 80, 0.15); color: var(--accent-green); }
+        .badge-inprogress { background: rgba(210, 153, 34, 0.15); color: var(--accent-yellow); }
+        .badge-pending { background: rgba(139, 148, 158, 0.15); color: var(--text-secondary); }
+        
+        .expand-icon {
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+        
+        .phase-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .phase-content {
+            display: none;
+            padding: 0 24px 24px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .phase-card.expanded .phase-content {
+            display: block;
+        }
+        
+        .step-list {
+            margin-top: 16px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .step-content p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .criteria-section {
+            margin-top: 20px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+        }
+        
+        .criteria-section h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+        }
+        
+        .criteria-list {
+            list-style: none;
+        }
+        
+        .criteria-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .criteria-list li::before {
+            content: '☐';
+            color: var(--text-muted);
+        }
+        
+        .criteria-list li.done::before {
+            content: '✓';
+            color: var(--accent-green);
+        }
+        
+        .data-flow {
+            margin-top: 40px;
+            padding: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+        
+        .data-flow h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--accent-purple);
+        }
+        
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+        }
+        
+        .flow-node {
+            padding: 12px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .flow-node.highlight {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+        }
+        
+        .flow-arrow {
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+        
+        .tables-section {
+            margin-top: 40px;
+        }
+        
+        .tables-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--accent-cyan);
+        }
+        
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        .table-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .table-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+        
+        .table-card p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .footer {
+            margin-top: 48px;
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Energy ASI Build Plan</h1>
+        <div class="subtitle">Gold-Tier Production-Ready Energy Optimization System</div>
+        <div class="status">ACTIVE DEVELOPMENT • Version 1.0</div>
+    </div>
+    
+    <div class="container">
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="value">5</div>
+                <div class="label">Build Phases</div>
+            </div>
+            <div class="summary-card">
+                <div class="value">12</div>
+                <div class="label">Acceptance Criteria</div>
+            </div>
+            <div class="summary-card">
+                <div class="value">9</div>
+                <div class="label">Activities</div>
+            </div>
+            <div class="summary-card">
+                <div class="value">6</div>
+                <div class="label">Database Tables</div>
+            </div>
+        </div>
+        
+        <div class="workflow-container">
+            <!-- Phase I -->
+            <div class="phase-row">
+                <div class="phase-connector">
+                    <div class="phase-number phase-1">I</div>
+                    <div class="connector-line"></div>
+                </div>
+                <div class="phase-card expanded" onclick="togglePhase(this)">
+                    <div class="phase-header">
+                        <div>
+                            <div class="phase-title">Live System State</div>
+                            <div class="phase-goal">Optimizer uses REAL data from REAL probes</div>
+                        </div>
+                        <span class="phase-badge badge-complete">Complete</span>
+                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                        </svg>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Fix evaluate_system_state Activity</h4>
+                                    <p>Query sandbox_server_metrics for real CPU, memory, power, temperature values instead of hardcoded mock data</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Verify Probe Data Flow</h4>
+                                    <p>Ensure all 3 probes have recent metrics (&lt;5 min old) with no gaps &gt;2 minutes</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>End-to-End Live Test</h4>
+                                    <p>Trigger optimization via Temporal, verify real metrics in logs, confirm database records</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="criteria-section">
+                            <h4>✓ Acceptance Criteria</h4>
+                            <ul class="criteria-list">
+                                <li class="done">Activity queries sandbox_server_metrics table</li>
+                                <li class="done">Returns real CPU, memory, power, temperature values</li>
+                                <li class="done">Handles missing metrics gracefully</li>
+                                <li class="done">Workflow uses activity instead of inline mock</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase II -->
+            <div class="phase-row">
+                <div class="phase-connector">
+                    <div class="phase-number phase-2">II</div>
+                    <div class="connector-line"></div>
+                </div>
+                <div class="phase-card" onclick="togglePhase(this)">
+                    <div class="phase-header">
+                        <div>
+                            <div class="phase-title">A/O Server Integration</div>
+                            <div class="phase-goal">Optimizer leverages analysis from A/O Server</div>
+                        </div>
+                        <span class="phase-badge badge-complete">Complete</span>
+                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                        </svg>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Add Clustering Context to Selection</h4>
+                                    <p>Get cluster assignment and optimization suggestions from A/O Server API</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Record Outcomes for Learning</h4>
+                                    <p>Update idea effectiveness based on success/failure, notify A/O Server of outcomes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="criteria-section">
+                            <h4>✓ Acceptance Criteria</h4>
+                            <ul class="criteria-list">
+                                <li class="done">Activity calls A/O Server API</li>
+                                <li class="done">Handles A/O Server unavailable gracefully (fallback)</li>
+                                <li class="done">A/O suggestions appear in selection logs</li>
+                                <li class="done">Cluster context logged for debugging</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase III -->
+            <div class="phase-row">
+                <div class="phase-connector">
+                    <div class="phase-number phase-3">III</div>
+                    <div class="connector-line"></div>
+                </div>
+                <div class="phase-card" onclick="togglePhase(this)">
+                    <div class="phase-header">
+                        <div>
+                            <div class="phase-title">Production Tables</div>
+                            <div class="phase-goal">System uses real (non-sandbox) tables for production</div>
+                        </div>
+                        <span class="phase-badge badge-complete">Complete</span>
+                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                        </svg>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Create Production Tables</h4>
+                                    <p>Run migration script to create non-prefixed tables (optimization_ideas, optimization_objects, etc.)</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Environment-Based Table Switching</h4>
+                                    <p>Use OPTIMIZER_ENV variable to switch between sandbox_ and production tables</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="criteria-section">
+                            <h4>✓ Acceptance Criteria</h4>
+                            <ul class="criteria-list">
+                                <li class="done">Production tables created in Supabase</li>
+                                <li class="done">Seed data copied from sandbox</li>
+                                <li class="done">OPTIMIZER_ENV=sandbox uses sandbox_ tables</li>
+                                <li class="done">OPTIMIZER_ENV=production uses production tables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase IV -->
+            <div class="phase-row">
+                <div class="phase-connector">
+                    <div class="phase-number phase-4">IV</div>
+                    <div class="connector-line"></div>
+                </div>
+                <div class="phase-card" onclick="togglePhase(this)">
+                    <div class="phase-header">
+                        <div>
+                            <div class="phase-title">Closed-Loop Learning</div>
+                            <div class="phase-goal">System learns from outcomes to improve decisions</div>
+                        </div>
+                        <span class="phase-badge badge-complete">Complete</span>
+                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                        </svg>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Effectiveness Score Algorithm</h4>
+                                    <p>Score = (success_rate × 0.6) + (energy_savings_factor × 0.3) + (recency_factor × 0.1)</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Priority-Based Selection</h4>
+                                    <p>Sort ideas by effectiveness score, select top candidate matching system state</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="criteria-section">
+                            <h4>✓ Acceptance Criteria</h4>
+                            <ul class="criteria-list">
+                                <li class="done">effectiveness_score recalculates after each optimization</li>
+                                <li class="done">Selection prefers higher-scoring ideas</li>
+                                <li class="done">Score considers success rate, energy savings, recency</li>
+                                <li class="done">New ideas start with neutral score (0.5)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase V -->
+            <div class="phase-row">
+                <div class="phase-connector">
+                    <div class="phase-number phase-5">V</div>
+                </div>
+                <div class="phase-card" onclick="togglePhase(this)">
+                    <div class="phase-header">
+                        <div>
+                            <div class="phase-title">Dashboard Visibility</div>
+                            <div class="phase-goal">Users can see optimizer activity in the GUI</div>
+                        </div>
+                        <span class="phase-badge badge-complete">Complete</span>
+                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                        </svg>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Optimizer Status API Endpoint</h4>
+                                    <p>/api/v1/optimizer/status, /history, /savings endpoints returning real data</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Dashboard UI Components</h4>
+                                    <p>Status cards, energy savings chart, optimization history table (572 lines React)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="criteria-section">
+                            <h4>✓ Acceptance Criteria</h4>
+                            <ul class="criteria-list">
+                                <li class="done">API endpoints return real data</li>
+                                <li class="done">Dashboard page exists and is routable</li>
+                                <li class="done">Status cards show live metrics</li>
+                                <li class="done">History table shows recent optimizations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Flow Diagram -->
+        <div class="data-flow">
+            <h3>Optimization Cycle Data Flow</h3>
+            <div class="flow-diagram">
+                <div class="flow-node">Probe Metrics</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node highlight">EVALUATE</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node highlight">SELECT</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node highlight">EXECUTE</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node highlight">RECORD</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node">Learning Loop</div>
+            </div>
+        </div>
+        
+        <!-- Tables Section -->
+        <div class="tables-section">
+            <h3>Database Tables</h3>
+            <div class="tables-grid">
+                <div class="table-card">
+                    <h4>optimization_ideas</h4>
+                    <p>Catalog of available optimizations with effectiveness scores, success counts, and safety levels</p>
+                </div>
+                <div class="table-card">
+                    <h4>optimization_objects</h4>
+                    <p>Concrete instances with specific parameters derived from ideas</p>
+                </div>
+                <div class="table-card">
+                    <h4>optimization_instances</h4>
+                    <p>Per-server application tracking with before/after metrics</p>
+                </div>
+                <div class="table-card">
+                    <h4>local_optimizer</h4>
+                    <p>Per-server optimizer configuration and probe mappings</p>
+                </div>
+                <div class="table-card">
+                    <h4>global_optimizer</h4>
+                    <p>Fleet-wide optimizer configuration and strategy</p>
+                </div>
+                <div class="table-card">
+                    <h4>server_metrics</h4>
+                    <p>Probe telemetry data (CPU, memory, power, temperature)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Energy ASI Build Plan Workflow Diagram • Generated from Optimizer_DEV_ab/ENERGY_ASI_BUILD_PLAN.md<br>
+            ZON Radiance • March 2026
+        </div>
+    </div>
+    
+    <script>
+        function togglePhase(element) {
+            element.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

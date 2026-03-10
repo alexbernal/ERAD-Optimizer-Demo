@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ERAD BEGINNERS GUIDE</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ERAD BEGINNERS GUIDE</h1>
+</header>
+<h1 id="e-rad-beginners-guide">E-RAD Beginner’s Guide</h1>
+<h2
+id="the-universal-discovery-engine-making-zon-radiance-smarter-over-time">The
+Universal Discovery Engine — Making ZON Radiance Smarter Over Time</h2>
+<blockquote>
+<p><strong>Audience</strong>: New team members, stakeholders, technical
+reviewers<br />
+<strong>Reading Time</strong>: 15 minutes<br />
+<strong>Prerequisites</strong>: Basic understanding of ZON Radiance
+architecture<br />
+<strong>Last Updated</strong>: March 5, 2026</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-what-is-e-rad">What is E-RAD?</a></li>
+<li><a href="#2-why-e-rad-matters">Why E-RAD Matters</a></li>
+<li><a href="#3-the-learning-loop">The Learning Loop</a></li>
+<li><a href="#4-e-rad-in-the-zon-radiance-stack">E-RAD in the ZON
+Radiance Stack</a></li>
+<li><a href="#5-the-three-things-e-rad-learns">The Three Things E-RAD
+Learns</a></li>
+<li><a href="#6-how-e-rad-makes-decisions-better">How E-RAD Makes
+Decisions Better</a></li>
+<li><a href="#7-real-world-example">Real-World Example</a></li>
+<li><a href="#8-e-rad-vs-other-components">E-RAD vs. Other
+Components</a></li>
+<li><a href="#9-key-concepts">Key Concepts</a></li>
+<li><a href="#10-faq">FAQ</a></li>
+</ol>
+<hr />
+<h2 id="what-is-e-rad">1. What is E-RAD?</h2>
+<p><strong>E-RAD</strong> stands for <strong>Energy-Radiance Autonomous
+Discovery</strong>. It’s the “learning brain” of ZON Radiance.</p>
+<h3 id="the-simple-explanation">The Simple Explanation</h3>
+<p>Imagine you’re learning to cook. The first time you make pasta, you
+might overcook it. The second time, you adjust. After 100 times, you
+know exactly how long to boil it for perfect al dente.</p>
+<p><strong>E-RAD does this for server optimization.</strong></p>
+<ul>
+<li>First time seeing an idle GPU server? Try reducing power limit.</li>
+<li>It worked? Remember that.</li>
+<li>Next time you see a similar server? Apply what worked before.</li>
+<li>Didn’t work on a different server type? Remember that too.</li>
+</ul>
+<p><strong>E-RAD is the system’s memory and intuition, built from
+thousands of real optimization experiences.</strong></p>
+<h3 id="the-technical-definition">The Technical Definition</h3>
+<blockquote>
+<p><strong>E-RAD</strong> is the meta-learning layer that synthesizes
+knowledge from optimization experiments, tracks what works across the
+fleet, and continuously improves decision-making capabilities.</p>
+</blockquote>
+<hr />
+<h2 id="why-e-rad-matters">2. Why E-RAD Matters</h2>
+<h3 id="without-e-rad">Without E-RAD</h3>
+<pre><code>Day 1: See idle server → Try powersave → Works! → Save 15%
+Day 2: See similar server → Start from scratch → Try powersave → Works!
+Day 3: See similar server → Start from scratch → Try powersave → Works!
+...
+Day 100: Still starting from scratch every time</code></pre>
+<p>The system never gets smarter. Every decision is made in
+isolation.</p>
+<h3 id="with-e-rad">With E-RAD</h3>
+<pre><code>Day 1: See idle server → Try powersave → Works! → E-RAD remembers
+Day 2: See similar server → E-RAD says &quot;powersave worked 85% of the time&quot; → Apply immediately
+Day 3: E-RAD notices pattern: &quot;Idle servers at night respond well to powersave&quot;
+...
+Day 100: E-RAD has learned 50+ patterns, optimization success rate is 95%</code></pre>
+<p><strong>E-RAD compounds intelligence over time.</strong></p>
+<h3 id="the-business-impact">The Business Impact</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Without E-RAD</th>
+<th>With E-RAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimization success rate</td>
+<td>~50% (random)</td>
+<td>~85% (learned)</td>
+</tr>
+<tr>
+<td>Time to find best strategy</td>
+<td>Trial and error</td>
+<td>Instant (from memory)</td>
+</tr>
+<tr>
+<td>Failed optimizations</td>
+<td>Many</td>
+<td>Few (remembers what didn’t work)</td>
+</tr>
+<tr>
+<td>Cross-fleet learning</td>
+<td>None</td>
+<td>Automatic</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-learning-loop">3. The Learning Loop</h2>
+<p>E-RAD follows a continuous cycle:</p>
+<pre><code>                    ┌─────────────────────────────────────────┐
+                    │                                         │
+        ┌───────────▼───────────┐                             │
+        │       OBSERVE         │                             │
+        │                       │                             │
+        │  • Collect metrics    │                             │
+        │  • See server state   │                             │
+        │  • Detect patterns    │                             │
+        └───────────┬───────────┘                             │
+                    │                                         │
+                    ▼                                         │
+        ┌───────────────────────┐                             │
+        │        DECIDE         │                             │
+        │                       │                             │
+        │  • Check what worked  │                             │
+        │  • Rank options       │                             │
+        │  • Pick best strategy │                             │
+        └───────────┬───────────┘                             │
+                    │                                         │
+                    ▼                                         │
+        ┌───────────────────────┐                             │
+        │         ACT           │                             │
+        │                       │                             │
+        │  • Apply optimization │                             │
+        │  • Monitor results    │                             │
+        │  • Measure impact     │                             │
+        └───────────┬───────────┘                             │
+                    │                                         │
+                    ▼                                         │
+        ┌───────────────────────┐                             │
+        │        LEARN          │                             │
+        │                       │                             │
+        │  • Record outcome     │─────────────────────────────┘
+        │  • Update scores      │
+        │  • Detect patterns    │
+        └───────────────────────┘</code></pre>
+<h3 id="each-phase-explained">Each Phase Explained</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What Happens</th>
+<th>E-RAD’s Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OBSERVE</strong></td>
+<td>Probes collect CPU, GPU, power, temperature metrics</td>
+<td>E-RAD watches for patterns it recognizes</td>
+</tr>
+<tr>
+<td><strong>DECIDE</strong></td>
+<td>System needs to pick an optimization</td>
+<td>E-RAD provides rankings: “Strategy A worked 90% of the time in this
+situation”</td>
+</tr>
+<tr>
+<td><strong>ACT</strong></td>
+<td>Optimization is applied to the server</td>
+<td>E-RAD watches the outcome</td>
+</tr>
+<tr>
+<td><strong>LEARN</strong></td>
+<td>Results come in (success or failure)</td>
+<td>E-RAD updates its knowledge: “Strategy A now has 91% success
+rate”</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-rad-in-the-zon-radiance-stack">4. E-RAD in the ZON Radiance
+Stack</h2>
+<h3 id="where-e-rad-fits">Where E-RAD Fits</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                           ZON RADIANCE PLATFORM                              │
+│                                                                             │
+│     ┌─────────────────────────────────────────────────────────────────┐     │
+│     │                         E-RAD                                    │     │
+│     │                 (The Learning Brain)                             │     │
+│     │                                                                  │     │
+│     │   &quot;I remember what works. I learn from every optimization.&quot;      │     │
+│     └──────────────────────────┬──────────────────────────────────────┘     │
+│                                │                                            │
+│                                │ provides knowledge to                      │
+│                                ▼                                            │
+│     ┌──────────────────────────────────────────────────────────────────┐    │
+│     │                      A/O SERVER                                   │    │
+│     │              (The Analysis Engine)                                │    │
+│     │                                                                   │    │
+│     │   &quot;I cluster servers, detect anomalies, run experiments.&quot;         │    │
+│     └──────────────────────────┬───────────────────────────────────────┘    │
+│                                │                                            │
+│                                │ informs                                    │
+│                                ▼                                            │
+│     ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐          │
+│     │ Global Optimizer │  │ Local Optimizer │  │ Local Optimizer │          │
+│     │   (Fleet-wide)   │  │  (Server A)     │  │  (Server B)     │          │
+│     └────────┬─────────┘  └────────┬────────┘  └────────┬────────┘          │
+│              │                     │                    │                   │
+│              │                     ▼                    ▼                   │
+│              │               [Probe A]            [Probe B]                 │
+│              │                                                              │
+└──────────────┼──────────────────────────────────────────────────────────────┘
+               │
+               └──► Coordinates all of the above</code></pre>
+<h3 id="the-hierarchy-of-intelligence">The Hierarchy of
+Intelligence</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 53%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question It Answers</th>
+<th>Timeframe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E-RAD</strong></td>
+<td>“What have we learned works?”</td>
+<td>Long-term (months)</td>
+</tr>
+<tr>
+<td><strong>A/O Server</strong></td>
+<td>“What’s happening right now?”</td>
+<td>Medium-term (hours/days)</td>
+</tr>
+<tr>
+<td><strong>Global Optimizer</strong></td>
+<td>“What should the fleet do?”</td>
+<td>Short-term (minutes)</td>
+</tr>
+<tr>
+<td><strong>Local Optimizer</strong></td>
+<td>“What should this server do?”</td>
+<td>Real-time (seconds)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-three-things-e-rad-learns">5. The Three Things E-RAD
+Learns</h2>
+<h3 id="effectiveness-scores">5.1 Effectiveness Scores</h3>
+<p><strong>“How well does this optimization work in this
+situation?”</strong></p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                        EFFECTIVENESS KNOWLEDGE                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Optimization          │ Server Context        │ Success Rate │ Avg Savings │
+│  ──────────────────────┼───────────────────────┼──────────────┼─────────────│
+│  CPU → powersave       │ Idle servers          │    85%       │    15%      │
+│  CPU → powersave       │ Busy servers          │    20%       │     2%      │
+│  GPU → 80% power limit │ Idle GPU              │    90%       │    20%      │
+│  GPU → 80% power limit │ Active ML training    │    10%       │   -30%      │  ← BAD!
+│  Night mode            │ Any server, 2-6 AM    │    95%       │    25%      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>E-RAD tracks success rates and energy savings for every optimization
+in every context.</p>
+<h3 id="patterns">5.2 Patterns</h3>
+<p><strong>“What regularities exist across servers and
+time?”</strong></p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                          DISCOVERED PATTERNS                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Pattern: &quot;Night Idle&quot;                                                      │
+│  ───────────────────────                                                    │
+│  Detection: CPU &lt; 10% AND Time between 2-6 AM                               │
+│  Frequency: Affects 60% of fleet                                            │
+│  Recommendation: Apply aggressive power saving                              │
+│  Confidence: 95%                                                            │
+│                                                                             │
+│  Pattern: &quot;GPU Batch Window&quot;                                                │
+│  ───────────────────────                                                    │
+│  Detection: GPU utilization spikes 8-10 PM daily                            │
+│  Frequency: Affects 20% of fleet (ML training servers)                      │
+│  Recommendation: DON&#39;T reduce GPU power during this window                  │
+│  Confidence: 88%                                                            │
+│                                                                             │
+│  Pattern: &quot;Memory-Heavy Web Server&quot;                                         │
+│  ───────────────────────                                                    │
+│  Detection: High memory, low CPU, port 80/443 open                          │
+│  Frequency: Affects 15% of fleet                                            │
+│  Recommendation: CPU powersave is safe; memory optimizations risky          │
+│  Confidence: 82%                                                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>E-RAD automatically discovers patterns humans might miss.</p>
+<h3 id="failures">5.3 Failures</h3>
+<p><strong>“What should we avoid?”</strong></p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                          FAILURE REGISTRY                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  NEVER DO: Reduce GPU power during active ML training                       │
+│  ─────────────────────────────────────────────────────                      │
+│  What happened: Training jobs failed, had to restart                        │
+│  Business impact: 8 hours of GPU time wasted                                │
+│  Times this happened: 3                                                     │
+│  Avoidance rule: IF gpu_utilization &gt; 50% THEN skip GPU power reduction     │
+│                                                                             │
+│  CAREFUL: Aggressive CPU frequency on web servers                           │
+│  ─────────────────────────────────────────────────                          │
+│  What happened: Latency spikes on 5% of requests                            │
+│  Business impact: Minor SLO violations                                      │
+│  Times this happened: 7                                                     │
+│  Avoidance rule: Use conservative mode for servers with latency SLOs        │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>E-RAD remembers failures so you don’t repeat them.</p>
+<hr />
+<h2 id="how-e-rad-makes-decisions-better">6. How E-RAD Makes Decisions
+Better</h2>
+<h3 id="before-e-rad-naive-selection">Before E-RAD (Naive
+Selection)</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> select_optimization_naive(server, available_optimizations):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Just pick the first one that seems applicable</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> opt <span class="kw">in</span> available_optimizations:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> opt.is_applicable(server):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> opt</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span></code></pre></div>
+<p><strong>Problem</strong>: No learning. Same mistakes repeated. No
+prioritization.</p>
+<h3 id="with-e-rad-intelligent-selection">With E-RAD (Intelligent
+Selection)</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> select_optimization_with_erad(server, available_optimizations):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Get E-RAD&#39;s knowledge about this server&#39;s context</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    context <span class="op">=</span> analyze_server_context(server)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Ask E-RAD to rank options</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    rankings <span class="op">=</span> erad.get_recommendations(context, available_optimizations)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Check for failure warnings</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ranked_opt <span class="kw">in</span> rankings:</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        failure_risk <span class="op">=</span> erad.get_failure_risk(ranked_opt, context)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> failure_risk <span class="op">&gt;</span> <span class="fl">0.3</span>:  <span class="co"># 30% failure risk</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>  <span class="co"># Skip this one</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 4. Return the best safe option</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ranked_opt</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>  <span class="co"># Nothing safe to do</span></span></code></pre></div>
+<p><strong>Result</strong>: Smart selection based on accumulated
+experience.</p>
+<h3 id="the-ranking-process">The Ranking Process</h3>
+<p>When E-RAD ranks optimization options:</p>
+<pre><code>Server: web-server-42
+State: CPU 15%, Memory 60%, Temp 45°C, Time 3:00 AM
+
+Available Options          E-RAD Score    Reason
+─────────────────────────  ────────────   ─────────────────────────────────
+1. CPU → powersave         0.92           85% success for idle servers + night bonus
+2. Enable deeper C-states  0.78           Good for idle, but less data
+3. Reduce fan speed        0.45           Works but minimal savings
+4. GPU power limit         BLOCKED        No GPU in this server
+
+Recommendation: Apply &quot;CPU → powersave&quot; (confidence: high)</code></pre>
+<hr />
+<h2 id="real-world-example">7. Real-World Example</h2>
+<h3 id="scenario-new-data-center-deployment">Scenario: New Data Center
+Deployment</h3>
+<p><strong>Day 1: Cold Start</strong> - ZON Radiance deployed to 500
+servers - E-RAD has no historical data - Uses conservative defaults: try
+safe optimizations, learn from results</p>
+<pre><code>E-RAD Knowledge: Empty
+Optimization Success Rate: ~50% (random chance)</code></pre>
+<p><strong>Week 1: Learning Phase</strong> - 500 servers × 7 days × ~10
+optimization attempts = 35,000 data points - E-RAD starts seeing
+patterns: - “Servers 1-100 are all similar — web servers” - “Servers
+200-250 are GPU training boxes” - “Night hours show 80% idle rate”</p>
+<pre><code>E-RAD Knowledge: 
+  - 15 effectiveness scores
+  - 3 patterns discovered
+Optimization Success Rate: ~65%</code></pre>
+<p><strong>Month 1: Pattern Recognition</strong> - E-RAD has 150,000+
+data points - Strong pattern library: - Time-of-day patterns - Workload
+type patterns - Failure avoidance rules</p>
+<pre><code>E-RAD Knowledge:
+  - 50+ effectiveness scores with high confidence
+  - 12 patterns
+  - 5 failure avoidance rules
+Optimization Success Rate: ~82%</code></pre>
+<p><strong>Month 6: Mature System</strong> - E-RAD has seen most
+scenarios multiple times - Can predict outcomes with high confidence -
+Automatically adapts to new server types by finding similar clusters</p>
+<pre><code>E-RAD Knowledge:
+  - 200+ effectiveness scores
+  - 30+ patterns
+  - 15+ failure rules
+  - Cross-cluster transfer knowledge
+Optimization Success Rate: ~90%</code></pre>
+<h3 id="the-compound-effect">The Compound Effect</h3>
+<pre><code>                          Optimization Success Rate Over Time
+     │
+100% │                                          ┌─────────────
+     │                                     ┌────┘
+ 90% │                                ┌────┘
+     │                           ┌────┘
+ 80% │                      ┌────┘
+     │                 ┌────┘
+ 70% │            ┌────┘
+     │       ┌────┘
+ 60% │  ┌────┘
+     │──┘
+ 50% │
+     └─────────────────────────────────────────────────────────►
+       Day 1     Week 1    Month 1    Month 3    Month 6    Time
+
+     Without E-RAD: Stays flat at ~50%
+     With E-RAD: Compounds to ~90%+</code></pre>
+<hr />
+<h2 id="e-rad-vs.-other-components">8. E-RAD vs. Other Components</h2>
+<h3 id="quick-comparison">Quick Comparison</h3>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 23%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E-RAD</strong></td>
+<td>Learns and remembers</td>
+<td>The brain’s memory &amp; intuition</td>
+</tr>
+<tr>
+<td><strong>A/O Server</strong></td>
+<td>Analyzes current state</td>
+<td>The brain’s sensory processing</td>
+</tr>
+<tr>
+<td><strong>Global Optimizer</strong></td>
+<td>Fleet coordination</td>
+<td>The executive decision maker</td>
+</tr>
+<tr>
+<td><strong>Local Optimizer</strong></td>
+<td>Per-server execution</td>
+<td>The hands doing the work</td>
+</tr>
+<tr>
+<td><strong>Probes</strong></td>
+<td>Collect data</td>
+<td>The eyes and ears</td>
+</tr>
+</tbody>
+</table>
+<h3 id="who-does-what">Who Does What?</h3>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>Who Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“What’s the CPU utilization right now?”</td>
+<td><strong>Probe</strong></td>
+</tr>
+<tr>
+<td>“Which servers are similar to each other?”</td>
+<td><strong>A/O Server</strong></td>
+</tr>
+<tr>
+<td>“Should we optimize Server A or Server B first?”</td>
+<td><strong>Global Optimizer</strong></td>
+</tr>
+<tr>
+<td>“What specific change should we make to Server A?”</td>
+<td><strong>Local Optimizer</strong></td>
+</tr>
+<tr>
+<td>“What has worked in situations like this before?”</td>
+<td><strong>E-RAD</strong></td>
+</tr>
+<tr>
+<td>“What should we avoid based on past failures?”</td>
+<td><strong>E-RAD</strong></td>
+</tr>
+<tr>
+<td>“Is there a pattern we’re missing?”</td>
+<td><strong>E-RAD</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-rad-vs.-ao-server-common-confusion">E-RAD vs. A/O Server
+(Common Confusion)</h3>
+<table>
+<colgroup>
+<col style="width: 63%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>A/O Server</th>
+<th>E-RAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“These 50 servers cluster together”</td>
+<td>“Optimizations that worked on Cluster A usually work on Cluster
+B”</td>
+</tr>
+<tr>
+<td>“Server 42 is behaving anomalously”</td>
+<td>“When servers behave this way, here’s what usually helps”</td>
+</tr>
+<tr>
+<td>“Let’s run an A/B test on this hypothesis”</td>
+<td>“Based on 100 past experiments, this hypothesis has 80% success
+rate”</td>
+</tr>
+<tr>
+<td><strong>Analyzes the present</strong></td>
+<td><strong>Synthesizes the past</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="key-concepts">9. Key Concepts</h2>
+<h3 id="effectiveness-score">Effectiveness Score</h3>
+<p>A number from 0 to 1 representing how well an optimization works in a
+given context. - 0.9+ = Highly reliable, apply with confidence - 0.6-0.9
+= Usually works, monitor results - 0.3-0.6 = Risky, consider
+alternatives - &lt;0.3 = Avoid unless no other option</p>
+<h3 id="context-hash">Context Hash</h3>
+<p>A fingerprint of the server’s current state used to match similar
+situations. - Includes: CPU%, memory%, workload type, time of day,
+server specs - Allows E-RAD to say “I’ve seen this before”</p>
+<h3 id="pattern">Pattern</h3>
+<p>A recurring regularity that E-RAD has discovered from data. -
+Example: “Servers with &lt;10% CPU between 2-6 AM are safe for
+aggressive power saving” - Patterns enable proactive optimization</p>
+<h3 id="failure-registry">Failure Registry</h3>
+<p>A list of optimization + context combinations that have failed. -
+Prevents repeating known mistakes - Includes severity and avoidance
+rules</p>
+<h3 id="knowledge-transfer">Knowledge Transfer</h3>
+<p>Applying learnings from one server cluster to a similar cluster. -
+“Cluster A and Cluster C have similar workloads” - “What worked for A
+should work for C”</p>
+<hr />
+<h2 id="faq">10. FAQ</h2>
+<h3 id="q-does-e-rad-make-decisions-on-its-own">Q: Does E-RAD make
+decisions on its own?</h3>
+<p><strong>No.</strong> E-RAD provides recommendations and rankings. The
+Local Optimizer makes the actual decision based on E-RAD’s input plus
+safety rules and policy constraints.</p>
+<h3 id="q-how-long-until-e-rad-is-useful">Q: How long until E-RAD is
+useful?</h3>
+<p><strong>About 1-2 weeks</strong> for basic effectiveness learning.
+<strong>1-2 months</strong> for robust pattern recognition. E-RAD starts
+helping from day 1, but gets dramatically better over time.</p>
+<h3 id="q-what-if-e-rad-learns-something-wrong">Q: What if E-RAD learns
+something wrong?</h3>
+<p>E-RAD uses statistical confidence. Low-confidence learnings don’t
+strongly influence decisions. If something was learned incorrectly, new
+data will correct it over time. Critical failures are manually
+reviewable.</p>
+<h3 id="q-can-e-rad-be-reset">Q: Can E-RAD be reset?</h3>
+<p>Yes, but you lose all accumulated knowledge. Better to correct
+specific entries than reset entirely.</p>
+<h3 id="q-does-e-rad-share-learning-across-customers">Q: Does E-RAD
+share learning across customers?</h3>
+<p><strong>No</strong> (for privacy). Each customer deployment has its
+own E-RAD instance that learns from that customer’s data only.</p>
+<h3 id="q-how-is-e-rad-different-from-machine-learning">Q: How is E-RAD
+different from machine learning?</h3>
+<p>E-RAD is <strong>simpler and more interpretable</strong> than deep
+learning: - Uses Bayesian statistics, not neural networks - Every
+decision is explainable (“because this worked 85% of the time”) - No
+black boxes - Works with smaller datasets</p>
+<h3 id="q-where-does-e-rad-store-its-knowledge">Q: Where does E-RAD
+store its knowledge?</h3>
+<p>In <strong>Supabase</strong> tables: -
+<code>erad_effectiveness</code> — success/failure statistics -
+<code>erad_patterns</code> — discovered patterns -
+<code>erad_failures</code> — things to avoid -
+<code>erad_knowledge</code> — high-level synthesized insights</p>
+<hr />
+<h2 id="summary">Summary</h2>
+<p><strong>E-RAD is the learning layer that makes ZON Radiance
+intelligent.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Without E-RAD</th>
+<th>With E-RAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same mistakes repeated</td>
+<td>Failures remembered and avoided</td>
+</tr>
+<tr>
+<td>Random optimization selection</td>
+<td>Evidence-based ranking</td>
+</tr>
+<tr>
+<td>No cross-server learning</td>
+<td>Patterns discovered automatically</td>
+</tr>
+<tr>
+<td>Flat performance over time</td>
+<td>Compounding intelligence</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E-RAD transforms ZON Radiance from an automation tool into a
+continuously improving intelligent system.</strong></p>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<ol type="1">
+<li><strong>Read the E-RAD Spec</strong> (<code>ERAD_SPEC.md</code>) for
+technical details</li>
+<li><strong>Review the Optimizer Spec</strong>
+(<code>OPTIMIZERS_SPEC.md</code>) to understand how E-RAD
+integrates</li>
+<li><strong>Explore the codebase</strong> — E-RAD logic lives in the A/O
+Server module</li>
+</ol>
+<hr />
+<p><em>Document created March 5, 2026</em></p>
+</body>
+</html>

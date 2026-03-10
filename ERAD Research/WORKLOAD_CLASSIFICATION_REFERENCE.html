@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WORKLOAD CLASSIFICATION REFERENCE</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">WORKLOAD CLASSIFICATION REFERENCE</h1>
+</header>
+<h1 id="workload-classification-power-optimization-reference">Workload
+Classification &amp; Power Optimization Reference</h1>
+<blockquote>
+<p><strong>Component</strong>: A/O Server (Clustering) + E-RAD
+(Optimization Selection)<br />
+<strong>Version</strong>: 1.0<br />
+<strong>Last Updated</strong>: March 5, 2026<br />
+<strong>Status</strong>: KNOWLEDGE CORPUS — Definitive Reference<br />
+<strong>Purpose</strong>: Inform clustering algorithms and optimization
+selection logic</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-workload-taxonomy">Workload Taxonomy</a></li>
+<li><a href="#2-detection-metrics--thresholds">Detection Metrics &amp;
+Thresholds</a></li>
+<li><a href="#3-workload-classification-decision-tree">Workload
+Classification Decision Tree</a></li>
+<li><a href="#4-power-configurations-by-workload-type">Power
+Configurations by Workload Type</a></li>
+<li><a href="#5-idle--zombie-server-detection">Idle &amp; Zombie Server
+Detection</a></li>
+<li><a href="#6-time-of-day-patterns">Time-of-Day Patterns</a></li>
+<li><a href="#7-ml-based-workload-prediction">ML-Based Workload
+Prediction</a></li>
+<li><a href="#8-academic-foundations">Academic Foundations</a></li>
+<li><a href="#9-implementation-guidance-for-zon-radiance">Implementation
+Guidance for ZON Radiance</a></li>
+</ol>
+<hr />
+<h2 id="workload-taxonomy">1. Workload Taxonomy</h2>
+<h3 id="the-four-primary-workload-classes">1.1 The Four Primary Workload
+Classes</h3>
+<p>Every server workload is fundamentally constrained by one (or more)
+hardware resources. Identifying the <strong>dominant bottleneck</strong>
+is the key to selecting the right power optimization strategy.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    SERVER WORKLOAD TAXONOMY                      │
+├─────────────┬───────────────┬──────────────┬───────────────────┤
+│  CPU-BOUND  │ MEMORY-BOUND  │   I/O-BOUND  │    GPU-BOUND      │
+├─────────────┼───────────────┼──────────────┼───────────────────┤
+│ Computation │ Data movement │ Storage or   │ Parallel compute  │
+│ limited by  │ limited by    │ network      │ limited by GPU    │
+│ processor   │ memory band-  │ limited by   │ cores, VRAM, or   │
+│ clock speed │ width or      │ disk/network │ interconnect      │
+│ and core    │ latency       │ throughput   │ bandwidth         │
+│ count       │               │ or latency   │                   │
+├─────────────┼───────────────┼──────────────┼───────────────────┤
+│ Examples:   │ Examples:     │ Examples:    │ Examples:         │
+│ • Crypto    │ • In-memory   │ • Database   │ • ML training     │
+│ • Video     │   databases   │   servers    │ • ML inference    │
+│   encoding  │ • Scientific  │ • File       │ • Rendering       │
+│ • Compila-  │   simulation  │   servers    │ • Scientific      │
+│   tion      │ • Graph       │ • Web        │   simulation      │
+│ • Compres-  │   analytics   │   servers    │ • Video           │
+│   sion      │ • Large       │ • Backup     │   transcoding     │
+│ • ML infer- │   dataset     │   systems    │                   │
+│   ence (CPU)│   processing  │ • CDN nodes  │                   │
+└─────────────┴───────────────┴──────────────┴───────────────────┘</code></pre>
+<h3 id="mixed-workloads">1.2 Mixed Workloads</h3>
+<p>In practice, most servers exhibit <strong>mixed workload
+profiles</strong> that shift over time. The A/O Server’s clustering
+should identify the <strong>dominant</strong> type and any
+<strong>secondary</strong> characteristics:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mixed Profile</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU + Memory</strong></td>
+<td>High computation with large working sets</td>
+<td>Scientific simulation, ML training on CPU</td>
+</tr>
+<tr>
+<td><strong>CPU + I/O</strong></td>
+<td>Computation with frequent data access</td>
+<td>ETL pipelines, log processing</td>
+</tr>
+<tr>
+<td><strong>Memory + I/O</strong></td>
+<td>Large datasets with persistent storage</td>
+<td>In-memory databases with durability</td>
+</tr>
+<tr>
+<td><strong>Balanced</strong></td>
+<td>No single dominant bottleneck</td>
+<td>General web application servers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workload-phases">1.3 Workload Phases</h3>
+<p>Critical insight: workloads are <strong>not static</strong>. A single
+job may transition through phases:</p>
+<pre><code>ML Training Job Phases:
+  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+  │ Data Load │───▶│ Forward  │───▶│ Backward │───▶│ Gradient │
+  │ (I/O)    │    │ Pass     │    │ Pass     │    │ Sync     │
+  │          │    │ (GPU)    │    │ (GPU)    │    │ (Network)│
+  └──────────┘    └──────────┘    └──────────┘    └──────────┘
+       ▲                                                │
+       └────────────────────────────────────────────────┘</code></pre>
+<p><strong>Implication for ZON Radiance</strong>: The probe sampling
+interval must be fast enough to capture phase transitions, but the
+clustering algorithm should classify based on the <strong>dominant
+phase</strong> over a meaningful window (typically 5-15 minutes).</p>
+<hr />
+<h2 id="detection-metrics-thresholds">2. Detection Metrics &amp;
+Thresholds</h2>
+<h3 id="primary-classification-metrics">2.1 Primary Classification
+Metrics</h3>
+<p>The following metrics form the <strong>workload fingerprint</strong>
+that the A/O Server uses for clustering:</p>
+<h4 id="cpu-bound-detection">CPU-Bound Detection</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Source</th>
+<th>Threshold</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU Utilization</strong></td>
+<td><code>/proc/stat</code>, <code>mpstat</code></td>
+<td>&gt; 70% sustained</td>
+<td>High CPU demand</td>
+</tr>
+<tr>
+<td><strong>Instructions Per Cycle (IPC)</strong></td>
+<td><code>perf stat</code> (hardware counters)</td>
+<td>&gt; 1.0</td>
+<td>Efficient CPU use (compute-heavy)</td>
+</tr>
+<tr>
+<td><strong>CPU Frequency</strong></td>
+<td><code>cpufreq</code>, <code>turbostat</code></td>
+<td>At/near max turbo</td>
+<td>CPU is being pushed</td>
+</tr>
+<tr>
+<td><strong>Run Queue Length</strong></td>
+<td><code>vmstat</code> (r column)</td>
+<td>&gt; 2× core count</td>
+<td>CPU saturation</td>
+</tr>
+<tr>
+<td><strong>Context Switch Rate</strong></td>
+<td><code>/proc/stat</code></td>
+<td>Low (&lt; 5K/sec/core)</td>
+<td>Long-running compute tasks</td>
+</tr>
+<tr>
+<td><strong>LLC (Last-Level Cache) Hit Rate</strong></td>
+<td><code>perf stat</code></td>
+<td>&gt; 90%</td>
+<td>Working set fits in cache</td>
+</tr>
+<tr>
+<td><strong>Memory Bandwidth Utilization</strong></td>
+<td><code>perf stat</code>, IMC counters</td>
+<td>&lt; 30% of max</td>
+<td>Memory is NOT the bottleneck</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CPU-Bound Signature</strong>: High CPU util + High IPC + Low
+memory bandwidth + Low I/O wait</p>
+<h4 id="memory-bound-detection">Memory-Bound Detection</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Source</th>
+<th>Threshold</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory Bandwidth Utilization</strong></td>
+<td>IMC counters via <code>perf</code></td>
+<td>&gt; 60% of theoretical max</td>
+<td>Memory bus saturated</td>
+</tr>
+<tr>
+<td><strong>LLC Miss Rate</strong></td>
+<td><code>perf stat</code></td>
+<td>&gt; 10 misses per 1K instructions</td>
+<td>Frequent main memory access</td>
+</tr>
+<tr>
+<td><strong>IPC</strong></td>
+<td><code>perf stat</code></td>
+<td>&lt; 0.5</td>
+<td>CPU stalling on memory</td>
+</tr>
+<tr>
+<td><strong>Memory Stall Cycles</strong></td>
+<td><code>perf stat</code> (cycle_activity.stalls_mem_any)</td>
+<td>&gt; 40% of total cycles</td>
+<td>CPU waiting for data</td>
+</tr>
+<tr>
+<td><strong>NUMA Remote Access Ratio</strong></td>
+<td><code>numastat</code></td>
+<td>&gt; 20% remote</td>
+<td>Cross-socket memory traffic</td>
+</tr>
+<tr>
+<td><strong>Memory Utilization</strong></td>
+<td><code>/proc/meminfo</code></td>
+<td>&gt; 80%</td>
+<td>High memory pressure</td>
+</tr>
+<tr>
+<td><strong>Page Fault Rate</strong></td>
+<td><code>perf stat</code></td>
+<td>Elevated</td>
+<td>Working set exceeds physical memory</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Memory-Bound Signature</strong>: Low IPC + High LLC misses +
+High memory bandwidth + CPU stalls on memory</p>
+<blockquote>
+<p><strong>Key Reference</strong>: Molka et al. (ICPE 2017) “Detecting
+Memory-Boundedness with Hardware Performance Counters” demonstrated that
+memory bandwidth utilization and memory-related stall cycles are the
+most reliable indicators. They found that a single metric is
+insufficient — the combination of bandwidth utilization AND stall cycle
+ratio provides robust classification across architectures.</p>
+</blockquote>
+<h4 id="io-bound-detection">I/O-Bound Detection</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Source</th>
+<th>Threshold</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I/O Wait (iowait%)</strong></td>
+<td><code>/proc/stat</code>, <code>iostat</code></td>
+<td>&gt; 20%</td>
+<td>CPU idle waiting for I/O</td>
+</tr>
+<tr>
+<td><strong>Disk IOPS</strong></td>
+<td><code>iostat</code></td>
+<td>Near device max</td>
+<td>Storage saturated</td>
+</tr>
+<tr>
+<td><strong>Disk Queue Depth</strong></td>
+<td><code>iostat</code> (avgqu-sz)</td>
+<td>&gt; 4</td>
+<td>I/O requests queuing</td>
+</tr>
+<tr>
+<td><strong>Disk Latency</strong></td>
+<td><code>iostat</code> (await)</td>
+<td>&gt; 10ms (SSD), &gt; 20ms (HDD)</td>
+<td>Storage responding slowly</td>
+</tr>
+<tr>
+<td><strong>Network Throughput</strong></td>
+<td><code>/proc/net/dev</code></td>
+<td>&gt; 70% of NIC capacity</td>
+<td>Network saturated</td>
+</tr>
+<tr>
+<td><strong>Network Packet Rate</strong></td>
+<td><code>sar -n DEV</code></td>
+<td>Near NIC limit</td>
+<td>Small-packet I/O bound</td>
+</tr>
+<tr>
+<td><strong>CPU Utilization</strong></td>
+<td><code>/proc/stat</code></td>
+<td>&lt; 40%</td>
+<td>CPU is underutilized</td>
+</tr>
+<tr>
+<td><strong>Disk Throughput (MB/s)</strong></td>
+<td><code>iostat</code></td>
+<td>Near device max</td>
+<td>Sequential I/O bound</td>
+</tr>
+</tbody>
+</table>
+<p><strong>I/O-Bound Signature</strong>: High iowait + Low CPU util +
+High disk/network activity + CPU stalls on I/O</p>
+<h4 id="gpu-bound-detection">GPU-Bound Detection</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Source</th>
+<th>Threshold</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPU Utilization</strong></td>
+<td><code>nvidia-smi</code>, DCGM</td>
+<td>&gt; 80% sustained</td>
+<td>GPU compute saturated</td>
+</tr>
+<tr>
+<td><strong>GPU Memory Utilization</strong></td>
+<td><code>nvidia-smi</code></td>
+<td>&gt; 70%</td>
+<td>VRAM pressure</td>
+</tr>
+<tr>
+<td><strong>GPU Power Draw</strong></td>
+<td><code>nvidia-smi</code></td>
+<td>&gt; 80% of TDP</td>
+<td>Near thermal limit</td>
+</tr>
+<tr>
+<td><strong>GPU Memory Bandwidth</strong></td>
+<td>DCGM metrics</td>
+<td>&gt; 70% of max</td>
+<td>Memory-bound on GPU</td>
+</tr>
+<tr>
+<td><strong>SM (Streaming Multiprocessor) Activity</strong></td>
+<td>DCGM</td>
+<td>&gt; 80%</td>
+<td>Compute kernels active</td>
+</tr>
+<tr>
+<td><strong>PCIe Throughput</strong></td>
+<td><code>nvidia-smi</code></td>
+<td>Near max</td>
+<td>Host-device transfer bound</td>
+</tr>
+<tr>
+<td><strong>Tensor Core Utilization</strong></td>
+<td>DCGM</td>
+<td>High</td>
+<td>ML workload specifically</td>
+</tr>
+<tr>
+<td><strong>CPU Utilization</strong></td>
+<td><code>/proc/stat</code></td>
+<td>Low-moderate</td>
+<td>CPU feeding GPU</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GPU-Bound Signature</strong>: High GPU util + High GPU power
++ Low-moderate CPU util + Active tensor cores</p>
+<h3 id="the-workload-fingerprint-vector">2.2 The Workload Fingerprint
+Vector</h3>
+<p>Following the methodology from Parikh et al. (arXiv:2601.11935, Jan
+2026), each server’s workload is represented as a <strong>resource
+utilization vector</strong>:</p>
+<pre><code>W_i = (cpu_util, mem_bw, disk_iops, disk_throughput, net_throughput, 
+       iowait, ipc, llc_miss_rate, gpu_util, gpu_power)</code></pre>
+<p>The <strong>dominant resource type</strong> is determined by:</p>
+<pre><code>T_i = argmax{normalized(cpu_util × ipc), 
+             normalized(mem_bw × llc_miss_rate),
+             normalized(disk_iops + net_throughput),
+             normalized(gpu_util × gpu_power)}</code></pre>
+<h3 id="hardware-performance-counter-reference">2.3 Hardware Performance
+Counter Reference</h3>
+<p>For deeper classification, these Linux <code>perf</code> events are
+essential:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CPU-bound indicators</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> instructions,cycles,cache-references,cache-misses <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> branch-instructions,branch-misses <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">-a</span> sleep 10</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Memory-bound indicators  </span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> LLC-loads,LLC-load-misses,LLC-stores,LLC-store-misses <span class="dt">\</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> cycle_activity.stalls_mem_any <span class="dt">\</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> offcore_response.all_data_rd.any_response <span class="dt">\</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>          <span class="at">-a</span> sleep 10</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Combined workload fingerprint</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> instructions,cycles <span class="dt">\</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> cache-references,cache-misses <span class="dt">\</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> LLC-loads,LLC-load-misses <span class="dt">\</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> cycle_activity.stalls_mem_any <span class="dt">\</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">-e</span> cycle_activity.stalls_total <span class="dt">\</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>          <span class="at">-a</span> sleep 10</span></code></pre></div>
+<p><strong>Derived Metrics</strong>: -
+<code>IPC = instructions / cycles</code> -
+<code>LLC Miss Rate = LLC-load-misses / LLC-loads</code><br />
+-
+<code>Memory Stall Ratio = cycle_activity.stalls_mem_any / cycles</code>
+-
+<code>Total Stall Ratio = cycle_activity.stalls_total / cycles</code></p>
+<hr />
+<h2 id="workload-classification-decision-tree">3. Workload
+Classification Decision Tree</h2>
+<h3 id="primary-classification-algorithm">3.1 Primary Classification
+Algorithm</h3>
+<pre><code>                        ┌─────────────────────┐
+                        │   Collect Metrics    │
+                        │   (5-min window)     │
+                        └──────────┬──────────┘
+                                   │
+                        ┌──────────▼──────────┐
+                        │  GPU Present AND     │
+                   ┌────│  GPU Util &gt; 30%?     │────┐
+                   │YES └─────────────────────┘ NO  │
+                   │                                 │
+          ┌────────▼────────┐               ┌───────▼────────┐
+          │  GPU Util &gt; 80% │               │  CPU Util &gt; 70%│
+          │  AND GPU Power  │               │  AND IPC &gt; 1.0 │
+          │  &gt; 80% TDP?     │               │  AND iowait    │
+          │                 │               │  &lt; 10%?        │
+          └───┬─────────┬───┘               └──┬──────────┬──┘
+           YES│         │NO                  YES│          │NO
+              │         │                      │          │
+     ┌────────▼──┐  ┌───▼──────────┐  ┌───────▼──┐  ┌───▼──────────┐
+     │ GPU-BOUND │  │ GPU-MIXED    │  │ CPU-BOUND│  │  iowait &gt; 20%│
+     │           │  │ (check CPU/  │  │          │  │  OR disk_q&gt;4 │
+     │           │  │  mem/IO too) │  │          │  │  OR net&gt;70%? │
+     └───────────┘  └──────────────┘  └──────────┘  └──┬────────┬──┘
+                                                     YES│        │NO
+                                                        │        │
+                                                ┌───────▼──┐ ┌───▼──────────┐
+                                                │ I/O-BOUND│ │ mem_stall    │
+                                                │          │ │ &gt; 40% cycles │
+                                                │          │ │ OR LLC miss  │
+                                                │          │ │ &gt; 10/1K inst?│
+                                                └──────────┘ └──┬────────┬──┘
+                                                              YES│        │NO
+                                                                 │        │
+                                                         ┌───────▼──┐ ┌───▼──────┐
+                                                         │ MEMORY-  │ │ BALANCED │
+                                                         │ BOUND    │ │ /MIXED   │
+                                                         └──────────┘ └──────────┘</code></pre>
+<h3 id="confidence-scoring">3.2 Confidence Scoring</h3>
+<p>Each classification should include a <strong>confidence
+score</strong> (0.0 - 1.0):</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify_workload(metrics: <span class="bu">dict</span>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">str</span>, <span class="bu">float</span>]:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns (workload_type, confidence) based on metric fingerprint.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Confidence is based on how strongly metrics align with a single type.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Mixed workloads get lower confidence scores.</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_bound&#39;</span>: <span class="fl">0.0</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;memory_bound&#39;</span>: <span class="fl">0.0</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;io_bound&#39;</span>: <span class="fl">0.0</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;gpu_bound&#39;</span>: <span class="fl">0.0</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;idle&#39;</span>: <span class="fl">0.0</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Idle detection (highest priority)</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> metrics[<span class="st">&#39;cpu_util&#39;</span>] <span class="op">&lt;</span> <span class="dv">5</span> <span class="kw">and</span> metrics.get(<span class="st">&#39;gpu_util&#39;</span>, <span class="dv">0</span>) <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (<span class="st">&#39;idle&#39;</span>, <span class="fl">0.95</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># GPU-bound scoring</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> metrics.get(<span class="st">&#39;gpu_util&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">80</span> <span class="kw">and</span> metrics.get(<span class="st">&#39;gpu_power_pct&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">80</span>:</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;gpu_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> metrics.get(<span class="st">&#39;gpu_util&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">50</span>:</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;gpu_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CPU-bound scoring</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> metrics[<span class="st">&#39;cpu_util&#39;</span>] <span class="op">&gt;</span> <span class="dv">70</span> <span class="kw">and</span> metrics.get(<span class="st">&#39;ipc&#39;</span>, <span class="fl">0.5</span>) <span class="op">&gt;</span> <span class="fl">1.0</span>:</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;cpu_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> metrics.get(<span class="st">&#39;iowait&#39;</span>, <span class="dv">0</span>) <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">and</span> metrics.get(<span class="st">&#39;mem_stall_ratio&#39;</span>, <span class="dv">0</span>) <span class="op">&lt;</span> <span class="fl">0.2</span>:</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>            scores[<span class="st">&#39;cpu_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> metrics[<span class="st">&#39;cpu_util&#39;</span>] <span class="op">&gt;</span> <span class="dv">50</span>:</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;cpu_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.4</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># I/O-bound scoring</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> metrics.get(<span class="st">&#39;iowait&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">20</span> <span class="kw">or</span> metrics.get(<span class="st">&#39;disk_queue&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">4</span>:</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;io_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> metrics[<span class="st">&#39;cpu_util&#39;</span>] <span class="op">&lt;</span> <span class="dv">40</span>:</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>            scores[<span class="st">&#39;io_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> metrics.get(<span class="st">&#39;iowait&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="dv">10</span>:</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;io_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.4</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Memory-bound scoring</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> metrics.get(<span class="st">&#39;mem_stall_ratio&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="fl">0.4</span> <span class="kw">and</span> metrics.get(<span class="st">&#39;ipc&#39;</span>, <span class="fl">1.0</span>) <span class="op">&lt;</span> <span class="fl">0.5</span>:</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;memory_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> metrics.get(<span class="st">&#39;llc_miss_rate&#39;</span>, <span class="dv">0</span>) <span class="op">&gt;</span> <span class="fl">0.1</span>:  <span class="co"># &gt;10% miss rate</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>        scores[<span class="st">&#39;memory_bound&#39;</span>] <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Select dominant type</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>    dominant <span class="op">=</span> <span class="bu">max</span>(scores, key<span class="op">=</span>scores.get)</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    confidence <span class="op">=</span> scores[dominant]</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reduce confidence if multiple types score high (mixed workload)</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>    sorted_scores <span class="op">=</span> <span class="bu">sorted</span>(scores.values(), reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sorted_scores[<span class="dv">1</span>] <span class="op">&gt;</span> <span class="fl">0.5</span>:  <span class="co"># Second-highest is also significant</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>        confidence <span class="op">*=</span> <span class="fl">0.7</span>  <span class="co"># Mixed workload penalty</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (dominant, <span class="bu">round</span>(confidence, <span class="dv">2</span>))</span></code></pre></div>
+<h3 id="clustering-feature-vector-for-ao-server">3.3 Clustering Feature
+Vector for A/O Server</h3>
+<p>The A/O Server should cluster servers using these <strong>normalized
+features</strong> (all scaled 0.0-1.0):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>CLUSTERING_FEATURES <span class="op">=</span> [</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Primary utilization (4 features)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_util_normalized&#39;</span>,        <span class="co"># CPU utilization / 100</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;memory_util_normalized&#39;</span>,     <span class="co"># Memory used / total</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;disk_io_normalized&#39;</span>,         <span class="co"># Current IOPS / max IOPS for device</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;network_util_normalized&#39;</span>,    <span class="co"># Current throughput / NIC capacity</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Behavioral indicators (4 features)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;ipc_normalized&#39;</span>,             <span class="co"># IPC / max_ipc_for_architecture (typically ~4.0)</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;iowait_normalized&#39;</span>,          <span class="co"># iowait% / 100</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;llc_miss_rate_normalized&#39;</span>,   <span class="co"># LLC misses / LLC accesses</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;context_switch_normalized&#39;</span>,  <span class="co"># ctx_switches / (cores × 10000)</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># GPU (2 features, 0 if no GPU)</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;gpu_util_normalized&#39;</span>,        <span class="co"># GPU utilization / 100</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;gpu_power_normalized&#39;</span>,       <span class="co"># GPU power / TDP</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Temporal (2 features)</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;util_variance_1h&#39;</span>,           <span class="co"># Variance of CPU util over last hour</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;util_trend_1h&#39;</span>,              <span class="co"># Linear trend slope of CPU util</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
+<hr />
+<h2 id="power-configurations-by-workload-type">4. Power Configurations
+by Workload Type</h2>
+<h3 id="cpu-power-states-reference">4.1 CPU Power States Reference</h3>
+<p>Modern x86 processors support two key power management
+mechanisms:</p>
+<p><strong>P-States (Performance States)</strong> — Active power
+management via DVFS:</p>
+<pre><code>P0: Maximum performance (highest frequency + voltage)
+P1: Reduced frequency/voltage (typically 80-90% of max)
+P2: Further reduced (typically 60-70% of max)
+...
+Pn: Minimum operational frequency</code></pre>
+<p><strong>C-States (Idle States)</strong> — Idle power management:</p>
+<pre><code>C0:  Active (CPU executing instructions)
+C1:  Halt (clock gated, ~1μs wake latency)
+C1E: Enhanced Halt (reduced voltage, ~10μs wake)
+C3:  Sleep (L1/L2 cache flushed, ~50μs wake)
+C6:  Deep Sleep (core voltage near 0, ~100μs wake)
+C7:  Deeper Sleep (L2 cache flushed, ~150μs wake)
+C8+: Package-level deep sleep (~200μs+ wake)</code></pre>
+<p><strong>CPU Frequency Governors</strong> (Linux):</p>
+<pre><code>performance:  Always max frequency (no DVFS)
+powersave:    Always min frequency
+ondemand:     Scale based on load (legacy, polling-based)
+conservative: Scale gradually (slower ramp-up than ondemand)
+schedutil:    Scale based on scheduler utilization (modern, recommended)</code></pre>
+<h3 id="optimal-configurations-by-workload-type">4.2 Optimal
+Configurations by Workload Type</h3>
+<h4 id="cpu-bound-workloads">CPU-Bound Workloads</h4>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power_profile</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;cpu_performance&quot;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rationale</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  CPU-bound workloads are directly limited by clock speed. Reducing </span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  frequency has a near-linear impact on performance. DVFS savings are </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  minimal because the CPU is always active (no idle time to exploit).</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">settings</span><span class="kw">:</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_governor</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">        # Max frequency at all times</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_min_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;max&quot;</span><span class="co">                # No frequency floor reduction</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">turbo_boost</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enabled&quot;</span><span class="co">             # Allow turbo for burst capacity</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">c_states_max</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;C1E&quot;</span><span class="co">               # Shallow idle only (fast wake)</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">energy_perf_bias</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">    # Intel EPB = 0</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uncore_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;max&quot;</span><span class="co">                 # Keep uncore (LLC, memory controller) fast</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # Power savings opportunity: NONE on CPU itself</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # Instead, optimize OTHER subsystems:</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disk_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;low_power&quot;</span><span class="co">            # Disk not needed much</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">network_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;moderate&quot;</span><span class="co">          # Network not bottleneck</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">memory_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">        # Keep memory fast for cache misses</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;5-10%&quot;</span><span class="co">           # From non-CPU subsystem reduction</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt; 1%&quot;</span></span></code></pre></div>
+<p><strong>Key insight from research</strong>: Rister Machado et al. (J.
+Supercomputing, Jan 2026) showed that for CPU-bound FaaS workloads, DVFS
+can still save 10-15% energy by exploiting <strong>micro-idle
+periods</strong> between function invocations, but for sustained
+CPU-bound workloads, frequency reduction directly hurts throughput.</p>
+<h4 id="memory-bound-workloads">Memory-Bound Workloads</h4>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power_profile</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;memory_optimized&quot;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rationale</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  Memory-bound workloads spend most cycles waiting for data from DRAM.</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  CPU frequency can be REDUCED significantly because the CPU is stalled</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  waiting for memory anyway. This is the highest-opportunity workload</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  type for DVFS savings.</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">settings</span><span class="kw">:</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_governor</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;schedutil&quot;</span><span class="co">          # Dynamic scaling</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_max_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;70-80% of max&quot;</span><span class="co">      # Reduce — CPU is stalling anyway</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">turbo_boost</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;disabled&quot;</span><span class="co">            # Turbo wastes power during stalls</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">c_states_max</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;C3&quot;</span><span class="co">                 # Moderate idle depth</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">energy_perf_bias</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;balance_power&quot;</span><span class="co">  # Intel EPB = 8</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uncore_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;max&quot;</span><span class="co">                 # CRITICAL: Keep memory controller fast</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # Memory subsystem: KEEP AT MAX</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">memory_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">        # Memory bandwidth is the bottleneck</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">memory_interleaving</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enabled&quot;</span><span class="co">     # Maximize bandwidth across channels</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">numa_balancing</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enabled&quot;</span><span class="co">          # Keep data local to requesting core</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disk_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;moderate&quot;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">network_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;moderate&quot;</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;15-25%&quot;</span><span class="co">          # Significant CPU power reduction</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt; 5%&quot;</span><span class="co">          # CPU was stalling anyway</span></span></code></pre></div>
+<p><strong>Key insight</strong>: Da Costa (HAL, Mar 2025) demonstrated
+that for memory-bound applications, reducing CPU core frequency by
+20-30% results in only 2-5% performance degradation because the CPU
+spends most time in memory stall cycles. The <strong>uncore
+frequency</strong> (memory controller, LLC) must remain high.</p>
+<h4 id="io-bound-workloads">I/O-Bound Workloads</h4>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power_profile</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;io_optimized&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rationale</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  I/O-bound workloads spend most time waiting for disk or network.</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  CPU frequency can be AGGRESSIVELY reduced. Deep C-states can be</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  enabled because the CPU has long idle periods between I/O completions.</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  This is the BEST workload type for power savings.</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">settings</span><span class="kw">:</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_governor</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;powersave&quot;</span><span class="co">          # Minimum frequency when idle</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_max_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;50-60% of max&quot;</span><span class="co">      # Aggressive reduction</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">turbo_boost</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;disabled&quot;</span><span class="co">            # Not needed</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">c_states_max</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;C6&quot;</span><span class="co">                 # Deep sleep during I/O waits</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">energy_perf_bias</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;power&quot;</span><span class="co">          # Intel EPB = 15</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uncore_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;min&quot;</span><span class="co">                 # Can reduce — not memory-bound</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # I/O subsystem: KEEP PERFORMANT</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disk_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">          # Disk is the bottleneck</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disk_scheduler</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;mq-deadline&quot;</span><span class="co">      # Optimize I/O scheduling</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">network_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">       # If network-I/O bound</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">memory_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;low_power&quot;</span><span class="co">          # Memory not bottleneck</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;20-35%&quot;</span><span class="co">          # Major CPU power reduction</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt; 3%&quot;</span><span class="co">          # CPU was idle waiting for I/O</span></span></code></pre></div>
+<p><strong>Key insight</strong>: Parikh et al. (arXiv:2601.11935) showed
+that I/O-bound ETL workloads achieved the highest energy savings (up to
+20%) when CPU frequency scaling was combined with workload
+consolidation, because idle hosts could be fully powered down.</p>
+<h4 id="gpu-bound-workloads">GPU-Bound Workloads</h4>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power_profile</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;gpu_optimized&quot;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rationale</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  GPU-bound workloads concentrate power in the GPU. The CPU acts as a</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  data feeder and can often be reduced. GPU power management via power</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  capping and clock management offers significant savings with</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  controlled performance impact.</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">settings</span><span class="kw">:</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # CPU settings (data feeder role)</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_governor</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;schedutil&quot;</span><span class="co">          # Dynamic — CPU bursts during data prep</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_max_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;60-80% of max&quot;</span><span class="co">      # Reduce when GPU is computing</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">turbo_boost</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;disabled&quot;</span><span class="co">            # Save power on CPU side</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">c_states_max</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;C3&quot;</span><span class="co">                 # Moderate idle depth</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # GPU settings (primary compute)</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_power_limit</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;80-90% of TDP&quot;</span><span class="co">   # Power capping — best lever</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_clock_limit</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;85-95% of max&quot;</span><span class="co">   # Slight frequency reduction</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_memory_clock</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;max&quot;</span><span class="co">            # Keep VRAM bandwidth high</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_persistence_mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enabled&quot;</span><span class="co">    # Avoid cold-start overhead</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # For inference specifically:</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_power_limit_inference</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;60-70% of TDP&quot;</span><span class="co">  # Much lower for inference</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gpu_clock_limit_inference</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;70-80% of max&quot;</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">memory_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">        # Feed GPU fast</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pcie_power</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;performance&quot;</span><span class="co">          # Keep host-device link fast</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings_training</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;10-20%&quot;</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings_inference</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;25-40%&quot;</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact_training</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;5-10%&quot;</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact_inference</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt; 5%&quot;</span></span></code></pre></div>
+<p><strong>Key insight</strong>: Spaan et al. (arXiv:2601.08539, Jan
+2026) “Reducing Compute Waste in LLMs through Kernel-Level DVFS” showed
+that <strong>kernel-level</strong> GPU frequency scaling during LLM
+inference can save 15-30% energy by reducing GPU frequency during
+memory-bound attention kernels while keeping it high during
+compute-bound FFN kernels. This is the frontier of GPU power
+optimization.</p>
+<h4 id="idle-zombie-servers">Idle / Zombie Servers</h4>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power_profile</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;idle_aggressive&quot;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rationale</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  Idle servers consume 30-60% of peak power while doing NO useful work.</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  Lawrence Berkeley National Lab estimates 20-30% of data center servers</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  are &quot;zombies&quot; — running but serving no production workload.</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  This is the SINGLE LARGEST energy waste opportunity.</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">settings</span><span class="kw">:</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # Immediate actions (&lt; 1 hour idle)</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_governor</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;powersave&quot;</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cpu_max_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;minimum&quot;</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">c_states_max</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;C8&quot;</span><span class="co">                 # Deepest available</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">turbo_boost</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;disabled&quot;</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uncore_freq</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;min&quot;</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # Extended idle actions (&gt; 1 hour idle)</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">action</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;consolidate_and_suspend&quot;</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">migrate_vms</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                  # Move any remaining VMs</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">target_state</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;S3_suspend&quot;</span><span class="co">         # Suspend to RAM</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # Deep idle actions (&gt; 24 hours idle)</span></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">action</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;power_off&quot;</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">wake_on_lan</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enabled&quot;</span><span class="co">             # Can be woken remotely</span></span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="fu">estimated_savings</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;60-95%&quot;</span><span class="co">          # Massive savings</span></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="fu">performance_impact</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;N/A&quot;</span><span class="co">           # No workload to impact</span></span></code></pre></div>
+<h3 id="power-savings-summary-table">4.3 Power Savings Summary
+Table</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Workload Type</th>
+<th>CPU Freq</th>
+<th>C-States</th>
+<th>Turbo</th>
+<th>GPU Power</th>
+<th>Est. Savings</th>
+<th>Perf Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU-Bound</strong></td>
+<td>Max</td>
+<td>C1E max</td>
+<td>ON</td>
+<td>N/A</td>
+<td>5-10%</td>
+<td>&lt; 1%</td>
+</tr>
+<tr>
+<td><strong>Memory-Bound</strong></td>
+<td>70-80%</td>
+<td>C3 max</td>
+<td>OFF</td>
+<td>N/A</td>
+<td>15-25%</td>
+<td>&lt; 5%</td>
+</tr>
+<tr>
+<td><strong>I/O-Bound</strong></td>
+<td>50-60%</td>
+<td>C6 max</td>
+<td>OFF</td>
+<td>N/A</td>
+<td>20-35%</td>
+<td>&lt; 3%</td>
+</tr>
+<tr>
+<td><strong>GPU-Bound (Train)</strong></td>
+<td>60-80%</td>
+<td>C3 max</td>
+<td>OFF</td>
+<td>80-90% TDP</td>
+<td>10-20%</td>
+<td>5-10%</td>
+</tr>
+<tr>
+<td><strong>GPU-Bound (Infer)</strong></td>
+<td>50-70%</td>
+<td>C3 max</td>
+<td>OFF</td>
+<td>60-70% TDP</td>
+<td>25-40%</td>
+<td>&lt; 5%</td>
+</tr>
+<tr>
+<td><strong>Idle</strong></td>
+<td>Min</td>
+<td>C8 max</td>
+<td>OFF</td>
+<td>Off/Min</td>
+<td>60-95%</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><strong>Balanced/Mixed</strong></td>
+<td>schedutil</td>
+<td>C3 max</td>
+<td>Auto</td>
+<td>Auto</td>
+<td>10-15%</td>
+<td>&lt; 5%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="idle-zombie-server-detection">5. Idle &amp; Zombie Server
+Detection</h2>
+<h3 id="the-zombie-server-problem">5.1 The Zombie Server Problem</h3>
+<p><strong>Scale of the problem</strong>: Lawrence Berkeley National
+Laboratory (LBNL, June 2024) published guidance identifying that
+<strong>20-30% of data center servers are zombies</strong> — powered on,
+consuming electricity, but performing no useful work. Industry studies
+consistently show <strong>30-40% of cloud spending</strong> goes to idle
+or underutilized resources.</p>
+<h3 id="detection-criteria">5.2 Detection Criteria</h3>
+<p>A server is classified as <strong>idle</strong> when ALL of the
+following are true over a sustained period:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>IDLE_DETECTION_CRITERIA <span class="op">=</span> {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_util&#39;</span>: {<span class="st">&#39;threshold&#39;</span>: <span class="fl">5.0</span>, <span class="st">&#39;operator&#39;</span>: <span class="st">&#39;&lt;&#39;</span>},      <span class="co"># &lt; 5% CPU</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;network_in_bytes&#39;</span>: {<span class="st">&#39;threshold&#39;</span>: <span class="dv">1000</span>, <span class="st">&#39;operator&#39;</span>: <span class="st">&#39;&lt;&#39;</span>},  <span class="co"># &lt; 1KB/s</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;network_out_bytes&#39;</span>: {<span class="st">&#39;threshold&#39;</span>: <span class="dv">1000</span>, <span class="st">&#39;operator&#39;</span>: <span class="st">&#39;&lt;&#39;</span>}, <span class="co"># &lt; 1KB/s  </span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;disk_iops&#39;</span>: {<span class="st">&#39;threshold&#39;</span>: <span class="dv">10</span>, <span class="st">&#39;operator&#39;</span>: <span class="st">&#39;&lt;&#39;</span>},       <span class="co"># &lt; 10 IOPS</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;active_connections&#39;</span>: {<span class="st">&#39;threshold&#39;</span>: <span class="dv">5</span>, <span class="st">&#39;operator&#39;</span>: <span class="st">&#39;&lt;&#39;</span>},<span class="co"># &lt; 5 connections</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;evaluation_period&#39;</span>: <span class="st">&#39;7_days&#39;</span>,                          <span class="co"># Sustained period</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>A server is classified as a <strong>zombie</strong> when: - Meets
+idle criteria for &gt; 30 days - No scheduled jobs in the job scheduler
+- No DNS records pointing to it (or DNS records exist but no traffic) -
+No recent SSH logins (&gt; 30 days) - Not tagged as “standby” or
+“disaster recovery”</p>
+<h3 id="graduated-response">5.3 Graduated Response</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│                 IDLE SERVER RESPONSE LADDER                   │
+├──────────┬───────────────────────────────────────────────────┤
+│ Duration │ Action                                            │
+├──────────┼───────────────────────────────────────────────────┤
+│ 0-15 min │ Normal — workloads have natural pauses            │
+│ 15-60min │ ALERT: Apply aggressive power saving profile      │
+│ 1-4 hrs  │ WARN: Reduce to minimum power state               │
+│ 4-24 hrs │ ESCALATE: Notify ops, prepare for consolidation   │
+│ 1-7 days │ CONSOLIDATE: Migrate any VMs, suspend server      │
+│ 7-30 days│ REVIEW: Flag for decommission review              │
+│ 30+ days │ ZOMBIE: Recommend power-off or decommission       │
+└──────────┴───────────────────────────────────────────────────┘</code></pre>
+<h3 id="false-positive-prevention">5.4 False Positive Prevention</h3>
+<p>Critical: avoid powering down servers that are idle for a reason:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>IDLE_EXCLUSIONS <span class="op">=</span> [</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;disaster_recovery&#39;</span>,      <span class="co"># DR standby servers</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;scheduled_batch&#39;</span>,        <span class="co"># Waiting for nightly batch jobs</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;auto_scaling_reserve&#39;</span>,   <span class="co"># Pre-provisioned for scale-out</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;maintenance_window&#39;</span>,     <span class="co"># Temporarily idle during maintenance</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;newly_provisioned&#39;</span>,      <span class="co"># &lt; 48 hours since provisioning</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
+<hr />
+<h2 id="time-of-day-patterns">6. Time-of-Day Patterns</h2>
+<h3 id="diurnal-workload-patterns">6.1 Diurnal Workload Patterns</h3>
+<p>Most data centers exhibit predictable <strong>diurnal (24-hour)
+patterns</strong>:</p>
+<pre><code>Typical Web/Application Server Load Pattern:
+
+100%│                    ╭──────╮
+    │                 ╭──╯      ╰──╮
+ 80%│              ╭──╯              ╰──╮
+    │           ╭──╯                    ╰──╮
+ 60%│        ╭──╯                          ╰──╮
+    │     ╭──╯                                ╰──╮
+ 40%│  ╭──╯                                      ╰──╮
+    │──╯                                              ╰──
+ 20%│                                                    
+    │
+  0%├──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┤
+    0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+                                Hour of Day (Local Time)
+    
+    ◄─── Off-Peak ───►◄────── Peak Hours ──────►◄─── Evening ──►◄─ Night ─►</code></pre>
+<h3 id="exploitable-patterns">6.2 Exploitable Patterns</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Typical Timing</th>
+<th>Optimization Opportunity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Night trough</strong></td>
+<td>00:00-06:00 local</td>
+<td>Consolidate VMs, power down servers, run batch jobs</td>
+</tr>
+<tr>
+<td><strong>Morning ramp</strong></td>
+<td>06:00-09:00 local</td>
+<td>Pre-warm servers, scale out proactively</td>
+</tr>
+<tr>
+<td><strong>Business peak</strong></td>
+<td>09:00-17:00 local</td>
+<td>Performance mode, all servers active</td>
+</tr>
+<tr>
+<td><strong>Evening decline</strong></td>
+<td>17:00-22:00 local</td>
+<td>Begin consolidation, reduce power profiles</td>
+</tr>
+<tr>
+<td><strong>Weekend trough</strong></td>
+<td>Sat-Sun all day</td>
+<td>Major consolidation opportunity (30-50% less load)</td>
+</tr>
+<tr>
+<td><strong>Monthly patterns</strong></td>
+<td>End of month</td>
+<td>Financial/reporting workloads spike</td>
+</tr>
+<tr>
+<td><strong>Seasonal patterns</strong></td>
+<td>Holiday periods</td>
+<td>Retail spikes, enterprise troughs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="time-aware-power-strategies">6.3 Time-Aware Power
+Strategies</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_time_aware_power_profile(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    base_profile: <span class="bu">str</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    current_hour: <span class="bu">int</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    day_of_week: <span class="bu">int</span>,  <span class="co"># 0=Monday</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    historical_load: <span class="bu">float</span>  <span class="co"># Average load at this time</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Adjust power profile based on time-of-day patterns.</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    adjustments <span class="op">=</span> {}</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Weekend adjustment</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> day_of_week <span class="op">&gt;=</span> <span class="dv">5</span>:  <span class="co"># Saturday, Sunday</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;cpu_max_freq_multiplier&#39;</span>] <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;consolidation_threshold&#39;</span>] <span class="op">=</span> <span class="fl">0.3</span>  <span class="co"># More aggressive</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Night trough (00:00-06:00)</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> current_hour <span class="op">&lt;</span> <span class="dv">6</span>:</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;cpu_max_freq_multiplier&#39;</span>] <span class="op">=</span> <span class="fl">0.7</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;c_states_max&#39;</span>] <span class="op">=</span> <span class="st">&#39;C6&#39;</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;consolidation_threshold&#39;</span>] <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;batch_scheduling&#39;</span>] <span class="op">=</span> <span class="va">True</span>  <span class="co"># Good time for batch</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Morning ramp (06:00-09:00)</span></span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="dv">6</span> <span class="op">&lt;=</span> current_hour <span class="op">&lt;</span> <span class="dv">9</span>:</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;pre_warm_servers&#39;</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;scale_out_buffer&#39;</span>] <span class="op">=</span> <span class="fl">1.2</span>  <span class="co"># 20% headroom</span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Peak hours (09:00-17:00)</span></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="dv">9</span> <span class="op">&lt;=</span> current_hour <span class="op">&lt;</span> <span class="dv">17</span>:</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;cpu_max_freq_multiplier&#39;</span>] <span class="op">=</span> <span class="fl">1.0</span>  <span class="co"># Full performance</span></span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;consolidation_threshold&#39;</span>] <span class="op">=</span> <span class="fl">0.7</span>  <span class="co"># Conservative</span></span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Evening decline (17:00-22:00)</span></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="dv">17</span> <span class="op">&lt;=</span> current_hour <span class="op">&lt;</span> <span class="dv">22</span>:</span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;cpu_max_freq_multiplier&#39;</span>] <span class="op">=</span> <span class="fl">0.85</span></span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;consolidation_threshold&#39;</span>] <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Late night (22:00-00:00)</span></span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;cpu_max_freq_multiplier&#39;</span>] <span class="op">=</span> <span class="fl">0.75</span></span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>        adjustments[<span class="st">&#39;consolidation_threshold&#39;</span>] <span class="op">=</span> <span class="fl">0.35</span></span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> adjustments</span></code></pre></div>
+<h3 id="carbon-aware-temporal-shifting">6.4 Carbon-Aware Temporal
+Shifting</h3>
+<p>A cutting-edge approach from Sun et al. (arXiv:2602.23935, Feb 2026)
+and Sukprasert et al. (UMass Amherst, 2023): shift <strong>deferrable
+workloads</strong> to times when the electrical grid has lower carbon
+intensity:</p>
+<pre><code>Grid Carbon Intensity (gCO2/kWh) — Example Day:
+
+600│  ╭╮
+   │ ╭╯╰╮                                    ╭╮
+500│╭╯   ╰╮                                 ╭╯╰╮
+   │╯     ╰╮                               ╭╯   ╰╮
+400│        ╰╮                             ╭╯     ╰
+   │         ╰╮                           ╭╯
+300│          ╰╮         ╭──╮            ╭╯
+   │           ╰╮      ╭╯  ╰╮          ╭╯
+200│            ╰╮    ╭╯    ╰╮        ╭╯
+   │             ╰──╮╭╯      ╰──────╮╭╯
+100│                ╰╯    SOLAR      ╰╯
+   │                      PEAK
+  0├──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┬──┤
+   0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+
+   ◄── High Carbon ──►◄── Low Carbon (Solar) ──►◄── High Carbon ──►
+   
+   Strategy: Shift batch/training jobs to 10:00-15:00 solar window</code></pre>
+<p><strong>Workload categories for temporal shifting</strong>: -
+<strong>Deferrable</strong>: Batch jobs, backups, ML training, ETL — can
+be shifted hours - <strong>Flexible</strong>: Development/test workloads
+— can be shifted within SLA - <strong>Latency-sensitive</strong>:
+User-facing APIs — cannot be shifted - <strong>Real-time</strong>:
+Trading, monitoring — must run immediately</p>
+<hr />
+<h2 id="ml-based-workload-prediction">7. ML-Based Workload
+Prediction</h2>
+<h3 id="why-prediction-matters">7.1 Why Prediction Matters</h3>
+<p>Reactive optimization (respond after detecting workload change)
+introduces latency. <strong>Proactive optimization</strong> (predict
+workload and pre-configure) enables: - Pre-warming servers before demand
+spikes - Pre-consolidating before demand drops - Smoother power
+transitions (avoid oscillation) - Better SLA compliance during
+transitions</p>
+<h3 id="prediction-approaches">7.2 Prediction Approaches</h3>
+<h4 id="time-series-forecasting-recommended-starting-point">Time-Series
+Forecasting (Recommended Starting Point)</h4>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Workload prediction using historical patterns</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Based on Le Duc et al. (Electronics, Aug 2025) methodology</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>PREDICTION_FEATURES <span class="op">=</span> {</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;temporal&#39;</span>: [</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;hour_of_day&#39;</span>,           <span class="co"># 0-23 (cyclical encoding)</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;day_of_week&#39;</span>,           <span class="co"># 0-6 (cyclical encoding)</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;day_of_month&#39;</span>,          <span class="co"># 1-31</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;is_weekend&#39;</span>,            <span class="co"># Boolean</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;is_holiday&#39;</span>,            <span class="co"># Boolean</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;minutes_since_midnight&#39;</span> <span class="co"># Continuous</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;historical&#39;</span>: [</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_util_1h_ago&#39;</span>,       <span class="co"># Same metric, 1 hour ago</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_util_24h_ago&#39;</span>,      <span class="co"># Same metric, 24 hours ago</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_util_7d_ago&#39;</span>,       <span class="co"># Same metric, 7 days ago</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_util_rolling_mean_1h&#39;</span>,  <span class="co"># Rolling average</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cpu_util_rolling_std_1h&#39;</span>,   <span class="co"># Rolling std (volatility)</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;workload&#39;</span>: [</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;active_connections&#39;</span>,</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;request_rate&#39;</span>,</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;queue_depth&#39;</span>,</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>PREDICTION_TARGETS <span class="op">=</span> [</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_util_15min_ahead&#39;</span>,      <span class="co"># 15-minute forecast</span></span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_util_1h_ahead&#39;</span>,         <span class="co"># 1-hour forecast</span></span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_util_4h_ahead&#39;</span>,         <span class="co"># 4-hour forecast</span></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;workload_type_1h_ahead&#39;</span>,    <span class="co"># Classification forecast</span></span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
+<h4 id="model-selection-hierarchy">Model Selection Hierarchy</h4>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Complexity</th>
+<th>Accuracy</th>
+<th>Training Data Needed</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Exponential Smoothing</strong></td>
+<td>Low</td>
+<td>Moderate</td>
+<td>2 weeks</td>
+<td>Stable, periodic workloads</td>
+</tr>
+<tr>
+<td><strong>ARIMA/SARIMA</strong></td>
+<td>Low-Med</td>
+<td>Good</td>
+<td>4 weeks</td>
+<td>Seasonal patterns</td>
+</tr>
+<tr>
+<td><strong>Gradient Boosting (XGBoost)</strong></td>
+<td>Medium</td>
+<td>Very Good</td>
+<td>4-8 weeks</td>
+<td>Feature-rich prediction</td>
+</tr>
+<tr>
+<td><strong>LSTM/GRU</strong></td>
+<td>High</td>
+<td>Excellent</td>
+<td>8+ weeks</td>
+<td>Complex temporal patterns</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>Very High</td>
+<td>Excellent</td>
+<td>12+ weeks</td>
+<td>Multi-variate, long-range</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation for ZON Radiance</strong>: Start with
+<strong>Gradient Boosting (XGBoost/LightGBM)</strong> — it provides
+excellent accuracy with moderate complexity and handles the mixed
+feature types (temporal + historical + workload) well. Graduate to LSTM
+only if XGBoost accuracy is insufficient.</p>
+<h3 id="prediction-driven-optimization-loop">7.3 Prediction-Driven
+Optimization Loop</h3>
+<pre><code>┌─────────────┐     ┌──────────────┐     ┌──────────────────┐
+│ Collect      │────▶│ Predict      │────▶│ Pre-configure    │
+│ Current      │     │ Next 15min   │     │ Power Profile    │
+│ Metrics      │     │ Workload     │     │ for Predicted    │
+│              │     │ Type + Load  │     │ Workload         │
+└─────────────┘     └──────────────┘     └────────┬─────────┘
+       ▲                                           │
+       │            ┌──────────────┐               │
+       │            │ Compare      │               │
+       └────────────│ Prediction   │◀──────────────┘
+                    │ vs Actual    │
+                    │ (feedback)   │
+                    └──────────────┘</code></pre>
+<h3 id="handling-prediction-uncertainty">7.4 Handling Prediction
+Uncertainty</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_predicted_profile(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    predicted_type: <span class="bu">str</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    confidence: <span class="bu">float</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    current_type: <span class="bu">str</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Apply power profile based on prediction confidence.</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Conservative: only change if confident.</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> confidence <span class="op">&gt;</span> <span class="fl">0.8</span>:</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        <span class="co"># High confidence: apply predicted profile immediately</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> predicted_type</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> confidence <span class="op">&gt;</span> <span class="fl">0.6</span>:</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Medium confidence: apply a blended profile</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;blend_</span><span class="sc">{</span>current_type<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>predicted_type<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Low confidence: stay with current profile</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> current_type</span></code></pre></div>
+<hr />
+<h2 id="academic-foundations">8. Academic Foundations</h2>
+<h3 id="key-papers">8.1 Key Papers</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Year</th>
+<th>Key Contribution</th>
+<th>Relevance to ZON Radiance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parikh et al.</strong> “Big Data Workload Profiling for
+Energy-Aware Cloud Resource Management” (arXiv:2601.11935)</td>
+<td>2026</td>
+<td>Workload profiling vector W_i = (c,m,d,n); 15-20% energy savings
+with SLA compliance</td>
+<td>Direct methodology for A/O Server clustering</td>
+</tr>
+<tr>
+<td><strong>Spaan et al.</strong> “Reducing Compute Waste in LLMs
+through Kernel-Level DVFS” (arXiv:2601.08539)</td>
+<td>2026</td>
+<td>Kernel-level GPU DVFS for LLM inference; phase-aware frequency
+scaling</td>
+<td>GPU workload optimization for E-RAD</td>
+</tr>
+<tr>
+<td><strong>Sun et al.</strong> “Green or Fast? Learning to Balance Cold
+Starts and Idle Carbon” (arXiv:2602.23935)</td>
+<td>2026</td>
+<td>RL-based keep-alive optimization; 51.69% cold start reduction +
+77.08% idle carbon reduction</td>
+<td>Carbon-aware temporal optimization</td>
+</tr>
+<tr>
+<td><strong>Rister Machado et al.</strong> “Energy-aware DVFS-driven
+workload provisioning in heterogeneous cloud FaaS” (J.
+Supercomputing)</td>
+<td>2026</td>
+<td>DVFS for heterogeneous FaaS; workload-aware frequency selection</td>
+<td>DVFS strategy selection per workload type</td>
+</tr>
+<tr>
+<td><strong>Molka et al.</strong> “Detecting Memory-Boundedness with
+Hardware Performance Counters” (ICPE 2017)</td>
+<td>2017</td>
+<td>Memory bandwidth + stall cycles as reliable memory-bound
+indicators</td>
+<td>Hardware counter-based classification</td>
+</tr>
+<tr>
+<td><strong>Da Costa</strong> “Hardware and application aware
+performance, power and energy models” (HAL)</td>
+<td>2025</td>
+<td>DVFS power models for HPC; application-aware frequency
+selection</td>
+<td>Power model calibration</td>
+</tr>
+<tr>
+<td><strong>Arroba et al.</strong> “DVFS-aware dynamic consolidation of
+VMs for energy efficient cloud data centers” (CCPE)</td>
+<td>2017</td>
+<td>Combined DVFS + VM consolidation; 20-30% energy savings</td>
+<td>Consolidation strategy</td>
+</tr>
+<tr>
+<td><strong>Le Duc et al.</strong> “Workload Prediction for Proactive
+Resource Allocation” (Electronics)</td>
+<td>2025</td>
+<td>Hybrid LSTM-GRU for workload prediction; 24h forecast</td>
+<td>ML prediction methodology</td>
+</tr>
+<tr>
+<td><strong>Larsson et al.</strong> “Workload Buoyancy: Keeping Apps
+Afloat by Identifying Shared Resource Bottlenecks”
+(arXiv:2602.22852)</td>
+<td>2026</td>
+<td>Multi-tenant bottleneck identification beyond simple CPU util</td>
+<td>Noisy-neighbor detection for clustering</td>
+</tr>
+<tr>
+<td><strong>LBNL</strong> “Guidance on Identifying Zombie Servers in
+Data Centers”</td>
+<td>2024</td>
+<td>20-30% of servers are zombies; detection methodology</td>
+<td>Idle/zombie detection criteria</td>
+</tr>
+<tr>
+<td><strong>Wu</strong> “Multi-Objective Deep RL for Dynamic Task
+Scheduling Under Time-of-Use Electricity Price” (Electronics)</td>
+<td>2026</td>
+<td>RL for time-of-use price optimization in cloud DCs</td>
+<td>Time-aware scheduling</td>
+</tr>
+<tr>
+<td><strong>Abad et al.</strong> “Efficient Server Consolidation through
+Transformer-based and Conventional Applications” (ICS 2025)</td>
+<td>2025</td>
+<td>LLM inference profiling on CPUs; backend bottleneck analysis</td>
+<td>Mixed workload consolidation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-findings-summary">8.2 Key Findings Summary</h3>
+<ol type="1">
+<li><strong>Workload profiling enables 15-20% energy savings</strong>
+without SLA violations (Parikh et al. 2026)</li>
+<li><strong>Memory-bound workloads benefit most from DVFS</strong> —
+20-30% CPU frequency reduction with &lt; 5% performance impact (Da Costa
+2025)</li>
+<li><strong>I/O-bound workloads benefit most from consolidation</strong>
+— idle hosts can be powered down (Arroba et al. 2017)</li>
+<li><strong>GPU inference workloads can save 25-40%</strong> through
+power capping at 60-70% TDP (Spaan et al. 2026)</li>
+<li><strong>Zombie servers waste 20-30% of data center energy</strong>
+(LBNL 2024)</li>
+<li><strong>Carbon-aware temporal shifting can reduce emissions by
+30-50%</strong> for deferrable workloads (Sukprasert et al. 2023)</li>
+<li><strong>RL-based optimization outperforms static policies</strong>
+by 50%+ on cold-start/carbon tradeoffs (Sun et al. 2026)</li>
+</ol>
+<hr />
+<h2 id="implementation-guidance-for-zon-radiance">9. Implementation
+Guidance for ZON Radiance</h2>
+<h3 id="ao-server-clustering-integration">9.1 A/O Server: Clustering
+Integration</h3>
+<p>The A/O Server should implement workload classification as a
+<strong>pre-clustering step</strong>:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    A/O SERVER PIPELINE                        │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  1. COLLECT: Gather metrics from all probes                  │
+│     └─▶ Build workload fingerprint vector per server         │
+│                                                              │
+│  2. CLASSIFY: Apply decision tree (Section 3.1)              │
+│     └─▶ Label each server: cpu/mem/io/gpu/idle/mixed         │
+│     └─▶ Assign confidence score                              │
+│                                                              │
+│  3. CLUSTER: Group servers by behavior similarity            │
+│     └─▶ Use classification as a feature (not sole basis)     │
+│     └─▶ K-means or DBSCAN on fingerprint vectors             │
+│     └─▶ Clusters naturally align with workload types         │
+│                                                              │
+│  4. PROFILE: Assign power profile per cluster                │
+│     └─▶ Map cluster → workload type → power config           │
+│     └─▶ Apply time-of-day adjustments                        │
+│                                                              │
+│  5. PREDICT: Forecast next-period workload type              │
+│     └─▶ Pre-configure power profiles proactively             │
+│                                                              │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="e-rad-optimization-selection-logic">9.2 E-RAD: Optimization
+Selection Logic</h3>
+<p>E-RAD should use workload classification to select optimization
+strategies:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>OPTIMIZATION_STRATEGY_MAP <span class="op">=</span> {</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;cpu_bound&#39;</span>: {</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;optimize_non_cpu_subsystems&#39;</span>, <span class="st">&#39;consolidate_underutilized&#39;</span>],</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;schedule_during_low_carbon&#39;</span>],</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;reduce_cpu_frequency&#39;</span>],  <span class="co"># Would hurt performance</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;memory_bound&#39;</span>: {</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;reduce_cpu_frequency&#39;</span>, <span class="st">&#39;disable_turbo_boost&#39;</span>],</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;optimize_numa_placement&#39;</span>, <span class="st">&#39;consolidate_similar&#39;</span>],</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;reduce_uncore_frequency&#39;</span>],  <span class="co"># Would hurt memory bandwidth</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;io_bound&#39;</span>: {</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;aggressive_cpu_dvfs&#39;</span>, <span class="st">&#39;enable_deep_cstates&#39;</span>, <span class="st">&#39;consolidate&#39;</span>],</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;schedule_batch_offpeak&#39;</span>, <span class="st">&#39;optimize_io_scheduler&#39;</span>],</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;reduce_disk_power&#39;</span>, <span class="st">&#39;reduce_network_power&#39;</span>],</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;gpu_bound&#39;</span>: {</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;gpu_power_capping&#39;</span>, <span class="st">&#39;reduce_cpu_for_gpu_workloads&#39;</span>],</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;kernel_level_gpu_dvfs&#39;</span>, <span class="st">&#39;optimize_pcie_power&#39;</span>],</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;reduce_gpu_memory_clock&#39;</span>],  <span class="co"># Would hurt bandwidth</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;idle&#39;</span>: {</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;maximum_power_savings&#39;</span>, <span class="st">&#39;consolidate_and_suspend&#39;</span>],</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;flag_for_decommission_review&#39;</span>],</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;any_performance_optimization&#39;</span>],  <span class="co"># No workload to optimize</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;balanced&#39;</span>: {</span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;primary&#39;</span>: [<span class="st">&#39;moderate_dvfs&#39;</span>, <span class="st">&#39;schedutil_governor&#39;</span>],</span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;secondary&#39;</span>: [<span class="st">&#39;time_aware_adjustments&#39;</span>, <span class="st">&#39;consolidation_during_troughs&#39;</span>],</span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;avoid&#39;</span>: [<span class="st">&#39;aggressive_single_dimension_optimization&#39;</span>],</span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="probe-requirements">9.3 Probe Requirements</h3>
+<p>For workload classification, probes must collect these metrics at
+minimum:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">required_metrics</span><span class="kw">:</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Collected every 30 seconds</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">high_frequency</span><span class="kw">:</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> cpu_utilization_per_core</span><span class="co">    # Per-core CPU %</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> memory_utilization</span><span class="co">          # Total memory %</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> disk_iops_read</span><span class="co">              # Read IOPS</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> disk_iops_write</span><span class="co">             # Write IOPS</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> disk_throughput_read_mbps</span><span class="co">   # Read MB/s</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> disk_throughput_write_mbps</span><span class="co">  # Write MB/s</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> network_rx_bytes</span><span class="co">            # Network receive bytes/s</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> network_tx_bytes</span><span class="co">            # Network transmit bytes/s</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> iowait_percent</span><span class="co">              # CPU iowait %</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> gpu_utilization</span><span class="co">             # GPU % (if present)</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> gpu_power_watts</span><span class="co">             # GPU power (if present)</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # Collected every 5 minutes (hardware counters — higher overhead)</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">medium_frequency</span><span class="kw">:</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> instructions_per_cycle</span><span class="co">      # IPC from perf counters</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> llc_miss_rate</span><span class="co">               # Last-level cache miss ratio</span></span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> context_switches_per_sec</span><span class="co">    # Context switch rate</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> memory_bandwidth_utilization</span><span class="co"> # Memory bus utilization %</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="co">  # Collected every 15 minutes (derived/aggregated)</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">low_frequency</span><span class="kw">:</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> cpu_util_variance_1h</span><span class="co">        # Utilization stability</span></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> cpu_util_trend_1h</span><span class="co">           # Utilization direction</span></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> workload_classification</span><span class="co">     # Computed classification</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> classification_confidence</span><span class="co">   # Confidence score</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> active_connections</span><span class="co">          # Network connections</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> process_count</span><span class="co">               # Running processes</span></span></code></pre></div>
+<h3 id="recommended-implementation-phases">9.4 Recommended
+Implementation Phases</h3>
+<pre><code>Phase 1: Basic Classification (Week 1-2)
+├── Implement CPU/IO/Idle detection using basic metrics
+├── cpu_util, iowait, disk_iops, network_throughput
+├── Simple threshold-based decision tree
+└── Apply conservative power profiles
+
+Phase 2: Hardware Counter Integration (Week 3-4)
+├── Add IPC, LLC miss rate, memory stall detection
+├── Enable memory-bound classification
+├── Refine thresholds based on fleet data
+└── Add confidence scoring
+
+Phase 3: GPU Support (Week 5-6)
+├── Integrate nvidia-smi / DCGM metrics
+├── GPU-bound classification
+├── GPU power capping optimization
+└── Training vs inference detection
+
+Phase 4: Prediction (Week 7-10)
+├── Collect 4+ weeks of classified data
+├── Train XGBoost workload predictor
+├── Implement proactive profile switching
+└── Add time-of-day adjustments
+
+Phase 5: Advanced (Week 11+)
+├── Carbon-aware temporal shifting
+├── RL-based optimization (per Sun et al. 2026)
+├── Cross-cluster knowledge transfer (E-RAD)
+└── Continuous model retraining</code></pre>
+<hr />
+<h2 id="appendix-a-linux-commands-quick-reference">Appendix A: Linux
+Commands Quick Reference</h2>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># === CPU Metrics ===</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall CPU utilization</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="ex">mpstat</span> <span class="at">-P</span> ALL 1 5</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co"># CPU frequency and C-state residency</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="ex">turbostat</span> <span class="at">--interval</span> 5</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Set CPU governor</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> schedutil</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Set max frequency (example: 2.4 GHz)</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-u</span> 2400MHz</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="co"># === Memory Metrics ===</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Memory utilization</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="fu">free</span> <span class="at">-m</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="co"># NUMA statistics</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a><span class="ex">numastat</span> <span class="at">-m</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a><span class="co"># === Disk Metrics ===</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Disk I/O statistics</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a><span class="ex">iostat</span> <span class="at">-xz</span> 1 5</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a><span class="co"># === Network Metrics ===</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Network throughput</span></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a><span class="ex">sar</span> <span class="at">-n</span> DEV 1 5</span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a><span class="co"># === Hardware Performance Counters ===</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a><span class="co"># IPC and cache metrics</span></span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> instructions,cycles,cache-references,cache-misses <span class="at">-a</span> sleep 10</span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Memory stall detection</span></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> cycle_activity.stalls_mem_any,cycles <span class="at">-a</span> sleep 10</span>
+<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a><span class="co"># === GPU Metrics (NVIDIA) ===</span></span>
+<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1"></a><span class="co"># GPU utilization and power</span></span>
+<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">--query-gpu</span><span class="op">=</span>utilization.gpu,utilization.memory,power.draw,power.limit <span class="dt">\</span></span>
+<span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1"></a>           <span class="at">--format</span><span class="op">=</span>csv <span class="at">-l</span> 5</span>
+<span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a><span class="co"># GPU frequency</span></span>
+<span id="cb30-42"><a href="#cb30-42" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">--query-gpu</span><span class="op">=</span>clocks.current.graphics,clocks.max.graphics <span class="dt">\</span></span>
+<span id="cb30-43"><a href="#cb30-43" aria-hidden="true" tabindex="-1"></a>           <span class="at">--format</span><span class="op">=</span>csv <span class="at">-l</span> 5</span>
+<span id="cb30-44"><a href="#cb30-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-45"><a href="#cb30-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Set GPU power limit (example: 250W)</span></span>
+<span id="cb30-46"><a href="#cb30-46" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-pl</span> 250</span>
+<span id="cb30-47"><a href="#cb30-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-48"><a href="#cb30-48" aria-hidden="true" tabindex="-1"></a><span class="co"># === Combined Monitoring ===</span></span>
+<span id="cb30-49"><a href="#cb30-49" aria-hidden="true" tabindex="-1"></a><span class="co"># All-in-one system monitoring</span></span>
+<span id="cb30-50"><a href="#cb30-50" aria-hidden="true" tabindex="-1"></a><span class="ex">dstat</span> <span class="at">-tcmdn</span> <span class="at">--disk-util</span> 5</span></code></pre></div>
+<h2 id="appendix-b-power-savings-estimation-formula">Appendix B: Power
+Savings Estimation Formula</h2>
+<p>For estimating power savings from DVFS:</p>
+<pre><code>P_dynamic = C × V² × f
+
+Where:
+  C = capacitance (constant for given hardware)
+  V = voltage
+  f = frequency
+
+Since V scales roughly linearly with f:
+  P_dynamic ∝ f³
+
+Therefore:
+  Reducing frequency by 20% → Power reduction ≈ 1 - 0.8³ = 49% of dynamic power
+  Reducing frequency by 30% → Power reduction ≈ 1 - 0.7³ = 66% of dynamic power
+
+But total server power = P_static + P_dynamic
+  P_static ≈ 30-60% of total (varies by server)
+  
+Realistic savings:
+  20% freq reduction → 15-25% total power savings (memory-bound)
+  30% freq reduction → 20-35% total power savings (I/O-bound)
+  
+Note: These are theoretical maximums. Actual savings depend on:
+  - Static vs dynamic power ratio of specific hardware
+  - Workload sensitivity to frequency
+  - Cooling overhead changes
+  - Power supply efficiency curve</code></pre>
+<h2 id="appendix-c-glossary">Appendix C: Glossary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DVFS</strong></td>
+<td>Dynamic Voltage and Frequency Scaling — adjusting CPU voltage and
+clock speed</td>
+</tr>
+<tr>
+<td><strong>IPC</strong></td>
+<td>Instructions Per Cycle — measure of CPU efficiency</td>
+</tr>
+<tr>
+<td><strong>LLC</strong></td>
+<td>Last-Level Cache — shared cache closest to main memory</td>
+</tr>
+<tr>
+<td><strong>TDP</strong></td>
+<td>Thermal Design Power — maximum sustained power for a processor</td>
+</tr>
+<tr>
+<td><strong>C-State</strong></td>
+<td>CPU idle power state (C0=active, C1-C8=progressively deeper
+sleep)</td>
+</tr>
+<tr>
+<td><strong>P-State</strong></td>
+<td>CPU performance state (P0=max performance, Pn=min)</td>
+</tr>
+<tr>
+<td><strong>RAPL</strong></td>
+<td>Running Average Power Limit — Intel’s power measurement/capping
+interface</td>
+</tr>
+<tr>
+<td><strong>DCGM</strong></td>
+<td>Data Center GPU Manager — NVIDIA’s GPU monitoring/management
+tool</td>
+</tr>
+<tr>
+<td><strong>EPB</strong></td>
+<td>Energy Performance Bias — Intel hint register (0=performance,
+15=power)</td>
+</tr>
+<tr>
+<td><strong>Uncore</strong></td>
+<td>CPU components outside cores: LLC, memory controller,
+interconnect</td>
+</tr>
+<tr>
+<td><strong>Zombie Server</strong></td>
+<td>Server that is powered on but performing no useful work</td>
+</tr>
+<tr>
+<td><strong>SLA</strong></td>
+<td>Service Level Agreement — performance guarantee</td>
+</tr>
+<tr>
+<td><strong>Noisy Neighbor</strong></td>
+<td>Co-located workload that degrades another’s performance</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>This document is a living reference. Update as new research
+emerges and as ZON Radiance fleet data validates or refines the
+thresholds and strategies described here.</em></p>
+</body>
+</html>

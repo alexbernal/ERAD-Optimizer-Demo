@@ -1,0 +1,56 @@
+{
+  "profile_id": "hpe_proliant_dl560_gen11",
+  "vendor": "HPE",
+  "model": "ProLiant DL560 Gen11",
+  "category": "cpu_general",
+  "form_factor": "4U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 4,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 1400,
+    "idle_power_watts": 350,
+    "typical_power_watts": 900,
+    "max_power_watts": 1600
+  },
+  "memory": {
+    "max_gb": 16384,
+    "type": "DDR5",
+    "channels": 32
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C3",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "HPE iLO"
+  },
+  "common_use_cases": [
+    "SAP HANA",
+    "Large VMs",
+    "In-memory databases"
+  ],
+  "market_prevalence": "medium"
+}

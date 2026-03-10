@@ -1,0 +1,55 @@
+{
+  "policy_id": "supermicro_as_2125gs_tnrt__deep_idle__cost_optimization__v1",
+  "version": 1,
+  "hardware_profile": "supermicro_as_2125gs_tnrt",
+  "state": "deep_idle",
+  "goal": "cost_optimization",
+  "description": "Cost Optimization optimization for Supermicro AS-2125GS-TNRT in deep idle state (< 3% CPU)",
+  "actions": {
+    "set_power_limit": {
+      "value_watts": 192,
+      "formula": "idle_power * 1.1",
+      "enabled": true,
+      "priority": 1,
+      "method": "rapl"
+    },
+    "set_governor": {
+      "value": "schedutil",
+      "enabled": true,
+      "priority": 2
+    },
+    "set_c_state": {
+      "value": "C6",
+      "enabled": true,
+      "priority": 3
+    },
+    "vendor_power_cap": {
+      "tool": "Supermicro IPMI",
+      "enabled": true,
+      "priority": 10,
+      "note": "Use Supermicro IPMI for hardware-level power capping"
+    }
+  },
+  "effectiveness_scores": {
+    "set_power_limit": 0.7,
+    "set_governor": 0.65,
+    "set_c_state": 0.75,
+    "vendor_power_cap": 0.65
+  },
+  "avoid_list": [],
+  "parameters": {
+    "min_hold_time_seconds": 120,
+    "ramp_rate": "gradual",
+    "expected_power_reduction_percent": 10
+  },
+  "source": {
+    "type": "industry_standard",
+    "version": "v1.0",
+    "references": [
+      "AMD Power Management Guide",
+      "Supermicro Server Technical Specifications"
+    ]
+  },
+  "created_at": "2026-03-09T23:11:07.980346+00:00",
+  "updated_at": "2026-03-09T23:11:07.980346+00:00"
+}

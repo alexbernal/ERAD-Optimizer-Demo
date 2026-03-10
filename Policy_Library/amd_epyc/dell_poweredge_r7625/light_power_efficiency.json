@@ -1,0 +1,55 @@
+{
+  "policy_id": "dell_poweredge_r7625__light__power_efficiency__v1",
+  "version": 1,
+  "hardware_profile": "dell_poweredge_r7625",
+  "state": "light",
+  "goal": "power_efficiency",
+  "description": "Power Efficiency optimization for Dell PowerEdge R7625 in light state (3-15% CPU)",
+  "actions": {
+    "set_power_limit": {
+      "value_watts": 234,
+      "formula": "idle_power * 1.3",
+      "enabled": true,
+      "priority": 1,
+      "method": "rapl"
+    },
+    "set_governor": {
+      "value": "powersave",
+      "enabled": true,
+      "priority": 2
+    },
+    "set_c_state": {
+      "value": "C6",
+      "enabled": true,
+      "priority": 3
+    },
+    "vendor_power_cap": {
+      "tool": "Dell iDRAC",
+      "enabled": true,
+      "priority": 10,
+      "note": "Use Dell iDRAC for hardware-level power capping"
+    }
+  },
+  "effectiveness_scores": {
+    "set_power_limit": 0.8,
+    "set_governor": 0.75,
+    "set_c_state": 0.85,
+    "vendor_power_cap": 0.75
+  },
+  "avoid_list": [],
+  "parameters": {
+    "min_hold_time_seconds": 90,
+    "ramp_rate": "gradual",
+    "expected_power_reduction_percent": 25
+  },
+  "source": {
+    "type": "industry_standard",
+    "version": "v1.0",
+    "references": [
+      "AMD Power Management Guide",
+      "Dell Server Technical Specifications"
+    ]
+  },
+  "created_at": "2026-03-09T23:11:07.961671+00:00",
+  "updated_at": "2026-03-09T23:11:07.961671+00:00"
+}

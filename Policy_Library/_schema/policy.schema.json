@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zon.io/erad/policy.schema.json",
+  "title": "ERAD Policy",
+  "description": "Schema for ERAD server optimization policies",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "version",
+    "hardware_profile",
+    "state",
+    "goal",
+    "actions",
+    "effectiveness_scores",
+    "source"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+__[a-z_]+__[a-z_]+__v[0-9]+$",
+      "description": "Unique policy identifier: {profile}__{state}__{goal}__v{version}"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Policy version number"
+    },
+    "hardware_profile": {
+      "type": "string",
+      "description": "Reference to hardware profile ID"
+    },
+    "state": {
+      "type": "string",
+      "enum": ["deep_idle", "light", "moderate", "heavy", "burst"],
+      "description": "Server state this policy applies to"
+    },
+    "goal": {
+      "type": "string",
+      "enum": ["power_efficiency", "performance", "carbon_reduction", "cost_optimization", "latency_slo"],
+      "description": "Optimization goal"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable policy description"
+    },
+    "actions": {
+      "type": "object",
+      "description": "Optimization actions to apply",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["enabled"],
+        "properties": {
+          "value": {
+            "description": "Action value (string, number, or boolean)"
+          },
+          "value_watts": {
+            "type": "number",
+            "description": "Power limit in watts (for set_power_limit)"
+          },
+          "formula": {
+            "type": "string",
+            "description": "Formula for calculating value"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether this action is enabled"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Execution priority (lower = first)"
+          },
+          "method": {
+            "type": "string",
+            "description": "Implementation method (rapl, ipmi, vendor_tool)"
+          },
+          "condition": {
+            "type": "string",
+            "description": "Condition for applying this action"
+          },
+          "note": {
+            "type": "string",
+            "description": "Additional notes"
+          }
+        }
+      }
+    },
+    "effectiveness_scores": {
+      "type": "object",
+      "description": "Effectiveness score per action (0.0 - 1.0)",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "avoid_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Actions to avoid (learned from failures)"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "min_hold_time_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum time to hold this policy before switching"
+        },
+        "ramp_rate": {
+          "type": "string",
+          "enum": ["immediate", "fast", "moderate", "gradual", "very_slow"],
+          "description": "Rate of applying changes"
+        },
+        "expected_power_reduction_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Expected power reduction percentage"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["type", "version"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["industry_standard", "zon_universal", "local_experiment", "manual"],
+          "description": "Source of this policy"
+        },
+        "version": {
+          "type": "string",
+          "description": "Source version"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Reference documents"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

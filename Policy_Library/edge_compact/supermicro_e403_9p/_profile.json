@@ -1,0 +1,55 @@
+{
+  "profile_id": "supermicro_e403_9p",
+  "vendor": "Supermicro",
+  "model": "E403-9P",
+  "category": "edge_compact",
+  "form_factor": "tower",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon D-2700",
+    "codename": "Ice Lake-D",
+    "sockets": 1,
+    "cores_per_socket": 20,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.5
+  },
+  "power": {
+    "tdp_watts": 200,
+    "idle_power_watts": 40,
+    "typical_power_watts": 130,
+    "max_power_watts": 250
+  },
+  "memory": {
+    "max_gb": 512,
+    "type": "DDR4",
+    "channels": 4
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Supermicro IPMI"
+  },
+  "common_use_cases": [
+    "Edge",
+    "IoT gateway",
+    "Network appliance"
+  ],
+  "market_prevalence": "medium"
+}

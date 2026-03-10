@@ -1,0 +1,55 @@
+{
+  "profile_id": "supermicro_as_1115s_fwtrt",
+  "vendor": "Supermicro",
+  "model": "AS-1115S-FWTRT",
+  "category": "amd_epyc",
+  "form_factor": "1U",
+  "cpu": {
+    "vendor": "AMD",
+    "family": "EPYC 9004",
+    "codename": "Genoa",
+    "sockets": 1,
+    "cores_per_socket": 96,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.7
+  },
+  "power": {
+    "tdp_watts": 400,
+    "idle_power_watts": 85,
+    "typical_power_watts": 250,
+    "max_power_watts": 480
+  },
+  "memory": {
+    "max_gb": 6144,
+    "type": "DDR5",
+    "channels": 12
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C2",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Supermicro IPMI"
+  },
+  "common_use_cases": [
+    "Single-socket",
+    "Web",
+    "CDN"
+  ],
+  "market_prevalence": "medium"
+}

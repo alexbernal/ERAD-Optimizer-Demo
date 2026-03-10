@@ -1,0 +1,54 @@
+{
+  "profile_id": "hpe_proliant_dl380_gen11_lff",
+  "vendor": "HPE",
+  "model": "ProLiant DL380 Gen11 LFF",
+  "category": "storage_hdd",
+  "form_factor": "2U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 2,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 700,
+    "idle_power_watts": 160,
+    "typical_power_watts": 420,
+    "max_power_watts": 800
+  },
+  "memory": {
+    "max_gb": 8192,
+    "type": "DDR5",
+    "channels": 16
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "HPE iLO"
+  },
+  "common_use_cases": [
+    "Bulk storage",
+    "File server",
+    "Backup"
+  ],
+  "market_prevalence": "high"
+}

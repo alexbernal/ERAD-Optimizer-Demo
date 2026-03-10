@@ -1,0 +1,62 @@
+{
+  "profile_id": "supermicro_gpu_4124gs_tnr",
+  "vendor": "Supermicro",
+  "model": "GPU 4124GS-TNR",
+  "category": "gpu_training",
+  "form_factor": "4U",
+  "cpu": {
+    "vendor": "AMD",
+    "family": "EPYC 7003",
+    "codename": "Milan",
+    "sockets": 2,
+    "cores_per_socket": 64,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.5
+  },
+  "power": {
+    "tdp_watts": 6500,
+    "idle_power_watts": 950,
+    "typical_power_watts": 4400,
+    "max_power_watts": 6800
+  },
+  "memory": {
+    "max_gb": 4096,
+    "type": "DDR4",
+    "channels": 16
+  },
+  "gpu": {
+    "count": 8,
+    "model": "A100 SXM4",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 80,
+    "tdp_per_gpu_watts": 400
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C2"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1"
+    ],
+    "governors_available": [
+      "performance",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Supermicro IPMI",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": true
+    }
+  },
+  "common_use_cases": [
+    "ML training",
+    "HPC",
+    "Cloud GPU"
+  ],
+  "market_prevalence": "high"
+}

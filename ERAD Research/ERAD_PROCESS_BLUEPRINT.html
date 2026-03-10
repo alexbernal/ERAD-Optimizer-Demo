@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ERAD Process Blueprint</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+        h1 { color: #1a1a1a; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        h2 { color: #2c3e50; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-top: 30px; }
+        h3 { color: #34495e; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: bold; }
+        tr:nth-child(even) { background: #fafafa; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Monaco, monospace; font-size: 13px; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 11px; white-space: pre-wrap; word-wrap: break-word; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        strong { color: #c0392b; }
+    </style>
+</head>
+<body>
+<h1 id="erad-process-blueprint">ERAD Process Blueprint</h1>
+<h2 id="the-complete-server-optimization-learning-system-with-temporal-orchestration">The Complete Server Optimization Learning System with Temporal Orchestration</h2>
+<p><strong>Version</strong>: 2.0 REVISED<br />
+<strong>Status</strong>: DESIGN REVISED — Temporal Integration Complete<br />
+<strong>Date</strong>: March 9, 2026<br />
+<strong>Purpose</strong>: End-to-end blueprint for the ERAD Process within ZON Radiance<br />
+<strong>Decisions</strong>: See <a href="./ERAD_DECISIONS.md">ERAD_DECISIONS.md</a> for all finalized choices<br />
+<strong>Temporal Guide</strong>: See <a href="./TEMPORAL_FOR_DUMMIES_ERAD_EDITION.md">TEMPORAL_FOR_DUMMIES_ERAD_EDITION.md</a> for implementation details</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This blueprint defines the <strong>ERAD Process</strong> — a five-phase system that transforms raw server metrics into continuously improving optimization intelligence, orchestrated by <strong>Temporal</strong> for military-grade durability and scale.</p>
+<pre><code>PHASE 1: DATA COLLECTION &amp; STATE DISCOVERY
+         Probes → Metrics → K-Means Clustering → State Classification
+         [Temporal: ScheduledWorkflow every 30s per datacenter]
+                                    ↓
+PHASE 2: ADAPTIVE CLUSTERING
+         Rolling K-Means → Drift Detection → State Evolution
+         [Temporal: Long-running workflow with Continue-As-New]
+                                    ↓
+PHASE 3: POLICY GENERATION
+         States + Server Attributes + Research → Policies
+         [Temporal: Signals for live policy updates, Queries for inspection]
+                                    ↓
+PHASE 4: EXPERIMENTATION
+         Policies → Experiments → A/B Testing → Goal Optimization
+         [Temporal: Saga pattern for safe rollback, Child workflows for scatter-gather]
+                                    ↓
+PHASE 5: CONTINUOUS LEARNING
+         Experiment Data → Statistical Analysis → Algorithm Evolution
+         [Temporal: Scheduled batch analysis + real-time effectiveness updates]
+                                    ↓
+                        [LOOPS BACK TO PHASE 1]
+</code></pre>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-temporal-architecture-overview">Temporal Architecture Overview</a></li>
+<li><a href="#2-scope-alignment-analysis">Scope Alignment Analysis</a></li>
+<li><a href="#3-phase-1-data-collection--state-discovery">Phase 1: Data Collection &amp; State Discovery</a></li>
+<li><a href="#4-phase-2-adaptive-clustering">Phase 2: Adaptive Clustering</a></li>
+<li><a href="#5-phase-3-policy-generation">Phase 3: Policy Generation</a></li>
+<li><a href="#6-phase-4-experimentation-system">Phase 4: Experimentation System</a></li>
+<li><a href="#7-phase-5-continuous-learning-pipeline">Phase 5: Continuous Learning Pipeline</a></li>
+<li><a href="#8-technology-stack-alignment">Technology Stack Alignment</a></li>
+<li><a href="#9-database-schema-design">Database Schema Design</a></li>
+<li><a href="#10-implementation-roadmap">Implementation Roadmap</a></li>
+<li><a href="#11-production-checklist">Production Checklist</a></li>
+<li><a href="#12-scaling-guide">Scaling Guide</a></li>
+</ol>
+<hr />
+<h2 id="1-temporal-architecture-overview">1. Temporal Architecture Overview</h2>
+<h3 id="why-temporal-for-erad">Why Temporal for ERAD</h3>
+<p>Temporal provides <strong>durable execution</strong> — your code runs exactly as written, surviving:
+- Worker crashes
+- Network partitions
+- Datacenter failovers
+- Deployment updates</p>
+<h3 id="erad-phase-temporal-primitive-mapping">ERAD Phase → Temporal Primitive Mapping</h3>
+<table>
+<thead>
+<tr>
+<th>ERAD Phase</th>
+<th>Temporal Primitive</th>
+<th>Pattern</th>
+<th>Task Queue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase 1: State Discovery</strong></td>
+<td><code>Schedule</code></td>
+<td>Every 30s, cluster metrics into states</td>
+<td><code>erad-discovery</code></td>
+</tr>
+<tr>
+<td><strong>Phase 2: Adaptive Clustering</strong></td>
+<td><code>Continue-As-New</code></td>
+<td>Eternal workflow with drift detection</td>
+<td><code>erad-discovery</code></td>
+</tr>
+<tr>
+<td><strong>Phase 3: Policy Generation</strong></td>
+<td><code>Signal</code> / <code>Query</code></td>
+<td>Live policy injection, state inspection</td>
+<td><code>erad-policy</code></td>
+</tr>
+<tr>
+<td><strong>Phase 4: Experimentation</strong></td>
+<td><code>Saga</code> / <code>Child Workflow</code></td>
+<td>Safe rollback, scatter-gather</td>
+<td><code>erad-experiment</code></td>
+</tr>
+<tr>
+<td><strong>Phase 5: Continuous Learning</strong></td>
+<td><code>Scheduled Workflow</code></td>
+<td>Daily batch analysis</td>
+<td><code>erad-learning</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="complete-erad-temporal-architecture">Complete ERAD Temporal Architecture</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                         ERAD TEMPORAL ARCHITECTURE                               │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│  TEMPORAL CLOUD / SELF-HOSTED                                                   │
+│  ┌───────────────────────────────────────────────────────────────────────────┐  │
+│  │  Namespace: erad-prod                                                      │  │
+│  │  - Actions/sec limit: 10,000 (request increase for more)                  │  │
+│  │  - Retention: 30 days                                                      │  │
+│  │  - Search Attributes: server_id, datacenter_id, state, goal               │  │
+│  └───────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                  │
+│  SCHEDULES                                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │  state-discovery-{dc_id}     │ Every 30s  │ StateDiscoveryWorkflow      │   │
+│  │  policy-evaluation-{dc_id}   │ Every 5m   │ PolicyEvaluationWorkflow    │   │
+│  │  model-retraining            │ Daily 2AM  │ ModelRetrainingWorkflow     │   │
+│  │  experiment-analysis         │ Hourly     │ ExperimentAnalysisWorkflow  │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+│  LONG-RUNNING ENTITY WORKFLOWS (one per server)                                │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │  server-optimizer-{server_id}                                            │   │
+│  │  - Receives policy updates via Signals                                   │   │
+│  │  - Reports state via Queries                                             │   │
+│  │  - Executes optimizations via Saga pattern                               │   │
+│  │  - Uses Continue-As-New for longevity                                    │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+│  COORDINATION WORKFLOWS                                                         │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │  scatter-gather-{dc_id}      │ Coordinate DC-wide optimizations          │   │
+│  │  experiment-runner-{exp_id}  │ Manage A/B experiments                    │   │
+│  │  rollout-coordinator         │ Gradual policy rollout                    │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+│  TASK QUEUES                                                                    │
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐                 │
+│  │ erad-discovery  │  │ erad-policy     │  │ erad-optimizer  │                 │
+│  │ (CPU-heavy)     │  │ (Memory-heavy)  │  │ (I/O-heavy)     │                 │
+│  │ 10 Workers      │  │ 5 Workers       │  │ 20 Workers      │                 │
+│  └─────────────────┘  └─────────────────┘  └─────────────────┘                 │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="task-queue-strategy">Task Queue Strategy</h3>
+<table>
+<thead>
+<tr>
+<th>Task Queue</th>
+<th>Purpose</th>
+<th>Worker Profile</th>
+<th>Activities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>erad-discovery</code></td>
+<td>State clustering, metric analysis</td>
+<td>High CPU, moderate memory</td>
+<td><code>fetch_server_metrics</code>, <code>cluster_server_states</code>, <code>detect_cluster_drift</code></td>
+</tr>
+<tr>
+<td><code>erad-policy</code></td>
+<td>Policy generation, decision making</td>
+<td>Moderate CPU, high memory (for models)</td>
+<td><code>generate_policy</code>, <code>evaluate_policy</code>, <code>compute_optimization_decision</code></td>
+</tr>
+<tr>
+<td><code>erad-optimizer</code></td>
+<td>Apply optimizations to servers</td>
+<td>Low CPU, many concurrent connections</td>
+<td><code>apply_power_limit</code>, <code>change_cpu_governor</code>, <code>verify_optimization</code></td>
+</tr>
+<tr>
+<td><code>erad-experiment</code></td>
+<td>A/B experiment coordination</td>
+<td>Low resource, long-running</td>
+<td><code>measure_group_metric</code>, <code>analyze_experiment</code>, <code>record_experiment_results</code></td>
+</tr>
+<tr>
+<td><code>erad-learning</code></td>
+<td>Model training, pattern discovery</td>
+<td>GPU if available, high memory</td>
+<td><code>update_effectiveness_scores</code>, <code>discover_patterns</code>, <code>synthesize_knowledge</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-scope-alignment-analysis">2. Scope Alignment Analysis</h2>
+<h3 id="how-erad-process-fits-in-zon-radiance">How ERAD Process Fits in ZON Radiance</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                            ZON RADIANCE ARCHITECTURE                             │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │                    ERAD PROCESS (Temporal-Orchestrated)                  │   │
+│   │   ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────────┐   │   │
+│   │   │ Phase 1 │→ │ Phase 2 │→ │ Phase 3 │→ │ Phase 4 │→ │   Phase 5   │   │   │
+│   │   │  State  │  │Adaptive │  │ Policy  │  │ Experi- │  │ Continuous  │   │   │
+│   │   │Discovery│  │Clustering│ │  Gen    │  │  ment   │  │  Learning   │   │   │
+│   │   │ [Sched] │  │ [C-A-N] │  │ [Signal]│  │ [Saga]  │  │  [Batch]    │   │   │
+│   │   └─────────┘  └─────────┘  └─────────┘  └─────────┘  └─────────────┘   │   │
+│   └──────────────────────────────────┬──────────────────────────────────────┘   │
+│                                      │                                          │
+│                                      │ Integrates With                          │
+│                                      ▼                                          │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │                              A/O SERVER                                   │  │
+│   │   • Clustering (Extended)     • Experiments (Enhanced)                    │  │
+│   │   • Trends                    • Anomaly Detection                         │  │
+│   │   • Suggestions (Powered by ERAD)                                         │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                      │                                          │
+│                    ┌─────────────────┼─────────────────┐                        │
+│                    ▼                 ▼                 ▼                        │
+│             ┌────────────┐    ┌────────────┐    ┌────────────┐                  │
+│             │   Global   │    │   Local    │    │   Local    │                  │
+│             │  Optimizer │    │  Optimizer │    │  Optimizer │                  │
+│             └────────────┘    └─────┬──────┘    └─────┬──────┘                  │
+│                                     │                 │                         │
+│                                     ▼                 ▼                         │
+│                              [Probe A]          [Probe B]                       │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="current-state-vs-your-vision-updated-with-temporal">Current State vs. Your Vision (Updated with Temporal)</h3>
+<table>
+<thead>
+<tr>
+<th>Your Phase</th>
+<th>Current ZON Radiance</th>
+<th>Temporal Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Probes → K-Means → States</strong></td>
+<td>Probes collect metrics, use AgglomerativeClustering</td>
+<td><code>ScheduledWorkflow</code> every 30s with K-Means</td>
+</tr>
+<tr>
+<td><strong>2. Rolling/Adaptive Clustering</strong></td>
+<td>Full retrain every 60 minutes</td>
+<td><code>Continue-As-New</code> eternal workflow with drift detection</td>
+</tr>
+<tr>
+<td><strong>3. Policies from States</strong></td>
+<td>Programmatic optimizer logic</td>
+<td><code>Signals</code> for live policy injection, <code>Queries</code> for state</td>
+</tr>
+<tr>
+<td><strong>4. Experiments + Multi-Goal A/B</strong></td>
+<td>Basic A/B testing (one at a time)</td>
+<td><code>Saga</code> pattern, <code>Child Workflows</code> for parallel experiments</td>
+</tr>
+<tr>
+<td><strong>5. Continuous Learning</strong></td>
+<td>E-RAD spec exists but not implemented</td>
+<td><code>Scheduled Batch Workflow</code> with pattern discovery</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-phase-1-data-collection-state-discovery">3. Phase 1: Data Collection &amp; State Discovery</h2>
+<h3 id="temporal-implementation">Temporal Implementation</h3>
+<p>Phase 1 is implemented as a <strong>Scheduled Workflow</strong> that runs every 30 seconds per datacenter.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 1: DATA COLLECTION &amp; STATE DISCOVERY                    │
+│                    [Temporal: Scheduled Workflow, 30s interval]                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   SCHEDULE: state-discovery-{datacenter_id}                                     │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │  Interval: 30 seconds                                                      │ │
+│   │  Overlap Policy: SKIP (if previous run still running)                     │ │
+│   │  Retention: 7 days of schedule history                                    │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                       │                                         │
+│                                       ▼                                         │
+│   WORKFLOW: ERADStateDiscoveryWorkflow                                          │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   @workflow.defn(name=&quot;erad_state_discovery_v1&quot;)                          │ │
+│   │   class ERADStateDiscoveryWorkflow:                                        │ │
+│   │                                                                            │ │
+│   │       @workflow.run                                                        │ │
+│   │       async def run(self, input: StateDiscoveryInput):                    │ │
+│   │           # Activity 1: Fetch metrics (30s timeout, 3 retries)            │ │
+│   │           metrics = await workflow.execute_activity(                       │ │
+│   │               fetch_server_metrics,                                        │ │
+│   │               input.datacenter_id,                                         │ │
+│   │               start_to_close_timeout=timedelta(seconds=30),               │ │
+│   │               retry_policy=RetryPolicy(maximum_attempts=3),               │ │
+│   │           )                                                                │ │
+│   │                                                                            │ │
+│   │           # Activity 2: Cluster (60s timeout)                             │ │
+│   │           cluster_result = await workflow.execute_activity(                │ │
+│   │               cluster_server_states,                                       │ │
+│   │               args=[metrics, input.n_clusters],                           │ │
+│   │               start_to_close_timeout=timedelta(seconds=60),               │ │
+│   │           )                                                                │ │
+│   │                                                                            │ │
+│   │           # Activity 3: Label clusters                                    │ │
+│   │           # Activity 4: Detect drift                                      │ │
+│   │           # Activity 5: Persist assignments                               │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="complete-workflow-implementation">Complete Workflow Implementation</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+from datetime import timedelta
+from temporalio import workflow, activity
+from temporalio.common import RetryPolicy
+
+@dataclass
+class StateDiscoveryInput:
+    datacenter_id: str
+    n_clusters: int = 5  # 5 states (approved)
+
+@dataclass
+class StateDiscoveryOutput:
+    datacenter_id: str
+    servers_analyzed: int
+    state_distribution: dict[str, int]
+    drift_detected: bool
+    silhouette_score: float
+
+@workflow.defn(name=&quot;erad_state_discovery_v1&quot;)
+class ERADStateDiscoveryWorkflow:
+    &quot;&quot;&quot;
+    Phase 1 of ERAD: Discover current server states using K-Means clustering.
+
+    Runs on schedule every 30 seconds per datacenter.
+    Uses durable activities with proper timeouts and retries.
+    &quot;&quot;&quot;
+
+    @workflow.run
+    async def run(self, input: StateDiscoveryInput) -&gt; StateDiscoveryOutput:
+        workflow.logger.info(f&quot;Starting state discovery for {input.datacenter_id}&quot;)
+
+        # Step 1: Fetch current metrics for all servers
+        # - 30s timeout: Metrics API should respond quickly
+        # - 3 retries: Transient network failures are common
+        metrics = await workflow.execute_activity(
+            fetch_server_metrics,
+            input.datacenter_id,
+            start_to_close_timeout=timedelta(seconds=30),
+            retry_policy=RetryPolicy(
+                maximum_attempts=3,
+                initial_interval=timedelta(seconds=1),
+                backoff_coefficient=2.0,
+            ),
+        )
+
+        # Step 2: Run K-Means clustering
+        # - 60s timeout: Clustering is CPU-intensive
+        # - No retries: Deterministic, failure means bad data
+        cluster_result = await workflow.execute_activity(
+            cluster_server_states,
+            args=[metrics, input.n_clusters],
+            start_to_close_timeout=timedelta(seconds=60),
+        )
+
+        # Step 3: Label clusters based on centroids
+        labeled_states = await workflow.execute_activity(
+            label_clusters,
+            cluster_result.centroids,
+            start_to_close_timeout=timedelta(seconds=10),
+        )
+
+        # Step 4: Check for drift from previous run
+        drift_detected = await workflow.execute_activity(
+            detect_cluster_drift,
+            args=[input.datacenter_id, cluster_result.centroids],
+            start_to_close_timeout=timedelta(seconds=10),
+        )
+
+        # Step 5: Persist state assignments
+        await workflow.execute_activity(
+            persist_state_assignments,
+            args=[input.datacenter_id, cluster_result.assignments, labeled_states],
+            start_to_close_timeout=timedelta(seconds=30),
+        )
+
+        # Calculate state distribution
+        state_distribution = {}
+        for server_id, state_idx in cluster_result.assignments.items():
+            label = labeled_states[state_idx]
+            state_distribution[label] = state_distribution.get(label, 0) + 1
+
+        return StateDiscoveryOutput(
+            datacenter_id=input.datacenter_id,
+            servers_analyzed=len(metrics),
+            state_distribution=state_distribution,
+            drift_detected=drift_detected,
+            silhouette_score=cluster_result.silhouette_score,
+        )
+</code></pre>
+<h3 id="schedule-creation">Schedule Creation</h3>
+<pre><code class="language-python">from temporalio.client import (
+    Client,
+    Schedule,
+    ScheduleActionStartWorkflow,
+    ScheduleIntervalSpec,
+    ScheduleSpec,
+    ScheduleState,
+    ScheduleOverlapPolicy,
+    SchedulePolicy,
+)
+
+async def create_state_discovery_schedule(client: Client, datacenter_id: str):
+    &quot;&quot;&quot;
+    Create a schedule to run state discovery every 30 seconds.
+
+    ERAD requires frequent state updates to respond to workload changes.
+    30 seconds balances freshness with resource usage.
+    &quot;&quot;&quot;
+    schedule_id = f&quot;state-discovery-{datacenter_id}&quot;
+
+    await client.create_schedule(
+        schedule_id,
+        Schedule(
+            action=ScheduleActionStartWorkflow(
+                ERADStateDiscoveryWorkflow.run,
+                StateDiscoveryInput(datacenter_id=datacenter_id),
+                id=f&quot;state-discovery-{datacenter_id}&quot;,
+                task_queue=&quot;erad-discovery&quot;,
+            ),
+            spec=ScheduleSpec(
+                intervals=[
+                    ScheduleIntervalSpec(
+                        every=timedelta(seconds=30),
+                        offset=timedelta(seconds=0),
+                    )
+                ],
+            ),
+            policy=SchedulePolicy(
+                # Skip if previous run is still going
+                overlap=ScheduleOverlapPolicy.SKIP,
+            ),
+            state=ScheduleState(
+                note=f&quot;ERAD Phase 1: State discovery for datacenter {datacenter_id}&quot;,
+            ),
+        ),
+    )
+
+    print(f&quot;Created schedule: {schedule_id}&quot;)
+</code></pre>
+<h3 id="activity-implementations">Activity Implementations</h3>
+<pre><code class="language-python">from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+import numpy as np
+
+@activity.defn
+async def fetch_server_metrics(datacenter_id: str) -&gt; list[dict]:
+    &quot;&quot;&quot;
+    Fetch current metrics for all servers in a datacenter.
+
+    This is an Activity because it performs I/O (database/API query).
+    &quot;&quot;&quot;
+    activity.logger.info(f&quot;Fetching metrics for datacenter {datacenter_id}&quot;)
+
+    async with get_supabase_client() as client:
+        response = await client.table(&quot;server_metrics&quot;) \
+            .select(&quot;server_id, cpu_percent, power_watts, memory_percent, gpu_utilization&quot;) \
+            .eq(&quot;datacenter_id&quot;, datacenter_id) \
+            .order(&quot;recorded_at&quot;, desc=True) \
+            .limit(1000) \
+            .execute()
+
+        return response.data
+
+@activity.defn
+async def cluster_server_states(
+    metrics: list[dict],
+    n_clusters: int,
+) -&gt; ClusterResult:
+    &quot;&quot;&quot;
+    Run K-Means clustering on server metrics.
+
+    CPU-intensive but deterministic — no retries needed.
+    &quot;&quot;&quot;
+    activity.logger.info(f&quot;Clustering {len(metrics)} samples into {n_clusters} states&quot;)
+
+    # Extract feature vectors
+    features = np.array([
+        [m[&quot;cpu_percent&quot;], m[&quot;power_watts&quot;], m[&quot;memory_percent&quot;], m[&quot;gpu_utilization&quot;] or 0]
+        for m in metrics
+    ])
+
+    # Normalize
+    scaler = StandardScaler()
+    features_scaled = scaler.fit_transform(features)
+
+    # K-Means
+    kmeans = KMeans(n_clusters=n_clusters, init='k-means++', n_init=10, random_state=42)
+    labels = kmeans.fit_predict(features_scaled)
+
+    # Quality metric
+    sil_score = silhouette_score(features_scaled, labels)
+
+    # Get centroids in original scale
+    centroids = scaler.inverse_transform(kmeans.cluster_centers_)
+
+    # Build assignments
+    assignments = {metrics[i][&quot;server_id&quot;]: int(labels[i]) for i in range(len(metrics))}
+
+    return ClusterResult(
+        centroids=centroids.tolist(),
+        assignments=assignments,
+        silhouette_score=float(sil_score),
+    )
+
+@activity.defn
+async def label_clusters(centroids: list[list[float]]) -&gt; list[str]:
+    &quot;&quot;&quot;
+    Auto-generate state labels from centroid characteristics.
+
+    5 states: deep_idle, light, moderate, heavy, burst
+    &quot;&quot;&quot;
+    labels = []
+
+    for centroid in centroids:
+        cpu = centroid[0]
+        power = centroid[1]
+
+        # Activity level (5 states)
+        if cpu &lt; 3: activity_level = &quot;deep_idle&quot;
+        elif cpu &lt; 15: activity_level = &quot;light&quot;
+        elif cpu &lt; 50: activity_level = &quot;moderate&quot;
+        elif cpu &lt; 85: activity_level = &quot;heavy&quot;
+        else: activity_level = &quot;burst&quot;
+
+        # Power level
+        if power &lt; 40: power_level = &quot;very_low_power&quot;
+        elif power &lt; 80: power_level = &quot;low_power&quot;
+        elif power &lt; 150: power_level = &quot;medium_power&quot;
+        elif power &lt; 200: power_level = &quot;high_power&quot;
+        else: power_level = &quot;max_power&quot;
+
+        labels.append(f&quot;{activity_level}_{power_level}&quot;)
+
+    return labels
+</code></pre>
+<h3 id="bootstrap-cold-start-protocol">Bootstrap / Cold-Start Protocol</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           COLD-START PROTOCOL                                    │
+│                           [Temporal Workflow]                                    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   WORKFLOW: ColdStartWorkflow                                                   │
+│   - Triggered once per datacenter when ERAD is first deployed                   │
+│   - Uses durable timers to wait for sufficient data                             │
+│                                                                                  │
+│   STAGE 1: COLLECTION MODE (24-48 hours)                                        │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ • Start metrics collection schedule                                       │  │
+│   │ • Apply fallback states (industry defaults)                               │  │
+│   │ • await workflow.sleep(timedelta(hours=24))  # Durable timer             │  │
+│   │ • Check if sufficient data accumulated                                    │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                            │                                                     │
+│                            ▼                                                     │
+│   STAGE 2: INITIAL CLUSTERING                                                   │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ • Run K-Means on accumulated data                                        │  │
+│   │ • Validate with silhouette score                                         │  │
+│   │ • If quality &lt; 0.3: extend collection, await workflow.sleep(hours=12)    │  │
+│   │ • If quality &gt;= 0.3: proceed to state assignment                         │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                            │                                                     │
+│                            ▼                                                     │
+│   STAGE 3: ACTIVATE NORMAL OPERATION                                            │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ • Replace fallback states with data-derived states                       │  │
+│   │ • Start regular 30s discovery schedule                                   │  │
+│   │ • Start server optimizer workflows                                       │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="4-phase-2-adaptive-clustering">4. Phase 2: Adaptive Clustering</h2>
+<h3 id="temporal-implementation_1">Temporal Implementation</h3>
+<p>Phase 2 is implemented as a <strong>Long-Running Entity Workflow</strong> that uses <strong>Continue-As-New</strong> to run indefinitely without unbounded history growth.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        PHASE 2: ADAPTIVE CLUSTERING                              │
+│                        [Temporal: Continue-As-New Pattern]                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   WORKFLOW: AdaptiveClusteringWorkflow                                          │
+│   - One instance per datacenter                                                 │
+│   - Runs forever using Continue-As-New                                          │
+│   - Detects drift and triggers incremental/full retraining                     │
+│                                                                                  │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   @workflow.defn                                                           │ │
+│   │   class AdaptiveClusteringWorkflow:                                        │ │
+│   │       def __init__(self):                                                  │ │
+│   │           self._drift_scores: list[float] = []                            │ │
+│   │           self._last_full_retrain: datetime | None = None                 │ │
+│   │                                                                            │ │
+│   │       @workflow.run                                                        │ │
+│   │       async def run(self, state: AdaptiveClusteringState):                │ │
+│   │           cycles = 0                                                       │ │
+│   │           max_cycles = 500  # ~8 hours at 1 check/min                     │ │
+│   │                                                                            │ │
+│   │           while cycles &lt; max_cycles:                                      │ │
+│   │               # Check Temporal's suggestion                               │ │
+│   │               if workflow.info().is_continue_as_new_suggested():          │ │
+│   │                   break                                                    │ │
+│   │                                                                            │ │
+│   │               # Incremental update every 6 hours                          │ │
+│   │               drift = await self._incremental_update(state)               │ │
+│   │               self._drift_scores.append(drift)                            │ │
+│   │                                                                            │ │
+│   │               # Full retrain if severe drift                              │ │
+│   │               if drift &gt; SEVERE_DRIFT_THRESHOLD:                          │ │
+│   │                   await self._full_retrain(state)                         │ │
+│   │                                                                            │ │
+│   │               cycles += 1                                                  │ │
+│   │               await workflow.sleep(timedelta(minutes=1))                  │ │
+│   │                                                                            │ │
+│   │           # Continue-as-new with updated state                            │ │
+│   │           await workflow.wait_condition(workflow.all_handlers_finished)   │ │
+│   │           workflow.continue_as_new(state)                                 │ │
+│   │                                                                            │ │
+│   │       @workflow.signal                                                    │ │
+│   │       async def force_retrain(self):                                      │ │
+│   │           &quot;&quot;&quot;Signal to trigger immediate full retrain.&quot;&quot;&quot;                 │ │
+│   │           self._force_retrain = True                                      │ │
+│   │                                                                            │ │
+│   │       @workflow.query                                                     │ │
+│   │       def get_drift_history(self) -&gt; list[float]:                         │ │
+│   │           return self._drift_scores.copy()                                │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="complete-workflow-implementation_1">Complete Workflow Implementation</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+from datetime import timedelta, datetime
+from temporalio import workflow
+
+# Thresholds
+DRIFT_WARNING_THRESHOLD = 1.0
+SEVERE_DRIFT_THRESHOLD = 2.0
+INCREMENTAL_UPDATE_INTERVAL = timedelta(hours=6)
+MAX_CYCLES_BEFORE_CONTINUE_AS_NEW = 500
+
+@dataclass
+class AdaptiveClusteringState:
+    &quot;&quot;&quot;State persisted across Continue-As-New.&quot;&quot;&quot;
+    datacenter_id: str
+    baseline_centroids: list[list[float]]
+    total_incremental_updates: int
+    total_full_retrains: int
+    last_full_retrain_time: str | None
+    scaler_params: dict  # StandardScaler mean/std for consistency
+
+@workflow.defn(name=&quot;erad_adaptive_clustering_v1&quot;)
+class AdaptiveClusteringWorkflow:
+    &quot;&quot;&quot;
+    Phase 2 of ERAD: Maintain adaptive clustering with drift detection.
+
+    This is an ETERNAL workflow — it runs forever using Continue-As-New
+    to avoid unbounded history growth.
+
+    Key Temporal patterns:
+    - Continue-As-New: Prevents history overflow (~50K event limit)
+    - Signals: External trigger for force retrain
+    - Queries: Inspect drift history without side effects
+    - Durable timers: Sleep survives crashes
+    &quot;&quot;&quot;
+
+    def __init__(self):
+        self._drift_scores: list[float] = []
+        self._force_retrain = False
+        self._last_incremental_update = None
+
+    @workflow.run
+    async def run(self, state: AdaptiveClusteringState) -&gt; str:
+        cycles = 0
+
+        workflow.logger.info(
+            f&quot;Starting adaptive clustering for {state.datacenter_id}, &quot;
+            f&quot;total updates so far: {state.total_incremental_updates}&quot;
+        )
+
+        while cycles &lt; MAX_CYCLES_BEFORE_CONTINUE_AS_NEW:
+            # Check if Temporal suggests continue-as-new (history getting large)
+            if workflow.info().is_continue_as_new_suggested():
+                workflow.logger.info(&quot;Continue-as-new suggested, breaking early&quot;)
+                break
+
+            # Check if incremental update is due
+            now = workflow.now()
+            if self._last_incremental_update is None or \
+               (now - self._last_incremental_update) &gt; INCREMENTAL_UPDATE_INTERVAL:
+
+                # Perform incremental update
+                drift_score = await workflow.execute_activity(
+                    incremental_cluster_update,
+                    args=[state.datacenter_id, state.baseline_centroids, state.scaler_params],
+                    start_to_close_timeout=timedelta(minutes=5),
+                    heartbeat_timeout=timedelta(seconds=30),
+                )
+
+                self._drift_scores.append(drift_score)
+                self._last_incremental_update = now
+                state.total_incremental_updates += 1
+
+                workflow.logger.info(f&quot;Incremental update complete, drift={drift_score:.3f}&quot;)
+
+                # Check for severe drift or force retrain
+                if drift_score &gt; SEVERE_DRIFT_THRESHOLD or self._force_retrain:
+                    workflow.logger.warning(
+                        f&quot;Triggering full retrain: drift={drift_score:.3f}, forced={self._force_retrain}&quot;
+                    )
+
+                    # Full retrain
+                    new_centroids, new_scaler_params = await workflow.execute_activity(
+                        full_cluster_retrain,
+                        state.datacenter_id,
+                        start_to_close_timeout=timedelta(minutes=10),
+                        heartbeat_timeout=timedelta(seconds=60),
+                    )
+
+                    state.baseline_centroids = new_centroids
+                    state.scaler_params = new_scaler_params
+                    state.total_full_retrains += 1
+                    state.last_full_retrain_time = now.isoformat()
+                    self._drift_scores = []  # Reset drift history
+                    self._force_retrain = False
+
+            cycles += 1
+
+            # Wait before next check (durable timer)
+            await workflow.sleep(timedelta(minutes=1))
+
+        # CRITICAL: Wait for all signal/update handlers to finish
+        await workflow.wait_condition(workflow.all_handlers_finished)
+
+        # Continue-as-new with updated state
+        workflow.continue_as_new(state)
+
+    @workflow.signal
+    async def force_retrain(self) -&gt; None:
+        &quot;&quot;&quot;
+        Signal to trigger immediate full retrain.
+
+        Use case: Human operator notices issues, wants fresh clustering.
+        &quot;&quot;&quot;
+        workflow.logger.info(&quot;Force retrain signal received&quot;)
+        self._force_retrain = True
+
+    @workflow.signal
+    async def update_thresholds(self, warning: float, severe: float) -&gt; None:
+        &quot;&quot;&quot;
+        Signal to update drift thresholds without restarting.
+        &quot;&quot;&quot;
+        global DRIFT_WARNING_THRESHOLD, SEVERE_DRIFT_THRESHOLD
+        DRIFT_WARNING_THRESHOLD = warning
+        SEVERE_DRIFT_THRESHOLD = severe
+        workflow.logger.info(f&quot;Thresholds updated: warning={warning}, severe={severe}&quot;)
+
+    @workflow.query
+    def get_drift_history(self) -&gt; list[float]:
+        &quot;&quot;&quot;Query drift scores without affecting execution.&quot;&quot;&quot;
+        return self._drift_scores.copy()
+
+    @workflow.query
+    def get_status(self) -&gt; dict:
+        &quot;&quot;&quot;Query current status.&quot;&quot;&quot;
+        return {
+            &quot;drift_scores&quot;: self._drift_scores[-10:],  # Last 10
+            &quot;pending_force_retrain&quot;: self._force_retrain,
+            &quot;last_incremental_update&quot;: (
+                self._last_incremental_update.isoformat()
+                if self._last_incremental_update else None
+            ),
+        }
+</code></pre>
+<h3 id="drift-detection-activities">Drift Detection Activities</h3>
+<pre><code class="language-python">@activity.defn
+async def incremental_cluster_update(
+    datacenter_id: str,
+    baseline_centroids: list[list[float]],
+    scaler_params: dict,
+) -&gt; float:
+    &quot;&quot;&quot;
+    Perform incremental MiniBatchKMeans update.
+
+    Returns drift score (distance centroids have moved).
+    &quot;&quot;&quot;
+    activity.logger.info(f&quot;Incremental update for {datacenter_id}&quot;)
+
+    # Fetch recent samples (last 6 hours)
+    async with get_supabase_client() as client:
+        response = await client.table(&quot;server_metrics&quot;) \
+            .select(&quot;cpu_percent, power_watts, memory_percent, gpu_utilization&quot;) \
+            .eq(&quot;datacenter_id&quot;, datacenter_id) \
+            .gte(&quot;recorded_at&quot;, datetime.now(UTC) - timedelta(hours=6)) \
+            .execute()
+
+    if len(response.data) &lt; 100:
+        activity.logger.warning(&quot;Insufficient samples for update&quot;)
+        return 0.0
+
+    # Reconstruct scaler
+    scaler = StandardScaler()
+    scaler.mean_ = np.array(scaler_params[&quot;mean&quot;])
+    scaler.scale_ = np.array(scaler_params[&quot;scale&quot;])
+
+    # Extract and scale features
+    features = np.array([
+        [m[&quot;cpu_percent&quot;], m[&quot;power_watts&quot;], m[&quot;memory_percent&quot;], m[&quot;gpu_utilization&quot;] or 0]
+        for m in response.data
+    ])
+    features_scaled = scaler.transform(features)
+
+    # MiniBatchKMeans partial_fit
+    mbkmeans = MiniBatchKMeans(
+        n_clusters=len(baseline_centroids),
+        init=np.array(baseline_centroids),
+        n_init=1,
+        batch_size=256,
+    )
+    mbkmeans.partial_fit(features_scaled)
+
+    # Calculate drift
+    baseline = np.array(baseline_centroids)
+    current = mbkmeans.cluster_centers_
+    distances = np.linalg.norm(current - baseline, axis=1)
+    avg_drift = float(np.mean(distances))
+
+    # Heartbeat with progress
+    activity.heartbeat(f&quot;Drift calculated: {avg_drift:.3f}&quot;)
+
+    return avg_drift
+
+@activity.defn
+async def full_cluster_retrain(datacenter_id: str) -&gt; tuple[list, dict]:
+    &quot;&quot;&quot;
+    Complete retrain on sliding window data.
+
+    Long-running activity — uses heartbeating.
+    &quot;&quot;&quot;
+    activity.logger.info(f&quot;Full retrain for {datacenter_id}&quot;)
+
+    # Fetch 7 days of data
+    activity.heartbeat(&quot;Fetching historical data&quot;)
+    async with get_supabase_client() as client:
+        response = await client.table(&quot;server_metrics&quot;) \
+            .select(&quot;cpu_percent, power_watts, memory_percent, gpu_utilization&quot;) \
+            .eq(&quot;datacenter_id&quot;, datacenter_id) \
+            .gte(&quot;recorded_at&quot;, datetime.now(UTC) - timedelta(days=7)) \
+            .execute()
+
+    activity.heartbeat(f&quot;Processing {len(response.data)} samples&quot;)
+
+    features = np.array([
+        [m[&quot;cpu_percent&quot;], m[&quot;power_watts&quot;], m[&quot;memory_percent&quot;], m[&quot;gpu_utilization&quot;] or 0]
+        for m in response.data
+    ])
+
+    # Fresh K-Means
+    scaler = StandardScaler()
+    features_scaled = scaler.fit_transform(features)
+
+    kmeans = KMeans(n_clusters=5, init='k-means++', n_init=10, random_state=42)
+    kmeans.fit(features_scaled)
+
+    activity.heartbeat(&quot;Clustering complete&quot;)
+
+    return (
+        kmeans.cluster_centers_.tolist(),
+        {&quot;mean&quot;: scaler.mean_.tolist(), &quot;scale&quot;: scaler.scale_.tolist()},
+    )
+</code></pre>
+<hr />
+<h2 id="5-phase-3-policy-generation">5. Phase 3: Policy Generation</h2>
+<h3 id="temporal-implementation_2">Temporal Implementation</h3>
+<p>Phase 3 uses <strong>Signals</strong> for live policy updates and <strong>Queries</strong> for state inspection. Each server has a long-running <strong>Server Optimizer Workflow</strong> that receives policies.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        PHASE 3: POLICY GENERATION                                │
+│                        [Temporal: Signals + Queries + Entity Pattern]            │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   POLICY FLOW                                                                   │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   1. PolicyGeneratorService creates/updates policy                        │ │
+│   │                    │                                                       │ │
+│   │                    ▼                                                       │ │
+│   │   2. Signal sent to affected server workflows                             │ │
+│   │      await handle.signal(ServerOptimizerWorkflow.update_policy, policy)   │ │
+│   │                    │                                                       │ │
+│   │                    ▼                                                       │ │
+│   │   3. Server workflow receives signal, applies policy next cycle          │ │
+│   │                    │                                                       │ │
+│   │                    ▼                                                       │ │
+│   │   4. Query to verify policy applied                                       │ │
+│   │      status = await handle.query(ServerOptimizerWorkflow.get_status)      │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│   SERVER OPTIMIZER WORKFLOW (Entity Pattern)                                    │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   • One workflow per server (workflow_id = &quot;server-optimizer-{server_id}&quot;)│ │
+│   │   • Runs forever using Continue-As-New                                    │ │
+│   │   • Receives policy updates via Signals                                   │ │
+│   │   • Reports current state via Queries                                     │ │
+│   │   • Executes optimizations via Saga pattern (Phase 4)                     │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="server-optimizer-entity-workflow">Server Optimizer Entity Workflow</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+from datetime import timedelta
+from temporalio import workflow
+from temporalio.exceptions import ChildWorkflowError
+
+@dataclass
+class ServerOptimizerState:
+    &quot;&quot;&quot;State persisted across Continue-As-New.&quot;&quot;&quot;
+    server_id: str
+    current_policy_version: str | None
+    optimization_goal: str
+    total_optimizations: int
+    total_power_saved_kwh: float
+    last_optimization_time: str | None
+
+@dataclass
+class PolicyUpdate:
+    &quot;&quot;&quot;Policy sent via Signal.&quot;&quot;&quot;
+    policy_version: str
+    goal: str  # 'power_efficiency', 'performance', 'carbon', 'cost'
+    allowed_actions: dict
+    effectiveness_scores: dict
+    avoid_list: list[str]
+    parameters: dict
+
+@workflow.defn(name=&quot;erad_server_optimizer_v1&quot;)
+class ERADServerOptimizerWorkflow:
+    &quot;&quot;&quot;
+    Long-running entity workflow for a single server.
+
+    Key Temporal patterns:
+    - Entity Pattern: One workflow per server, started idempotently
+    - Signals: Receive policy updates without restart
+    - Queries: Inspect state without side effects
+    - Child Workflows: Delegate optimization execution (Saga)
+    - Continue-As-New: Run indefinitely
+    &quot;&quot;&quot;
+
+    def __init__(self):
+        self._policy: PolicyUpdate | None = None
+        self._pending_policies: list[PolicyUpdate] = []
+        self._last_state: str | None = None
+        self._circuit_open = False
+        self._failure_count = 0
+
+    @workflow.run
+    async def run(self, state: ServerOptimizerState) -&gt; str:
+        cycles = 0
+        max_cycles = 500  # Continue-as-new after ~8 hours
+
+        workflow.logger.info(f&quot;Starting optimizer for server {state.server_id}&quot;)
+
+        while cycles &lt; max_cycles:
+            if workflow.info().is_continue_as_new_suggested():
+                break
+
+            # Process pending policy updates
+            if self._pending_policies:
+                self._policy = self._pending_policies.pop(0)
+                workflow.logger.info(f&quot;Applied policy: {self._policy.policy_version}&quot;)
+
+            # Get current server state
+            try:
+                server_state = await workflow.execute_activity(
+                    get_server_state,
+                    state.server_id,
+                    start_to_close_timeout=timedelta(seconds=30),
+                )
+                self._last_state = server_state.state_label
+                self._circuit_open = False
+                self._failure_count = 0
+            except Exception as e:
+                self._failure_count += 1
+                if self._failure_count &gt;= 5:
+                    self._circuit_open = True
+                    workflow.logger.error(f&quot;Circuit breaker opened: {e}&quot;)
+                await workflow.sleep(timedelta(seconds=60))
+                cycles += 1
+                continue
+
+            # Check if optimization should be attempted
+            if self._policy and self._should_optimize(server_state):
+                try:
+                    # Execute optimization via child workflow (Saga pattern)
+                    result = await workflow.execute_child_workflow(
+                        OptimizationSagaWorkflow.run,
+                        OptimizationSagaInput(
+                            server_id=state.server_id,
+                            policy=self._policy,
+                            current_state=server_state,
+                        ),
+                        id=f&quot;optimize-{state.server_id}-{workflow.uuid4()[:8]}&quot;,
+                        execution_timeout=timedelta(minutes=10),
+                    )
+
+                    if result.status == &quot;success&quot;:
+                        state.total_optimizations += 1
+                        state.total_power_saved_kwh += result.power_saved_kwh
+                        state.last_optimization_time = workflow.now().isoformat()
+                        workflow.logger.info(
+                            f&quot;Optimization succeeded: {result.power_saved_kwh:.2f} kWh saved&quot;
+                        )
+                    else:
+                        workflow.logger.warning(f&quot;Optimization rolled back: {result.failure_reason}&quot;)
+
+                except ChildWorkflowError as e:
+                    workflow.logger.error(f&quot;Optimization failed: {e}&quot;)
+
+            cycles += 1
+            await workflow.sleep(timedelta(seconds=60))
+
+        # Update state before continue-as-new
+        if self._policy:
+            state.current_policy_version = self._policy.policy_version
+            state.optimization_goal = self._policy.goal
+
+        await workflow.wait_condition(workflow.all_handlers_finished)
+        workflow.continue_as_new(state)
+
+    def _should_optimize(self, server_state) -&gt; bool:
+        &quot;&quot;&quot;Determine if optimization should be attempted.&quot;&quot;&quot;
+        if not self._policy:
+            return False
+        if self._circuit_open:
+            return False
+
+        # Check against policy effectiveness scores
+        goal = self._policy.goal
+        if goal == &quot;power_efficiency&quot;:
+            return server_state.state_label in [&quot;heavy&quot;, &quot;burst&quot;, &quot;moderate&quot;]
+        elif goal == &quot;performance&quot;:
+            return server_state.state_label in [&quot;deep_idle&quot;, &quot;light&quot;]
+
+        return False
+
+    @workflow.signal
+    async def update_policy(self, policy: PolicyUpdate) -&gt; None:
+        &quot;&quot;&quot;
+        Receive a new policy from the control plane.
+
+        Signals are delivered in order and can be sent to running workflows
+        without interrupting their execution.
+        &quot;&quot;&quot;
+        workflow.logger.info(f&quot;Received policy update: {policy.policy_version}&quot;)
+        self._pending_policies.append(policy)
+
+    @workflow.signal
+    def request_immediate_optimization(self) -&gt; None:
+        &quot;&quot;&quot;Manually trigger optimization check.&quot;&quot;&quot;
+        workflow.logger.info(&quot;Immediate optimization requested&quot;)
+        # Set flag that causes optimization on next cycle
+
+    @workflow.query
+    def get_status(self) -&gt; dict:
+        &quot;&quot;&quot;
+        Query current optimizer status.
+
+        Queries are read-only and must be synchronous (def, not async def).
+        &quot;&quot;&quot;
+        return {
+            &quot;last_state&quot;: self._last_state,
+            &quot;policy_version&quot;: self._policy.policy_version if self._policy else None,
+            &quot;goal&quot;: self._policy.goal if self._policy else None,
+            &quot;circuit_open&quot;: self._circuit_open,
+            &quot;failure_count&quot;: self._failure_count,
+            &quot;pending_policies&quot;: len(self._pending_policies),
+        }
+
+    @workflow.query
+    def get_policy_details(self) -&gt; dict | None:
+        &quot;&quot;&quot;Query full policy details.&quot;&quot;&quot;
+        if not self._policy:
+            return None
+        return {
+            &quot;version&quot;: self._policy.policy_version,
+            &quot;goal&quot;: self._policy.goal,
+            &quot;allowed_actions&quot;: self._policy.allowed_actions,
+            &quot;avoid_list&quot;: self._policy.avoid_list,
+        }
+</code></pre>
+<h3 id="policy-broadcast-pattern">Policy Broadcast Pattern</h3>
+<pre><code class="language-python">async def broadcast_policy_update(
+    client: Client,
+    policy: PolicyUpdate,
+    server_ids: list[str],
+) -&gt; dict:
+    &quot;&quot;&quot;
+    Broadcast a policy update to all server optimizer workflows.
+
+    At scale (10K+ servers), use batching and parallel execution.
+    &quot;&quot;&quot;
+    results = {&quot;succeeded&quot;: 0, &quot;failed&quot;: 0, &quot;errors&quot;: []}
+
+    # Batch for efficiency
+    batch_size = 100
+    for i in range(0, len(server_ids), batch_size):
+        batch = server_ids[i:i + batch_size]
+
+        # Send signals in parallel
+        tasks = []
+        for server_id in batch:
+            workflow_id = f&quot;server-optimizer-{server_id}&quot;
+            handle = client.get_workflow_handle(workflow_id)
+            tasks.append(handle.signal(
+                ERADServerOptimizerWorkflow.update_policy,
+                policy,
+            ))
+
+        # Wait for batch
+        batch_results = await asyncio.gather(*tasks, return_exceptions=True)
+
+        for server_id, result in zip(batch, batch_results):
+            if isinstance(result, Exception):
+                results[&quot;failed&quot;] += 1
+                results[&quot;errors&quot;].append({&quot;server_id&quot;: server_id, &quot;error&quot;: str(result)})
+            else:
+                results[&quot;succeeded&quot;] += 1
+
+    return results
+</code></pre>
+<hr />
+<h2 id="6-phase-4-experimentation-system">6. Phase 4: Experimentation System</h2>
+<h3 id="temporal-implementation_3">Temporal Implementation</h3>
+<p>Phase 4 uses the <strong>Saga Pattern</strong> for safe rollback of optimizations and <strong>Child Workflows</strong> for scatter-gather experiment coordination.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                       PHASE 4: EXPERIMENTATION SYSTEM                            │
+│                       [Temporal: Saga + Child Workflows + Signals]               │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   SAGA PATTERN: Safe Optimization with Rollback                                 │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   Step 1: Reserve optimization slot     → Compensate: Release slot        │ │
+│   │   Step 2: Get current state (baseline)  → Compensate: None (read-only)    │ │
+│   │   Step 3: Apply power limit             → Compensate: Restore limit       │ │
+│   │   Step 4: Change CPU governor           → Compensate: Restore governor    │ │
+│   │   Step 5: Verify optimization           → Compensate: None (read-only)    │ │
+│   │                                                                            │ │
+│   │   If ANY step fails → Execute compensations in REVERSE order              │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│   EXPERIMENT RUNNER: Long-running A/B Test                                      │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   • Split servers into control/treatment groups                           │ │
+│   │   • Signal policy updates to each group                                   │ │
+│   │   • Collect metrics at intervals (durable timers)                         │ │
+│   │   • Can be stopped early via Signal                                       │ │
+│   │   • Analyze results and record learnings                                  │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="optimization-saga-workflow">Optimization Saga Workflow</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+from datetime import timedelta
+from temporalio import workflow, activity
+from temporalio.exceptions import ActivityError
+
+@dataclass
+class SagaStep:
+    &quot;&quot;&quot;Represents a step in the saga with its compensation.&quot;&quot;&quot;
+    name: str
+    completed: bool = False
+    compensation_activity: str | None = None
+    compensation_args: list | None = None
+
+@dataclass
+class OptimizationSagaInput:
+    server_id: str
+    policy: PolicyUpdate
+    current_state: ServerState
+
+@dataclass
+class OptimizationSagaResult:
+    status: str  # 'success', 'rolled_back', 'failed'
+    server_id: str
+    actions_applied: list[str]
+    power_saved_kwh: float
+    failure_reason: str | None
+
+@workflow.defn(name=&quot;erad_optimization_saga_v1&quot;)
+class OptimizationSagaWorkflow:
+    &quot;&quot;&quot;
+    Saga workflow for server optimization with safe rollback.
+
+    Key Temporal pattern:
+    - If ANY step fails, compensating actions are executed in REVERSE order
+    - Compensations are idempotent (can be retried safely)
+    - System reaches consistent state even on failure
+    &quot;&quot;&quot;
+
+    def __init__(self):
+        self._steps: list[SagaStep] = []
+        self._failed = False
+        self._failure_reason: str | None = None
+
+    @workflow.run
+    async def run(self, input: OptimizationSagaInput) -&gt; OptimizationSagaResult:
+        server_id = input.server_id
+        actions_applied = []
+        power_saved = 0.0
+
+        try:
+            # Step 1: Reserve optimization slot
+            await self._execute_step(
+                &quot;reserve_slot&quot;,
+                reserve_optimization_slot,
+                server_id,
+                compensation_activity=release_optimization_slot,
+                compensation_args=[server_id],
+            )
+
+            # Step 2: Get baseline state
+            baseline = await workflow.execute_activity(
+                get_server_state,
+                server_id,
+                start_to_close_timeout=timedelta(seconds=30),
+            )
+
+            # Step 3: Apply power limit (if in policy)
+            if &quot;power_limit&quot; in input.policy.allowed_actions:
+                target_watts = input.policy.allowed_actions[&quot;power_limit&quot;][&quot;max_watts&quot;]
+
+                await self._execute_step(
+                    &quot;apply_power_limit&quot;,
+                    apply_power_limit,
+                    args=[server_id, target_watts],
+                    compensation_activity=restore_power_limit,
+                    compensation_args=[server_id, baseline.power_limit_watts],
+                )
+                actions_applied.append(f&quot;power_limit={target_watts}W&quot;)
+
+            # Step 4: Change CPU governor (if in policy)
+            if &quot;cpu_governor&quot; in input.policy.allowed_actions:
+                target_governor = input.policy.allowed_actions[&quot;cpu_governor&quot;][&quot;default&quot;]
+
+                # Check avoid list
+                if target_governor not in input.policy.avoid_list:
+                    await self._execute_step(
+                        &quot;change_governor&quot;,
+                        change_cpu_governor,
+                        args=[server_id, target_governor],
+                        compensation_activity=change_cpu_governor,
+                        compensation_args=[server_id, baseline.cpu_governor],
+                    )
+                    actions_applied.append(f&quot;governor={target_governor}&quot;)
+
+            # Step 5: Verify optimization (read-only, no compensation)
+            verification = await workflow.execute_activity(
+                verify_optimization,
+                server_id,
+                start_to_close_timeout=timedelta(seconds=60),
+            )
+
+            if not verification.success:
+                raise Exception(f&quot;Verification failed: {verification.reason}&quot;)
+
+            power_saved = verification.power_saved_kwh
+
+            # Step 6: Release slot (success path)
+            await workflow.execute_activity(
+                release_optimization_slot,
+                server_id,
+                start_to_close_timeout=timedelta(seconds=30),
+            )
+
+            return OptimizationSagaResult(
+                status=&quot;success&quot;,
+                server_id=server_id,
+                actions_applied=actions_applied,
+                power_saved_kwh=power_saved,
+                failure_reason=None,
+            )
+
+        except Exception as e:
+            self._failed = True
+            self._failure_reason = str(e)
+
+            workflow.logger.error(f&quot;Saga failed: {e}, starting compensation&quot;)
+
+            # COMPENSATE in reverse order
+            await self._compensate()
+
+            return OptimizationSagaResult(
+                status=&quot;rolled_back&quot;,
+                server_id=server_id,
+                actions_applied=actions_applied,
+                power_saved_kwh=0.0,
+                failure_reason=self._failure_reason,
+            )
+
+    async def _execute_step(
+        self,
+        name: str,
+        activity_fn,
+        *args,
+        compensation_activity=None,
+        compensation_args=None,
+    ):
+        &quot;&quot;&quot;Execute a saga step and record for potential compensation.&quot;&quot;&quot;
+        step = SagaStep(
+            name=name,
+            compensation_activity=compensation_activity.__name__ if compensation_activity else None,
+            compensation_args=compensation_args,
+        )
+        self._steps.append(step)
+
+        # Execute the step
+        if args:
+            result = await workflow.execute_activity(
+                activity_fn,
+                *args,
+                start_to_close_timeout=timedelta(seconds=60),
+            )
+        else:
+            result = await workflow.execute_activity(
+                activity_fn,
+                start_to_close_timeout=timedelta(seconds=60),
+            )
+
+        step.completed = True
+        return result
+
+    async def _compensate(self):
+        &quot;&quot;&quot;Compensate all completed steps in reverse order.&quot;&quot;&quot;
+        workflow.logger.info(&quot;Starting compensation...&quot;)
+
+        # Reverse order
+        for step in reversed(self._steps):
+            if step.completed and step.compensation_activity:
+                try:
+                    workflow.logger.info(f&quot;Compensating step: {step.name}&quot;)
+
+                    # Get activity function by name
+                    comp_fn = globals()[step.compensation_activity]
+
+                    await workflow.execute_activity(
+                        comp_fn,
+                        *step.compensation_args if step.compensation_args else [],
+                        start_to_close_timeout=timedelta(seconds=60),
+                        retry_policy=workflow.RetryPolicy(maximum_attempts=5),
+                    )
+                except Exception as e:
+                    # Log but continue — must attempt all compensations
+                    workflow.logger.error(f&quot;Compensation failed for {step.name}: {e}&quot;)
+
+    @workflow.query
+    def get_saga_status(self) -&gt; dict:
+        return {
+            &quot;steps&quot;: [{&quot;name&quot;: s.name, &quot;completed&quot;: s.completed} for s in self._steps],
+            &quot;failed&quot;: self._failed,
+            &quot;failure_reason&quot;: self._failure_reason,
+        }
+</code></pre>
+<h3 id="experiment-runner-workflow">Experiment Runner Workflow</h3>
+<pre><code class="language-python">@dataclass
+class ExperimentConfig:
+    experiment_id: str
+    control_policy: PolicyUpdate
+    treatment_policy: PolicyUpdate
+    server_ids: list[str]
+    duration_hours: int
+    success_metric: str  # &quot;power_saved&quot;, &quot;latency&quot;, etc.
+    measurement_interval_minutes: int = 15
+
+@workflow.defn(name=&quot;erad_experiment_runner_v1&quot;)
+class ERADExperimentRunnerWorkflow:
+    &quot;&quot;&quot;
+    Manages A/B experiments with Thompson Sampling support.
+
+    Key Temporal patterns:
+    - Long-running workflow with durable timers
+    - External workflow signals to apply policies
+    - Can be stopped early via signal
+    - Gathers results from distributed measurements
+    &quot;&quot;&quot;
+
+    def __init__(self):
+        self._should_stop = False
+        self._results: dict[str, list[float]] = {&quot;control&quot;: [], &quot;treatment&quot;: []}
+
+    @workflow.run
+    async def run(self, config: ExperimentConfig) -&gt; dict:
+        workflow.logger.info(f&quot;Starting experiment: {config.experiment_id}&quot;)
+
+        # Split servers
+        midpoint = len(config.server_ids) // 2
+        control_servers = config.server_ids[:midpoint]
+        treatment_servers = config.server_ids[midpoint:]
+
+        # Apply policies via signals to server optimizer workflows
+        await self._apply_policies_to_group(control_servers, config.control_policy)
+        await self._apply_policies_to_group(treatment_servers, config.treatment_policy)
+
+        # Run experiment
+        end_time = workflow.now() + timedelta(hours=config.duration_hours)
+
+        while workflow.now() &lt; end_time and not self._should_stop:
+            # Collect metrics
+            control_metric = await workflow.execute_activity(
+                measure_group_metric,
+                args=[control_servers, config.success_metric],
+                start_to_close_timeout=timedelta(seconds=60),
+            )
+            self._results[&quot;control&quot;].append(control_metric)
+
+            treatment_metric = await workflow.execute_activity(
+                measure_group_metric,
+                args=[treatment_servers, config.success_metric],
+                start_to_close_timeout=timedelta(seconds=60),
+            )
+            self._results[&quot;treatment&quot;].append(treatment_metric)
+
+            # Check guardrails
+            guardrail_ok = await workflow.execute_activity(
+                check_experiment_guardrails,
+                args=[treatment_servers],
+                start_to_close_timeout=timedelta(seconds=30),
+            )
+
+            if not guardrail_ok:
+                workflow.logger.warning(&quot;Guardrail violated, stopping experiment&quot;)
+                self._should_stop = True
+                break
+
+            # Durable timer — survives crashes
+            await workflow.sleep(timedelta(minutes=config.measurement_interval_minutes))
+
+        # Analyze results
+        analysis = await workflow.execute_activity(
+            analyze_experiment,
+            self._results,
+            start_to_close_timeout=timedelta(seconds=60),
+        )
+
+        # Record results
+        await workflow.execute_activity(
+            record_experiment_results,
+            args=[config.experiment_id, analysis],
+            start_to_close_timeout=timedelta(seconds=30),
+        )
+
+        return {
+            &quot;experiment_id&quot;: config.experiment_id,
+            &quot;winner&quot;: analysis.winner,
+            &quot;confidence&quot;: analysis.confidence,
+            &quot;control_mean&quot;: analysis.control_mean,
+            &quot;treatment_mean&quot;: analysis.treatment_mean,
+            &quot;measurements&quot;: len(self._results[&quot;control&quot;]),
+            &quot;stopped_early&quot;: self._should_stop,
+        }
+
+    async def _apply_policies_to_group(
+        self,
+        server_ids: list[str],
+        policy: PolicyUpdate,
+    ):
+        &quot;&quot;&quot;Signal policy updates to a group of servers.&quot;&quot;&quot;
+        for server_id in server_ids:
+            handle = workflow.get_external_workflow_handle(
+                f&quot;server-optimizer-{server_id}&quot;
+            )
+            await handle.signal(
+                ERADServerOptimizerWorkflow.update_policy,
+                policy,
+            )
+
+    @workflow.signal
+    def stop_experiment(self) -&gt; None:
+        &quot;&quot;&quot;Early stop the experiment.&quot;&quot;&quot;
+        workflow.logger.info(&quot;Stop signal received&quot;)
+        self._should_stop = True
+
+    @workflow.query
+    def get_interim_results(self) -&gt; dict:
+        &quot;&quot;&quot;Get current experiment metrics.&quot;&quot;&quot;
+        control_mean = (
+            sum(self._results[&quot;control&quot;]) / len(self._results[&quot;control&quot;])
+            if self._results[&quot;control&quot;] else 0
+        )
+        treatment_mean = (
+            sum(self._results[&quot;treatment&quot;]) / len(self._results[&quot;treatment&quot;])
+            if self._results[&quot;treatment&quot;] else 0
+        )
+        return {
+            &quot;measurements&quot;: len(self._results[&quot;control&quot;]),
+            &quot;control_mean&quot;: control_mean,
+            &quot;treatment_mean&quot;: treatment_mean,
+            &quot;difference&quot;: treatment_mean - control_mean,
+        }
+</code></pre>
+<hr />
+<h2 id="7-phase-5-continuous-learning-pipeline">7. Phase 5: Continuous Learning Pipeline</h2>
+<h3 id="temporal-implementation_4">Temporal Implementation</h3>
+<p>Phase 5 is implemented as a <strong>Scheduled Batch Workflow</strong> that runs analysis periodically and updates effectiveness scores.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 5: CONTINUOUS LEARNING PIPELINE                         │
+│                    [Temporal: Scheduled Workflow + Batch Processing]             │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   SCHEDULE: erad-learning-pipeline                                              │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │  Frequency: Hourly (pattern discovery), Daily (model retraining)          │ │
+│   │  Task Queue: erad-learning                                                 │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│   WORKFLOW STEPS                                                                │
+│   ┌───────────────────────────────────────────────────────────────────────────┐ │
+│   │                                                                            │ │
+│   │   1. FETCH NEW RESULTS                                                    │ │
+│   │      └── Activity: fetch_new_experiment_results                           │ │
+│   │                                                                            │ │
+│   │   2. UPDATE EFFECTIVENESS SCORES                                          │ │
+│   │      └── Activity: update_effectiveness_scores (Bayesian update)          │ │
+│   │                                                                            │ │
+│   │   3. DISCOVER PATTERNS                                                    │ │
+│   │      └── Activity: discover_patterns (Association rules, time series)     │ │
+│   │      └── heartbeat_timeout for long-running analysis                      │ │
+│   │                                                                            │ │
+│   │   4. ANALYZE FAILURES                                                     │ │
+│   │      └── Activity: analyze_failures (Root cause, avoidance rules)         │ │
+│   │                                                                            │ │
+│   │   5. SYNTHESIZE KNOWLEDGE                                                 │ │
+│   │      └── Activity: synthesize_knowledge (Strategy playbook)               │ │
+│   │                                                                            │ │
+│   │   6. UPDATE POLICIES                                                      │ │
+│   │      └── Activity: update_policies (Increment versions)                   │ │
+│   │      └── Signal: Broadcast to affected server workflows                   │ │
+│   │                                                                            │ │
+│   └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="learning-pipeline-workflow">Learning Pipeline Workflow</h3>
+<pre><code class="language-python">@workflow.defn(name=&quot;erad_learning_pipeline_v1&quot;)
+class ERADLearningPipelineWorkflow:
+    &quot;&quot;&quot;
+    Continuous learning workflow that processes experiment results
+    and updates policies.
+
+    Key Temporal patterns:
+    - Scheduled execution (hourly/daily)
+    - Activity heartbeating for long-running analysis
+    - Child workflow for policy broadcast
+    &quot;&quot;&quot;
+
+    @workflow.run
+    async def run(self) -&gt; dict:
+        workflow.logger.info(&quot;Starting learning pipeline&quot;)
+
+        stats = {
+            &quot;experiments_processed&quot;: 0,
+            &quot;patterns_discovered&quot;: 0,
+            &quot;policies_updated&quot;: 0,
+        }
+
+        # Step 1: Fetch new experiment results
+        new_results = await workflow.execute_activity(
+            fetch_new_experiment_results,
+            start_to_close_timeout=timedelta(minutes=5),
+        )
+
+        if not new_results:
+            workflow.logger.info(&quot;No new results to process&quot;)
+            return stats
+
+        stats[&quot;experiments_processed&quot;] = len(new_results)
+
+        # Step 2: Update effectiveness scores (Bayesian)
+        await workflow.execute_activity(
+            update_effectiveness_scores,
+            new_results,
+            start_to_close_timeout=timedelta(minutes=10),
+        )
+
+        # Step 3: Discover patterns (can be long-running)
+        patterns = await workflow.execute_activity(
+            discover_patterns,
+            start_to_close_timeout=timedelta(minutes=30),
+            heartbeat_timeout=timedelta(seconds=60),
+        )
+        stats[&quot;patterns_discovered&quot;] = len(patterns)
+
+        # Step 4: Analyze failures
+        failure_rules = await workflow.execute_activity(
+            analyze_failures,
+            start_to_close_timeout=timedelta(minutes=15),
+        )
+
+        # Step 5: Synthesize knowledge
+        knowledge = await workflow.execute_activity(
+            synthesize_knowledge,
+            args=[patterns, failure_rules],
+            start_to_close_timeout=timedelta(minutes=10),
+        )
+
+        # Step 6: Update policies
+        updated_policies = await workflow.execute_activity(
+            update_policies,
+            knowledge,
+            start_to_close_timeout=timedelta(minutes=15),
+        )
+        stats[&quot;policies_updated&quot;] = len(updated_policies)
+
+        # Step 7: Broadcast updated policies to server workflows
+        if updated_policies:
+            await workflow.execute_child_workflow(
+                PolicyBroadcastWorkflow.run,
+                PolicyBroadcastInput(policies=updated_policies),
+                task_queue=&quot;erad-policy&quot;,
+            )
+
+        workflow.logger.info(f&quot;Learning pipeline complete: {stats}&quot;)
+        return stats
+</code></pre>
+<h3 id="learning-activities">Learning Activities</h3>
+<pre><code class="language-python">@activity.defn
+async def update_effectiveness_scores(results: list[dict]) -&gt; None:
+    &quot;&quot;&quot;
+    Update effectiveness scores using Bayesian inference.
+
+    For each (optimization × state × server_type × goal):
+    - win_count += 1 if treatment won
+    - loss_count += 1 if baseline won
+    - Recompute effectiveness = wins / (wins + losses) with confidence
+    &quot;&quot;&quot;
+    activity.logger.info(f&quot;Updating scores from {len(results)} experiments&quot;)
+
+    async with get_supabase_client() as client:
+        for result in results:
+            activity.heartbeat(f&quot;Processing {result['experiment_id']}&quot;)
+
+            # Determine winner
+            winner = result.get(&quot;winner&quot;, &quot;control&quot;)
+
+            # Update the relevant effectiveness record
+            opt_type = result.get(&quot;optimization_type&quot;)
+            state = result.get(&quot;state&quot;)
+            server_type = result.get(&quot;server_type&quot;)
+            goal = result.get(&quot;goal&quot;)
+
+            # Upsert with increment
+            if winner == &quot;treatment&quot;:
+                await client.rpc(&quot;increment_effectiveness_wins&quot;, {
+                    &quot;p_optimization_type&quot;: opt_type,
+                    &quot;p_state&quot;: state,
+                    &quot;p_server_type&quot;: server_type,
+                    &quot;p_goal&quot;: goal,
+                    &quot;p_effect_size&quot;: result.get(&quot;effect_size&quot;, 0),
+                })
+            else:
+                await client.rpc(&quot;increment_effectiveness_losses&quot;, {
+                    &quot;p_optimization_type&quot;: opt_type,
+                    &quot;p_state&quot;: state,
+                    &quot;p_server_type&quot;: server_type,
+                    &quot;p_goal&quot;: goal,
+                })
+
+@activity.defn
+async def discover_patterns() -&gt; list[dict]:
+    &quot;&quot;&quot;
+    Discover patterns in successful optimizations.
+
+    Long-running activity — uses heartbeating.
+    &quot;&quot;&quot;
+    activity.logger.info(&quot;Starting pattern discovery&quot;)
+    patterns = []
+
+    # Fetch successful optimizations
+    activity.heartbeat(&quot;Fetching data&quot;)
+    async with get_supabase_client() as client:
+        response = await client.table(&quot;optimization_instances&quot;) \
+            .select(&quot;*&quot;) \
+            .eq(&quot;success&quot;, True) \
+            .gte(&quot;created_at&quot;, datetime.now(UTC) - timedelta(days=30)) \
+            .execute()
+
+    data = response.data
+    activity.heartbeat(f&quot;Analyzing {len(data)} records&quot;)
+
+    # Association rule mining
+    activity.heartbeat(&quot;Mining association rules&quot;)
+    rules = mine_association_rules(data)
+    patterns.extend(rules)
+
+    # Time series patterns
+    activity.heartbeat(&quot;Analyzing time series&quot;)
+    temporal_patterns = analyze_temporal_patterns(data)
+    patterns.extend(temporal_patterns)
+
+    # Correlation detection
+    activity.heartbeat(&quot;Detecting correlations&quot;)
+    correlations = detect_correlations(data)
+    patterns.extend(correlations)
+
+    activity.logger.info(f&quot;Discovered {len(patterns)} patterns&quot;)
+    return patterns
+</code></pre>
+<hr />
+<h2 id="71-zon-master-experiments-database-recursive-learning">7.1 ZON Master Experiments Database (Recursive Learning)</h2>
+<h3 id="the-network-effect-cross-customer-learning">The Network Effect: Cross-Customer Learning</h3>
+<p>Every experiment run by ANY ZON Radiance customer feeds into a central knowledge base. The more customers we have, the smarter ALL deployments become.</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    ZON MASTER EXPERIMENTS DATABASE                               │
+│                    [Recursive Learning Across All Customers]                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   CUSTOMER A                 CUSTOMER B                 CUSTOMER C              │
+│   ┌─────────────┐            ┌─────────────┐            ┌─────────────┐         │
+│   │ 50 servers  │            │ 500 servers │            │ 10K servers │         │
+│   │ GPU workload│            │ CPU compute │            │ Mixed fleet │         │
+│   │ Exp: 10/mo  │            │ Exp: 100/mo │            │ Exp: 1000/mo│         │
+│   └──────┬──────┘            └──────┬──────┘            └──────┬──────┘         │
+│          │                          │                          │                │
+│          └──────────────────────────┼──────────────────────────┘                │
+│                                     │                                           │
+│                                     ▼                                           │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │                    ZON MASTER EXPERIMENTS DB                             │   │
+│   │                                                                          │   │
+│   │  • ALL experiment results (anonymized)                                   │   │
+│   │  • ALL optimization outcomes                                             │   │
+│   │  • ALL failure patterns &amp; avoidance rules                                │   │
+│   │  • ALL hardware-specific learnings                                       │   │
+│   │  • ALL workload pattern discoveries                                      │   │
+│   │                                                                          │   │
+│   │  Total: 1,110 experiments/month → 13,320/year → MASSIVE training data   │   │
+│   │                                                                          │   │
+│   └──────────────────────────────────┬──────────────────────────────────────┘   │
+│                                      │                                          │
+│                                      ▼                                          │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │                    RECURSIVE LEARNING ENGINE                             │   │
+│   │                                                                          │   │
+│   │  1. Pattern Discovery: Find what works across ALL customers             │   │
+│   │  2. Hardware Profiles: Build universal optimization profiles            │   │
+│   │  3. Workload Signatures: Classify workloads, predict optimal policies   │   │
+│   │  4. Failure Prediction: Prevent failures before they happen             │   │
+│   │  5. Policy Synthesis: Generate better starting policies                 │   │
+│   │                                                                          │   │
+│   └──────────────────────────────────┬──────────────────────────────────────┘   │
+│                                      │                                          │
+│                                      ▼                                          │
+│                           BACK TO ALL CUSTOMERS                                 │
+│                    (Improved policies, smarter defaults)                        │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="experiment-logger-workflow">Experiment Logger Workflow</h3>
+<p>Every experiment automatically logs to ZON Master DB via a child workflow:</p>
+<pre><code class="language-python">@dataclass
+class ExperimentRecord:
+    &quot;&quot;&quot;Every experiment gets logged to ZON Master DB.&quot;&quot;&quot;
+
+    # Identity (anonymized)
+    experiment_id: str
+    customer_id: str  # Hashed, not actual customer name
+    deployment_id: str
+
+    # Context
+    server_count: int
+    hardware_profile: str  # 'gpu_heavy', 'cpu_compute', 'mixed', etc.
+    workload_signature: str  # Classified workload type
+    datacenter_region: str  # Coarse region, not exact location
+
+    # Experiment Design
+    experiment_type: str  # 'ab_test', 'bandit', 'factorial'
+    optimization_type: str  # 'power_limit', 'governor', 'c_state', etc.
+    state_context: str  # 'deep_idle', 'heavy', etc.
+    goal: str  # 'power_efficiency', 'performance', etc.
+    control_policy: dict
+    treatment_policy: dict
+
+    # Results
+    winner: str  # 'control', 'treatment', 'inconclusive'
+    effect_size: float  # Cohen's d or similar
+    confidence: float
+    power_saved_kwh: float
+    latency_impact_ms: float
+    success: bool
+    failure_reason: str | None
+
+
+@workflow.defn(name=&quot;zon_experiment_logger_v1&quot;)
+class ZONExperimentLoggerWorkflow:
+    &quot;&quot;&quot;
+    Logs every experiment to ZON Master DB.
+    Runs as a child workflow of every experiment runner.
+    &quot;&quot;&quot;
+
+    @workflow.run
+    async def run(self, record: ExperimentRecord) -&gt; dict:
+        # Step 1: Anonymize and enrich record
+        enriched = await workflow.execute_activity(
+            anonymize_and_enrich,
+            record,
+            start_to_close_timeout=timedelta(seconds=30),
+        )
+
+        # Step 2: Log to ZON Master DB (central Supabase)
+        await workflow.execute_activity(
+            log_to_zon_master_db,
+            enriched,
+            start_to_close_timeout=timedelta(seconds=60),
+            retry_policy=RetryPolicy(maximum_attempts=5),  # Critical data
+        )
+
+        # Step 3: Extract patterns
+        patterns = await workflow.execute_activity(
+            extract_patterns_from_experiment,
+            enriched,
+            start_to_close_timeout=timedelta(seconds=30),
+        )
+
+        return {&quot;logged&quot;: True, &quot;patterns_extracted&quot;: len(patterns)}
+</code></pre>
+<h3 id="recursive-learning-pipeline-zon-central">Recursive Learning Pipeline (ZON Central)</h3>
+<pre><code class="language-python">@workflow.defn(name=&quot;zon_recursive_learning_v1&quot;)
+class ZONRecursiveLearningWorkflow:
+    &quot;&quot;&quot;
+    Scheduled workflow that synthesizes learnings from all customers.
+    Runs weekly on ZON central infrastructure.
+    &quot;&quot;&quot;
+
+    @workflow.run
+    async def run(self) -&gt; dict:
+        # Step 1: Fetch new experiments from all customers
+        new_experiments = await workflow.execute_activity(
+            fetch_all_customer_experiments,
+            start_to_close_timeout=timedelta(minutes=10),
+        )
+
+        # Step 2: Cluster by hardware profile
+        hardware_clusters = await workflow.execute_activity(
+            cluster_by_hardware_profile,
+            new_experiments,
+            start_to_close_timeout=timedelta(minutes=30),
+        )
+
+        # Step 3: Discover cross-customer patterns
+        patterns = await workflow.execute_activity(
+            discover_cross_customer_patterns,
+            hardware_clusters,
+            start_to_close_timeout=timedelta(minutes=30),
+        )
+
+        # Step 4: Generate universal policy recommendations
+        universal_policies = await workflow.execute_activity(
+            generate_universal_policies,
+            patterns,
+            start_to_close_timeout=timedelta(minutes=15),
+        )
+
+        # Step 5: Generate failure prevention rules
+        failure_rules = await workflow.execute_activity(
+            generate_failure_prevention_rules,
+            new_experiments,
+            start_to_close_timeout=timedelta(minutes=15),
+        )
+
+        # Step 6: Publish to customer deployments
+        # (Customers pull on their schedule)
+        await workflow.execute_activity(
+            publish_aggregated_learnings,
+            args=[universal_policies, failure_rules],
+            start_to_close_timeout=timedelta(minutes=5),
+        )
+
+        return {
+            &quot;experiments_processed&quot;: len(new_experiments),
+            &quot;patterns_discovered&quot;: len(patterns),
+            &quot;policies_generated&quot;: len(universal_policies),
+            &quot;failure_rules_created&quot;: len(failure_rules),
+        }
+</code></pre>
+<h3 id="privacy-preserving-data-flow">Privacy-Preserving Data Flow</h3>
+<table>
+<thead>
+<tr>
+<th>Data Type</th>
+<th>Customer DB</th>
+<th>ZON Master DB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server IDs</td>
+<td>✅ Real IDs</td>
+<td>❌ Hashed/anonymized</td>
+</tr>
+<tr>
+<td>Customer name</td>
+<td>✅ Full details</td>
+<td>❌ Hashed ID only</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>✅ Raw values</td>
+<td>✅ Aggregated only</td>
+</tr>
+<tr>
+<td>Policies</td>
+<td>✅ Full config</td>
+<td>✅ Structure only</td>
+</tr>
+<tr>
+<td>Hardware specs</td>
+<td>✅ Full details</td>
+<td>✅ Profile category</td>
+</tr>
+<tr>
+<td>Workload data</td>
+<td>✅ Full details</td>
+<td>✅ Signature only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Customer can opt-out of contributing to ZON Master DB while still receiving universal learnings.</strong></p>
+<h3 id="value-proposition">Value Proposition</h3>
+<pre><code>NEW CUSTOMER ONBOARDING:
+├── Day 1: Deploy with universal policies (learned from 10K+ experiments)
+├── Day 1: Automatic failure prevention (learned from others' mistakes)
+├── Day 7: Local learning starts refining universal recommendations
+└── Day 30: Customer's experiments contribute back to ecosystem
+
+RESULT: New customers start at 80% optimal instead of 0%
+</code></pre>
+<hr />
+<h2 id="8-technology-stack-alignment">8. Technology Stack Alignment</h2>
+<h3 id="required-technologies">Required Technologies</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Technology</th>
+<th>Existing in ZON?</th>
+<th>Temporal Integration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Workflow Orchestration</strong></td>
+<td>Temporal</td>
+<td>Yes</td>
+<td>Core of ERAD</td>
+</tr>
+<tr>
+<td><strong>Clustering</strong></td>
+<td>scikit-learn (KMeans, MiniBatchKMeans)</td>
+<td>No</td>
+<td>Activities</td>
+</tr>
+<tr>
+<td><strong>Data Storage</strong></td>
+<td>Supabase/PostgreSQL</td>
+<td>Yes</td>
+<td>Activity I/O</td>
+</tr>
+<tr>
+<td><strong>Statistics</strong></td>
+<td>scipy.stats, statsmodels</td>
+<td>Partial</td>
+<td>Activity analysis</td>
+</tr>
+<tr>
+<td><strong>ML Pipeline</strong></td>
+<td>Custom Python</td>
+<td>No</td>
+<td>Scheduled workflows</td>
+</tr>
+</tbody>
+</table>
+<h3 id="worker-fleet-configuration">Worker Fleet Configuration</h3>
+<pre><code class="language-python"># Production worker setup
+async def create_erad_workers(client: Client) -&gt; list[Worker]:
+    &quot;&quot;&quot;
+    Create the ERAD worker fleet.
+
+    Different task queues for different workload profiles.
+    &quot;&quot;&quot;
+    from temporalio.worker import Worker
+    from temporalio.worker.tuning import (
+        WorkerTuner,
+        ResourceBasedTunerConfig,
+        ResourceBasedSlotSupplier,
+        FixedSizeSlotSupplier,
+        PollerBehaviorAutoscaling,
+    )
+
+    workers = []
+
+    # Discovery workers (CPU-heavy)
+    discovery_worker = Worker(
+        client,
+        task_queue=&quot;erad-discovery&quot;,
+        workflows=[
+            ERADStateDiscoveryWorkflow,
+            AdaptiveClusteringWorkflow,
+        ],
+        activities=[
+            fetch_server_metrics,
+            cluster_server_states,
+            label_clusters,
+            detect_cluster_drift,
+            persist_state_assignments,
+            incremental_cluster_update,
+            full_cluster_retrain,
+        ],
+        tuner=WorkerTuner.create_composite(
+            workflow_supplier=FixedSizeSlotSupplier(100),
+            activity_supplier=ResourceBasedSlotSupplier(
+                ResourceBasedSlotConfig(minimum_slots=10, maximum_slots=200),
+                ResourceBasedTunerConfig(target_cpu_usage=0.85),
+            ),
+        ),
+        workflow_task_poller_behavior=PollerBehaviorAutoscaling(),
+    )
+    workers.append(discovery_worker)
+
+    # Optimizer workers (I/O-heavy, many connections)
+    optimizer_worker = Worker(
+        client,
+        task_queue=&quot;erad-optimizer&quot;,
+        workflows=[
+            ERADServerOptimizerWorkflow,
+            OptimizationSagaWorkflow,
+        ],
+        activities=[
+            get_server_state,
+            apply_power_limit,
+            change_cpu_governor,
+            verify_optimization,
+            reserve_optimization_slot,
+            release_optimization_slot,
+            restore_power_limit,
+        ],
+        tuner=WorkerTuner.create_composite(
+            workflow_supplier=FixedSizeSlotSupplier(500),  # Many server workflows
+            activity_supplier=FixedSizeSlotSupplier(1000),  # Many concurrent I/O
+        ),
+    )
+    workers.append(optimizer_worker)
+
+    # Learning workers (GPU/memory-heavy)
+    learning_worker = Worker(
+        client,
+        task_queue=&quot;erad-learning&quot;,
+        workflows=[
+            ERADLearningPipelineWorkflow,
+            PolicyBroadcastWorkflow,
+        ],
+        activities=[
+            fetch_new_experiment_results,
+            update_effectiveness_scores,
+            discover_patterns,
+            analyze_failures,
+            synthesize_knowledge,
+            update_policies,
+        ],
+        max_cached_workflows=500,
+    )
+    workers.append(learning_worker)
+
+    return workers
+</code></pre>
+<hr />
+<h2 id="9-database-schema-design">9. Database Schema Design</h2>
+<h3 id="new-tables-for-erad-process">New Tables for ERAD Process</h3>
+<pre><code class="language-sql">-- Phase 1 &amp; 2: State Definitions
+CREATE TABLE erad_state_definitions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    version INTEGER NOT NULL DEFAULT 1,
+    state_name TEXT NOT NULL,  -- 'deep_idle', 'light', 'moderate', 'heavy', 'burst'
+    cluster_index INTEGER NOT NULL,
+    centroid JSONB NOT NULL,  -- {&quot;cpu_percent&quot;: 5.0, &quot;power_watts&quot;: 45.0, ...}
+    threshold_rules JSONB,  -- Optional explicit thresholds
+    sample_count INTEGER DEFAULT 0,
+    silhouette_score DECIMAL,
+    is_active BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    expires_at TIMESTAMPTZ,
+    UNIQUE(state_name, version)
+);
+
+-- Phase 2: Drift History
+CREATE TABLE erad_drift_history (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    datacenter_id TEXT NOT NULL,
+    recorded_at TIMESTAMPTZ DEFAULT now(),
+    drift_score DECIMAL NOT NULL,
+    centroid_movements JSONB,  -- Per-cluster drift
+    samples_processed INTEGER,
+    action_taken TEXT,  -- 'none', 'incremental_update', 'full_retrain'
+    notes TEXT
+);
+
+-- Phase 3: Policies
+CREATE TABLE erad_policies (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    version INTEGER NOT NULL DEFAULT 1,
+    state_name TEXT NOT NULL,
+    server_type TEXT NOT NULL,  -- 'cpu_only', 'gpu_srv', 'hpc'
+    goal TEXT NOT NULL,  -- 'power_efficiency', 'performance', 'carbon', 'cost', 'latency_slo'
+    context JSONB NOT NULL,  -- Hardware, datacenter constraints
+    allowed_actions JSONB NOT NULL,  -- Actions and preferences
+    effectiveness_scores JSONB,  -- From E-RAD learning
+    avoid_list JSONB,  -- Actions to avoid
+    is_active BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    updated_at TIMESTAMPTZ DEFAULT now(),
+    UNIQUE(state_name, server_type, goal, version)
+);
+
+-- Phase 4: Experiments (extends existing)
+ALTER TABLE auto_experimenter_results ADD COLUMN IF NOT EXISTS
+    goal TEXT DEFAULT 'power_efficiency';
+ALTER TABLE auto_experimenter_results ADD COLUMN IF NOT EXISTS
+    multi_goal_results JSONB;
+ALTER TABLE auto_experimenter_results ADD COLUMN IF NOT EXISTS
+    experiment_type TEXT DEFAULT 'ab_test';  -- 'ab_test', 'bandit', 'factorial'
+
+-- Phase 5: Learning Tables
+CREATE TABLE erad_effectiveness (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    optimization_type TEXT NOT NULL,
+    state_name TEXT NOT NULL,
+    server_type TEXT NOT NULL,
+    goal TEXT NOT NULL,
+    win_count INTEGER DEFAULT 0,
+    loss_count INTEGER DEFAULT 0,
+    total_improvement DECIMAL,
+    effectiveness_score DECIMAL,  -- 0-1 computed score
+    confidence DECIMAL,  -- Statistical confidence
+    last_updated TIMESTAMPTZ DEFAULT now(),
+    UNIQUE(optimization_type, state_name, server_type, goal)
+);
+
+CREATE TABLE erad_patterns (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    pattern_name TEXT NOT NULL,
+    pattern_type TEXT,  -- 'temporal', 'contextual', 'correlation'
+    detection_rule JSONB NOT NULL,
+    recommended_action TEXT,
+    effectiveness DECIMAL,
+    discovery_date TIMESTAMPTZ DEFAULT now(),
+    last_validated TIMESTAMPTZ,
+    occurrence_count INTEGER DEFAULT 0
+);
+
+CREATE TABLE erad_avoidance_rules (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    optimization_type TEXT NOT NULL,
+    context_conditions JSONB NOT NULL,
+    reason TEXT NOT NULL,
+    source_experiment_id UUID,
+    severity TEXT DEFAULT 'warning',
+    created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Stored procedures for atomic updates
+CREATE OR REPLACE FUNCTION increment_effectiveness_wins(
+    p_optimization_type TEXT,
+    p_state TEXT,
+    p_server_type TEXT,
+    p_goal TEXT,
+    p_effect_size DECIMAL
+) RETURNS VOID AS $$
+BEGIN
+    INSERT INTO erad_effectiveness (optimization_type, state_name, server_type, goal, win_count, total_improvement)
+    VALUES (p_optimization_type, p_state, p_server_type, p_goal, 1, p_effect_size)
+    ON CONFLICT (optimization_type, state_name, server_type, goal)
+    DO UPDATE SET
+        win_count = erad_effectiveness.win_count + 1,
+        total_improvement = erad_effectiveness.total_improvement + p_effect_size,
+        effectiveness_score = (erad_effectiveness.win_count + 1)::DECIMAL / 
+            (erad_effectiveness.win_count + erad_effectiveness.loss_count + 1),
+        confidence = LEAST(0.99, SQRT((erad_effectiveness.win_count + erad_effectiveness.loss_count + 1) / 50.0)),
+        last_updated = now();
+END;
+$$ LANGUAGE plpgsql;
+</code></pre>
+<hr />
+<h2 id="10-implementation-roadmap">10. Implementation Roadmap</h2>
+<h3 id="phase-ordering-revised-for-temporal">Phase Ordering (Revised for Temporal)</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                         IMPLEMENTATION ROADMAP                                   │
+│                         [Temporal-First Approach]                                │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   MILESTONE 1: TEMPORAL FOUNDATION (Week 1-2)                                   │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Set up Temporal namespace (erad-prod, erad-staging, erad-dev)          │  │
+│   │ ☐ Configure custom search attributes (server_id, datacenter_id, state)   │  │
+│   │ ☐ Create worker deployment manifests (K8s)                               │  │
+│   │ ☐ Set up Temporal Web UI and Grafana dashboards                          │  │
+│   │ ☐ Integration test: Basic workflow round-trip                            │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                       │                                         │
+│                                       ▼                                         │
+│   MILESTONE 2: PHASE 1 - STATE DISCOVERY (Week 3-4)                             │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Implement ERADStateDiscoveryWorkflow                                   │  │
+│   │ ☐ Implement clustering activities (K-Means, labeling)                    │  │
+│   │ ☐ Create schedules for each datacenter                                   │  │
+│   │ ☐ Database migrations for state tables                                   │  │
+│   │ ☐ Integration test: Cluster metrics from dev fleet                       │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                       │                                         │
+│                                       ▼                                         │
+│   MILESTONE 3: PHASE 2 - ADAPTIVE CLUSTERING (Week 5-6)                         │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Implement AdaptiveClusteringWorkflow (Continue-As-New)                 │  │
+│   │ ☐ Implement drift detection activities                                   │  │
+│   │ ☐ Add Signals for force retrain                                          │  │
+│   │ ☐ Add Queries for drift inspection                                       │  │
+│   │ ☐ Dashboard for cluster visualization                                    │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                       │                                         │
+│                                       ▼                                         │
+│   MILESTONE 4: PHASE 3 - POLICY SYSTEM (Week 7-8)                               │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Implement ERADServerOptimizerWorkflow (Entity Pattern)                 │  │
+│   │ ☐ Implement policy Signal handlers                                       │  │
+│   │ ☐ Implement status Query handlers                                        │  │
+│   │ ☐ Policy broadcast via Signals                                           │  │
+│   │ ☐ Integration with Local Optimizer                                       │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                       │                                         │
+│                                       ▼                                         │
+│   MILESTONE 5: PHASE 4 - EXPERIMENTATION (Week 9-10)                            │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Implement OptimizationSagaWorkflow                                     │  │
+│   │ ☐ Implement compensation activities                                      │  │
+│   │ ☐ Implement ERADExperimentRunnerWorkflow                                 │  │
+│   │ ☐ Guardrail monitoring and early stop                                    │  │
+│   │ ☐ Multi-armed bandit support                                             │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                       │                                         │
+│                                       ▼                                         │
+│   MILESTONE 6: PHASE 5 - LEARNING PIPELINE (Week 11-12)                         │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │ ☐ Implement ERADLearningPipelineWorkflow                                 │  │
+│   │ ☐ Implement effectiveness scoring activities                             │  │
+│   │ ☐ Pattern discovery engine                                               │  │
+│   │ ☐ Automated policy updates                                               │  │
+│   │ ☐ Full pipeline integration test                                         │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="11-production-checklist">11. Production Checklist</h2>
+<h3 id="pre-production-checklist">Pre-Production Checklist</h3>
+<h4 id="infrastructure">Infrastructure</h4>
+<ul>
+<li>[ ] Temporal Cloud namespace provisioned (or self-hosted cluster deployed)</li>
+<li>[ ] Custom Search Attributes created (ServerId, DatacenterId, State, Goal)</li>
+<li>[ ] Retention period configured (30 days recommended)</li>
+<li>[ ] Actions/sec limit appropriate for scale (request increase if &gt;10K servers)</li>
+</ul>
+<h4 id="workers">Workers</h4>
+<ul>
+<li>[ ] Worker deployment manifests (K8s, ECS, etc.)</li>
+<li>[ ] Graceful shutdown handling (SIGTERM → worker.shutdown())</li>
+<li>[ ] Resource limits set (memory, CPU per task queue profile)</li>
+<li>[ ] Health check endpoints exposed (/health, /ready)</li>
+<li>[ ] Logging configured (structured, Temporal context)</li>
+<li>[ ] Metrics exporter running (Prometheus + Temporal SDK metrics)</li>
+</ul>
+<h4 id="code-quality">Code Quality</h4>
+<ul>
+<li>[ ] All workflows use <code>workflow.logger</code> (not Python logging)</li>
+<li>[ ] All activities are idempotent</li>
+<li>[ ] Replay tests passing (test workflows against saved histories)</li>
+<li>[ ] No forbidden operations in workflows (no I/O, no random, no time)</li>
+<li>[ ] Proper timeout hierarchy (workflow &gt; activity &gt; heartbeat)</li>
+</ul>
+<h4 id="observability">Observability</h4>
+<ul>
+<li>[ ] Temporal Web UI accessible</li>
+<li>[ ] Grafana dashboards for Temporal metrics</li>
+<li>[ ] Alerting on <code>schedule_to_start_latency</code> &gt; 500ms</li>
+<li>[ ] Alerting on workflow failures</li>
+<li>[ ] Alerting on activity timeouts</li>
+</ul>
+<h4 id="security">Security</h4>
+<ul>
+<li>[ ] mTLS configured (Temporal Cloud or self-hosted)</li>
+<li>[ ] Namespace-level access control</li>
+<li>[ ] Secrets managed properly (not in workflow inputs)</li>
+</ul>
+<h4 id="operations">Operations</h4>
+<ul>
+<li>[ ] Runbook for common scenarios (restart workers, cancel stuck workflows)</li>
+<li>[ ] On-call rotation defined</li>
+<li>[ ] Backup/restore procedures documented</li>
+<li>[ ] Upgrade path documented (worker versioning)</li>
+</ul>
+<h3 id="go-live-checklist">Go-Live Checklist</h3>
+<ul>
+<li>[ ] Load test completed at 2x expected traffic</li>
+<li>[ ] Chaos testing passed (worker crashes, network partitions)</li>
+<li>[ ] Rollback procedure tested (worker versioning)</li>
+<li>[ ] Monitoring alerts tested</li>
+<li>[ ] First responders trained</li>
+<li>[ ] Canary deployment successful (10% of servers for 24h)</li>
+</ul>
+<hr />
+<h2 id="12-scaling-guide">12. Scaling Guide</h2>
+<h3 id="scaling-to-10000-servers">Scaling to 10,000+ Servers</h3>
+<h4 id="architecture">Architecture</h4>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        ERAD AT SCALE (10K+ SERVERS)                              │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│  TEMPORAL CLOUD                                                                 │
+│  ┌───────────────────────────────────────────────────────────────────────────┐ │
+│  │  Namespace: erad-prod                                                      │ │
+│  │  - Actions/sec limit: 10,000 (request increase for more)                  │ │
+│  │  - Retention: 30 days                                                      │ │
+│  │  - Search Attributes: server_id, datacenter_id, state, goal               │ │
+│  └───────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│  TASK QUEUE ARCHITECTURE                                                        │
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐                 │
+│  │ erad-discovery  │  │ erad-policy     │  │ erad-optimizer  │                 │
+│  │ (30s cycles)    │  │ (decisions)     │  │ (apply changes) │                 │
+│  └────────┬────────┘  └────────┬────────┘  └────────┬────────┘                 │
+│           │                    │                    │                           │
+│  ┌────────▼────────┐  ┌────────▼────────┐  ┌────────▼────────┐                 │
+│  │ 10 Workers      │  │ 5 Workers       │  │ 20 Workers      │                 │
+│  │ (CPU-heavy)     │  │ (Memory-heavy)  │  │ (I/O-heavy)     │                 │
+│  └─────────────────┘  └─────────────────┘  └─────────────────┘                 │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h4 id="key-scaling-patterns">Key Scaling Patterns</h4>
+<h5 id="1-one-workflow-per-server-entity-pattern">1. One Workflow Per Server (Entity Pattern)</h5>
+<pre><code class="language-python">async def ensure_server_workflow_exists(client: Client, server_id: str) -&gt; str:
+    &quot;&quot;&quot;
+    Start or get existing optimizer workflow for a server.
+    Uses workflow ID to ensure exactly one per server.
+    &quot;&quot;&quot;
+    workflow_id = f&quot;server-optimizer-{server_id}&quot;
+
+    try:
+        handle = await client.start_workflow(
+            ERADServerOptimizerWorkflow.run,
+            ServerOptimizerState(server_id=server_id, ...),
+            id=workflow_id,
+            task_queue=&quot;erad-optimizer&quot;,
+            id_reuse_policy=WorkflowIDReusePolicy.REJECT_DUPLICATE,
+        )
+        return f&quot;Started new workflow: {workflow_id}&quot;
+    except WorkflowAlreadyStartedError:
+        return f&quot;Workflow already exists: {workflow_id}&quot;
+</code></pre>
+<h5 id="2-batched-signal-broadcasting">2. Batched Signal Broadcasting</h5>
+<pre><code class="language-python">async def broadcast_policy_batched(
+    client: Client,
+    policy: PolicyUpdate,
+    server_ids: list[str],
+    batch_size: int = 100,
+) -&gt; dict:
+    &quot;&quot;&quot;Broadcast policy to many servers with batching.&quot;&quot;&quot;
+    results = {&quot;succeeded&quot;: 0, &quot;failed&quot;: 0}
+
+    for i in range(0, len(server_ids), batch_size):
+        batch = server_ids[i:i + batch_size]
+
+        tasks = [
+            client.get_workflow_handle(f&quot;server-optimizer-{sid}&quot;).signal(
+                ERADServerOptimizerWorkflow.update_policy,
+                policy,
+            )
+            for sid in batch
+        ]
+
+        batch_results = await asyncio.gather(*tasks, return_exceptions=True)
+        results[&quot;succeeded&quot;] += sum(1 for r in batch_results if not isinstance(r, Exception))
+        results[&quot;failed&quot;] += sum(1 for r in batch_results if isinstance(r, Exception))
+
+        # Brief pause between batches
+        await asyncio.sleep(0.1)
+
+    return results
+</code></pre>
+<h5 id="3-task-queue-partitioning">3. Task Queue Partitioning</h5>
+<pre><code class="language-python">def get_task_queue_for_server(server_id: str, num_partitions: int = 10) -&gt; str:
+    &quot;&quot;&quot;Distribute servers across multiple task queues.&quot;&quot;&quot;
+    partition = hash(server_id) % num_partitions
+    return f&quot;erad-optimizer-{partition}&quot;
+</code></pre>
+<h3 id="performance-tuning">Performance Tuning</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Healthy</th>
+<th>Warning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workflow_task_schedule_to_start_latency</code></td>
+<td>&lt; 100ms</td>
+<td>&gt; 500ms</td>
+<td>Add workflow workers</td>
+</tr>
+<tr>
+<td><code>activity_schedule_to_start_latency</code></td>
+<td>&lt; 1s</td>
+<td>&gt; 5s</td>
+<td>Add activity slots</td>
+</tr>
+<tr>
+<td><code>worker_task_slots_available</code></td>
+<td>&gt; 20%</td>
+<td>&lt; 10%</td>
+<td>Scale workers</td>
+</tr>
+<tr>
+<td><code>sticky_cache_size</code></td>
+<td>&lt; limit</td>
+<td>at limit</td>
+<td>Increase <code>max_cached_workflows</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="document-history">Document History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>2026-03-06</td>
+<td>ERAD Process Blueprint</td>
+<td>Initial draft</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2026-03-06</td>
+<td>ERAD Process Blueprint</td>
+<td>All decisions finalized</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>2026-03-09</td>
+<td>ERAD Process Blueprint</td>
+<td><strong>Temporal Integration</strong> - Complete rewrite with Temporal patterns from TEMPORAL_FOR_DUMMIES_ERAD_EDITION.md</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v20-changes-summary">v2.0 Changes Summary</h3>
+<ul>
+<li>Added <strong>Temporal Architecture Overview</strong> section (Chapter 1)</li>
+<li>Revised all 5 phases with complete <strong>Temporal workflow implementations</strong></li>
+<li>Added <strong>Signals</strong> for live policy updates (Phase 3)</li>
+<li>Added <strong>Saga pattern</strong> for safe optimization rollback (Phase 4)</li>
+<li>Added <strong>Continue-As-New</strong> for eternal workflows (Phase 2, 3)</li>
+<li>Added <strong>Production Checklist</strong> (Chapter 11)</li>
+<li>Added <strong>Scaling Guide</strong> for 10K+ servers (Chapter 12)</li>
+<li>Updated <strong>Implementation Roadmap</strong> with Temporal-first approach</li>
+<li>Added complete <strong>Worker Fleet Configuration</strong></li>
+</ul>
+<hr />
+<p><em>This blueprint is part of the E-RAD Documentation Suite for ZON Radiance.</em>
+<em>See TEMPORAL_FOR_DUMMIES_ERAD_EDITION.md for detailed Temporal patterns and examples.</em></p>
+</body>
+</html>

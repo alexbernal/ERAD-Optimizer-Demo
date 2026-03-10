@@ -1,0 +1,65 @@
+{
+  "profile_id": "lenovo_thinksystem_sr670_v2",
+  "vendor": "Lenovo",
+  "model": "ThinkSystem SR670 V2",
+  "category": "gpu_inference",
+  "form_factor": "2U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 3rd Gen",
+    "codename": "Ice Lake",
+    "sockets": 2,
+    "cores_per_socket": 40,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.6
+  },
+  "power": {
+    "tdp_watts": 1200,
+    "idle_power_watts": 220,
+    "typical_power_watts": 800,
+    "max_power_watts": 1350
+  },
+  "memory": {
+    "max_gb": 4096,
+    "type": "DDR4",
+    "channels": 16
+  },
+  "gpu": {
+    "count": 2,
+    "model": "A30",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 24,
+    "tdp_per_gpu_watts": 165
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Lenovo XCC",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": true
+    }
+  },
+  "common_use_cases": [
+    "Inference",
+    "Enterprise AI",
+    "Mixed training/inference"
+  ],
+  "market_prevalence": "medium"
+}

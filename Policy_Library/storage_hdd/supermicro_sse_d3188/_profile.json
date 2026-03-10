@@ -1,0 +1,51 @@
+{
+  "profile_id": "supermicro_sse_d3188",
+  "vendor": "Supermicro",
+  "model": "SSE-D3188",
+  "category": "storage_hdd",
+  "form_factor": "4U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon D-2100",
+    "codename": "Skylake-D",
+    "sockets": 1,
+    "cores_per_socket": 16,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.0
+  },
+  "power": {
+    "tdp_watts": 1200,
+    "idle_power_watts": 300,
+    "typical_power_watts": 800,
+    "max_power_watts": 1400
+  },
+  "memory": {
+    "max_gb": 512,
+    "type": "DDR4",
+    "channels": 4
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1"
+    ],
+    "governors_available": [
+      "performance",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Supermicro IPMI"
+  },
+  "common_use_cases": [
+    "High-density storage",
+    "JBOD",
+    "Cold storage"
+  ],
+  "market_prevalence": "medium"
+}

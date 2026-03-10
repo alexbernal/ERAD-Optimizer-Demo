@@ -1,0 +1,56 @@
+{
+  "profile_id": "dell_poweredge_r650",
+  "vendor": "Dell",
+  "model": "PowerEdge R650",
+  "category": "cpu_general",
+  "form_factor": "1U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 3rd Gen",
+    "codename": "Ice Lake",
+    "sockets": 2,
+    "cores_per_socket": 40,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.6
+  },
+  "power": {
+    "tdp_watts": 450,
+    "idle_power_watts": 100,
+    "typical_power_watts": 280,
+    "max_power_watts": 550
+  },
+  "memory": {
+    "max_gb": 4096,
+    "type": "DDR4",
+    "channels": 16
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C3",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Dell iDRAC"
+  },
+  "common_use_cases": [
+    "Legacy workloads",
+    "Web hosting",
+    "Database"
+  ],
+  "market_prevalence": "high"
+}

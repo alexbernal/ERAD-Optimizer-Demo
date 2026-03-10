@@ -1,0 +1,62 @@
+{
+  "profile_id": "nvidia_dgx_h100",
+  "vendor": "NVIDIA",
+  "model": "DGX H100",
+  "category": "gpu_training",
+  "form_factor": "8U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 4th Gen",
+    "codename": "Sapphire Rapids",
+    "sockets": 2,
+    "cores_per_socket": 56,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.8
+  },
+  "power": {
+    "tdp_watts": 10200,
+    "idle_power_watts": 1500,
+    "typical_power_watts": 7000,
+    "max_power_watts": 10500
+  },
+  "memory": {
+    "max_gb": 2048,
+    "type": "DDR5",
+    "channels": 16
+  },
+  "gpu": {
+    "count": 8,
+    "model": "H100 SXM5",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 80,
+    "tdp_per_gpu_watts": 700
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1"
+    ],
+    "governors_available": [
+      "performance",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "NVIDIA BMC",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": true
+    }
+  },
+  "common_use_cases": [
+    "LLM training",
+    "Foundation models",
+    "AI research"
+  ],
+  "market_prevalence": "high"
+}

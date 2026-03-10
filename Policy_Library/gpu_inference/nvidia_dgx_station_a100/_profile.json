@@ -1,0 +1,64 @@
+{
+  "profile_id": "nvidia_dgx_station_a100",
+  "vendor": "NVIDIA",
+  "model": "DGX Station A100",
+  "category": "gpu_inference",
+  "form_factor": "tower",
+  "cpu": {
+    "vendor": "AMD",
+    "family": "Threadripper Pro",
+    "codename": "Chagall",
+    "sockets": 1,
+    "cores_per_socket": 64,
+    "base_frequency_ghz": 2.7,
+    "turbo_frequency_ghz": 4.0
+  },
+  "power": {
+    "tdp_watts": 1500,
+    "idle_power_watts": 300,
+    "typical_power_watts": 1100,
+    "max_power_watts": 1600
+  },
+  "memory": {
+    "max_gb": 512,
+    "type": "DDR4",
+    "channels": 8
+  },
+  "gpu": {
+    "count": 4,
+    "model": "A100",
+    "vendor": "NVIDIA",
+    "memory_gb_per_gpu": 80,
+    "tdp_per_gpu_watts": 250
+  },
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C2"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "NVIDIA BMC",
+    "gpu_power_management": {
+      "nvidia_smi_supported": true,
+      "persistence_mode_supported": true,
+      "mig_supported": true
+    }
+  },
+  "common_use_cases": [
+    "Inference",
+    "Development",
+    "Research"
+  ],
+  "market_prevalence": "medium"
+}

@@ -1,0 +1,55 @@
+{
+  "profile_id": "dell_poweredge_xe2420",
+  "vendor": "Dell",
+  "model": "PowerEdge XE2420",
+  "category": "edge_compact",
+  "form_factor": "2U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon Scalable 3rd Gen",
+    "codename": "Ice Lake",
+    "sockets": 2,
+    "cores_per_socket": 24,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.6
+  },
+  "power": {
+    "tdp_watts": 400,
+    "idle_power_watts": 90,
+    "typical_power_watts": 260,
+    "max_power_watts": 480
+  },
+  "memory": {
+    "max_gb": 1024,
+    "type": "DDR4",
+    "channels": 8
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Dell iDRAC"
+  },
+  "common_use_cases": [
+    "Telco edge",
+    "5G",
+    "Network functions"
+  ],
+  "market_prevalence": "medium"
+}

@@ -1,0 +1,57 @@
+{
+  "profile_id": "hpe_proliant_dl20_gen11",
+  "vendor": "HPE",
+  "model": "ProLiant DL20 Gen11",
+  "category": "edge_compact",
+  "form_factor": "1U",
+  "cpu": {
+    "vendor": "Intel",
+    "family": "Xeon E-2400",
+    "codename": "Alder Lake",
+    "sockets": 1,
+    "cores_per_socket": 8,
+    "base_frequency_ghz": 2.9,
+    "turbo_frequency_ghz": 5.0
+  },
+  "power": {
+    "tdp_watts": 300,
+    "idle_power_watts": 50,
+    "typical_power_watts": 180,
+    "max_power_watts": 350
+  },
+  "memory": {
+    "max_gb": 128,
+    "type": "DDR5",
+    "channels": 2
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C1E",
+      "C3",
+      "C6",
+      "C10"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "HPE iLO"
+  },
+  "common_use_cases": [
+    "Edge",
+    "Remote office",
+    "Small business"
+  ],
+  "market_prevalence": "high"
+}

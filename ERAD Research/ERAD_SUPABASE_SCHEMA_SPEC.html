@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ERAD_SUPABASE_SCHEMA_SPEC</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.min.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#erad-supabase-schema-specification"
+id="toc-erad-supabase-schema-specification">ERAD Supabase Schema
+Specification</a>
+<ul>
+<li><a href="#option-a-entity-per-server-architecture"
+id="toc-option-a-entity-per-server-architecture">Option A:
+Entity-per-Server Architecture</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">Executive
+Summary</a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+<li><a href="#architecture-overview" id="toc-architecture-overview">1.
+Architecture Overview</a>
+<ul>
+<li><a href="#system-context" id="toc-system-context">System
+Context</a></li>
+<li><a href="#database-organization"
+id="toc-database-organization">Database Organization</a></li>
+</ul></li>
+<li><a href="#data-flow-diagrams" id="toc-data-flow-diagrams">2. Data
+Flow Diagrams</a>
+<ul>
+<li><a href="#phase-1-data-collection-state-discovery"
+id="toc-phase-1-data-collection-state-discovery">2.1 Phase 1: Data
+Collection &amp; State Discovery</a></li>
+<li><a href="#phase-2-adaptive-clustering"
+id="toc-phase-2-adaptive-clustering">2.2 Phase 2: Adaptive
+Clustering</a></li>
+<li><a href="#phase-3-policy-generation-distribution"
+id="toc-phase-3-policy-generation-distribution">2.3 Phase 3: Policy
+Generation &amp; Distribution</a></li>
+<li><a href="#phase-4-experimentation"
+id="toc-phase-4-experimentation">2.4 Phase 4: Experimentation</a></li>
+<li><a href="#phase-5-continuous-learning-zon-master-db"
+id="toc-phase-5-continuous-learning-zon-master-db">2.5 Phase 5:
+Continuous Learning + ZON Master DB</a></li>
+</ul></li>
+<li><a href="#schema-design" id="toc-schema-design">3. Schema Design</a>
+<ul>
+<li><a href="#entity-relationship-diagram"
+id="toc-entity-relationship-diagram">Entity Relationship
+Diagram</a></li>
+</ul></li>
+<li><a href="#table-specifications" id="toc-table-specifications">4.
+Table Specifications</a>
+<ul>
+<li><a href="#core-tables-public-schema"
+id="toc-core-tables-public-schema">4.1 Core Tables (public
+schema)</a></li>
+<li><a href="#metrics-tables-metrics-schema"
+id="toc-metrics-tables-metrics-schema">4.2 Metrics Tables (metrics
+schema)</a></li>
+<li><a href="#erad-tables-erad-schema"
+id="toc-erad-tables-erad-schema">4.3 ERAD Tables (erad schema)</a></li>
+<li><a href="#experiments-tables-experiments-schema"
+id="toc-experiments-tables-experiments-schema">4.4 Experiments Tables
+(experiments schema)</a></li>
+<li><a href="#zon-master-tables-zon_master-schema"
+id="toc-zon-master-tables-zon_master-schema">4.5 ZON Master Tables
+(zon_master schema)</a></li>
+</ul></li>
+<li><a href="#indexes-performance" id="toc-indexes-performance">5.
+Indexes &amp; Performance</a>
+<ul>
+<li><a href="#critical-query-patterns"
+id="toc-critical-query-patterns">Critical Query Patterns</a></li>
+<li><a href="#partition-strategy" id="toc-partition-strategy">Partition
+Strategy</a></li>
+</ul></li>
+<li><a href="#row-level-security-rls" id="toc-row-level-security-rls">6.
+Row Level Security (RLS)</a>
+<ul>
+<li><a href="#security-model" id="toc-security-model">Security
+Model</a></li>
+<li><a href="#rls-policies" id="toc-rls-policies">RLS Policies</a></li>
+</ul></li>
+<li><a href="#migrations" id="toc-migrations">7. Migrations</a>
+<ul>
+<li><a href="#migration-order" id="toc-migration-order">Migration
+Order</a></li>
+<li><a href="#sample-migration-file"
+id="toc-sample-migration-file">Sample Migration File</a></li>
+</ul></li>
+<li><a href="#summary" id="toc-summary">Summary</a>
+<ul>
+<li><a href="#table-count" id="toc-table-count">Table Count</a></li>
+<li><a href="#key-design-decisions" id="toc-key-design-decisions">Key
+Design Decisions</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="erad-supabase-schema-specification">ERAD Supabase Schema
+Specification</h1>
+<h2 id="option-a-entity-per-server-architecture">Option A:
+Entity-per-Server Architecture</h2>
+<p><strong>Version</strong>: 1.0<br />
+<strong>Date</strong>: March 9, 2026<br />
+<strong>Status</strong>: DESIGN SPECIFICATION<br />
+<strong>Architecture</strong>: Entity-per-Server with Centralized
+Workers</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This document specifies the complete Supabase database schema for the
+ERAD (Evaluate-Recommend-Adapt-Discover) Process using the
+<strong>Option A: Entity-per-Server</strong> Temporal architecture. The
+schema supports:</p>
+<ul>
+<li><strong>10 → 100K+ servers</strong> scaling</li>
+<li><strong>5 ERAD phases</strong> data storage</li>
+<li><strong>ZON Master Experiments DB</strong> for cross-customer
+learning</li>
+<li><strong>Outbound-only probe security</strong> model</li>
+</ul>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-architecture-overview">Architecture Overview</a></li>
+<li><a href="#2-data-flow-diagrams">Data Flow Diagrams</a></li>
+<li><a href="#3-schema-design">Schema Design</a></li>
+<li><a href="#4-table-specifications">Table Specifications</a></li>
+<li><a href="#5-indexes--performance">Indexes &amp; Performance</a></li>
+<li><a href="#6-row-level-security-rls">Row Level Security
+(RLS)</a></li>
+<li><a href="#7-migrations">Migrations</a></li>
+</ol>
+<hr />
+<h2 id="architecture-overview">1. Architecture Overview</h2>
+<h3 id="system-context">System Context</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           ERAD OPTION A ARCHITECTURE                             │
+│                        (Entity-per-Server + Supabase)                            │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │                        TEMPORAL SERVER (Cloud)                           │   │
+│   │                                                                          │   │
+│   │   Workflows:                          Task Queues:                       │   │
+│   │   • ServerOptimizerWorkflow × N       • erad-optimizer                   │   │
+│   │   • StateDiscoveryWorkflow            • erad-discovery                   │   │
+│   │   • AdaptiveClusteringWorkflow        • erad-learning                    │   │
+│   │   • ExperimentRunnerWorkflow          • erad-experiment                  │   │
+│   │   • LearningPipelineWorkflow                                             │   │
+│   │                                                                          │   │
+│   └─────────────────────────────────────┬────────────────────────────────────┘   │
+│                                         │                                        │
+│                              Activities │ (read/write)                           │
+│                                         │                                        │
+│   ┌─────────────────────────────────────▼────────────────────────────────────┐   │
+│   │                         SUPABASE (PostgreSQL)                             │   │
+│   │                                                                           │   │
+│   │   ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐     │   │
+│   │   │   CORE      │  │   ERAD      │  │ EXPERIMENT  │  │ ZON MASTER  │     │   │
+│   │   │   TABLES    │  │   STATE     │  │   SYSTEM    │  │    (Global) │     │   │
+│   │   ├─────────────┤  ├─────────────┤  ├─────────────┤  ├─────────────┤     │   │
+│   │   │ customers   │  │ server_     │  │ experiments │  │ zon_master_ │     │   │
+│   │   │ datacenters │  │ states      │  │ experiment_ │  │ experiments │     │   │
+│   │   │ servers     │  │ cluster_    │  │ measurements│  │ zon_aggre-  │     │   │
+│   │   │ server_     │  │ definitions │  │ experiment_ │  │ gated_      │     │   │
+│   │   │ metrics     │  │ state_      │  │ results     │  │ learnings   │     │   │
+│   │   │ probes      │  │ transitions │  │             │  │ zon_univer- │     │   │
+│   │   │             │  │ policies    │  │             │  │ sal_policies│     │   │
+│   │   │             │  │ policy_     │  │             │  │             │     │   │
+│   │   │             │  │ assignments │  │             │  │             │     │   │
+│   │   └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘     │   │
+│   │                                                                           │   │
+│   └───────────────────────────────────────────────────────────────────────────┘   │
+│                                         ▲                                        │
+│                                         │ (HTTPS POST - outbound only)           │
+│                                         │                                        │
+│   ┌─────────────────────────────────────┴────────────────────────────────────┐   │
+│   │                              PROBES                                       │   │
+│   │                                                                           │   │
+│   │   ┌─────────┐    ┌─────────┐    ┌─────────┐    ┌─────────┐              │   │
+│   │   │ Probe 1 │    │ Probe 2 │    │ Probe 3 │    │ Probe N │              │   │
+│   │   │ Server  │    │ Server  │    │ Server  │    │ Server  │              │   │
+│   │   │ Alpha   │    │ Beta    │    │ Gamma   │    │ Theta   │              │   │
+│   │   └────┬────┘    └────┬────┘    └────┬────┘    └────┬────┘              │   │
+│   │        │              │              │              │                    │   │
+│   │        └──────────────┴──────────────┴──────────────┘                    │   │
+│   │                       │                                                   │   │
+│   │                       ▼                                                   │   │
+│   │              Push metrics (outbound)                                      │   │
+│   │              Poll commands (outbound)                                     │   │
+│   │                                                                           │   │
+│   └───────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="database-organization">Database Organization</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 36%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th>Schema</th>
+<th>Purpose</th>
+<th>Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>Core entities</td>
+<td>customers, datacenters, servers, probes</td>
+</tr>
+<tr>
+<td><code>metrics</code></td>
+<td>Time-series data</td>
+<td>server_metrics (partitioned)</td>
+</tr>
+<tr>
+<td><code>erad</code></td>
+<td>ERAD-specific state</td>
+<td>cluster_definitions, server_states, policies, state_transitions</td>
+</tr>
+<tr>
+<td><code>experiments</code></td>
+<td>A/B testing</td>
+<td>experiments, measurements, results</td>
+</tr>
+<tr>
+<td><code>zon_master</code></td>
+<td>Cross-customer (ZON central only)</td>
+<td>experiments, learnings, universal_policies</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="data-flow-diagrams">2. Data Flow Diagrams</h2>
+<h3 id="phase-1-data-collection-state-discovery">2.1 Phase 1: Data
+Collection &amp; State Discovery</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 1: DATA COLLECTION &amp; STATE DISCOVERY                    │
+│                              Data Flow Diagram                                   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   EVERY 30 SECONDS (Temporal Schedule)                                          │
+│                                                                                  │
+│   ┌─────────────┐                                                                │
+│   │   Probe     │                                                                │
+│   │  (on server)│                                                                │
+│   └──────┬──────┘                                                                │
+│          │ 1. Collect metrics                                                    │
+│          │    (CPU, power, memory, GPU)                                          │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  INSERT INTO metrics.server_metrics                                      │   │
+│   │  (server_id, cpu_percent, power_watts, memory_percent, gpu_utilization,  │   │
+│   │   recorded_at, ...)                                                      │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 2. Temporal Schedule triggers                                         │
+│          │    StateDiscoveryWorkflow                                             │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  Activity: fetch_server_metrics                                          │   │
+│   │  SELECT * FROM metrics.server_metrics                                    │   │
+│   │  WHERE datacenter_id = $1                                                │   │
+│   │  AND recorded_at &gt; NOW() - INTERVAL &#39;5 minutes&#39;                          │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 3. K-Means Clustering                                                 │
+│          │    (n_clusters = 5)                                                   │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  Activity: cluster_server_states                                         │   │
+│   │  - StandardScaler normalization                                          │   │
+│   │  - KMeans(n_clusters=5)                                                  │   │
+│   │  - Silhouette score validation                                           │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 4. Label clusters                                                     │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  Activity: label_clusters                                                │   │
+│   │  - deep_idle (cpu &lt; 3%, power &lt; 40W)                                     │   │
+│   │  - light (cpu 3-15%, power 40-80W)                                       │   │
+│   │  - moderate (cpu 15-50%, power 80-150W)                                  │   │
+│   │  - heavy (cpu 50-85%, power 150-TDP)                                     │   │
+│   │  - burst (cpu &gt; 85%, power ~TDP)                                         │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 5. Persist state assignments                                          │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  UPSERT INTO erad.server_states                                          │   │
+│   │  (server_id, current_state, cluster_id, confidence, assigned_at)         │   │
+│   │                                                                          │   │
+│   │  INSERT INTO erad.state_transitions                                      │   │
+│   │  (server_id, from_state, to_state, transitioned_at)                      │   │
+│   │  -- Only if state changed                                                │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="phase-2-adaptive-clustering">2.2 Phase 2: Adaptive
+Clustering</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        PHASE 2: ADAPTIVE CLUSTERING                              │
+│                           Data Flow Diagram                                      │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   ETERNAL WORKFLOW (Continue-As-New every ~8 hours)                             │
+│                                                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  AdaptiveClusteringWorkflow                                              │   │
+│   │  - One per datacenter                                                    │   │
+│   │  - Monitors drift                                                        │   │
+│   │  - Triggers retraining                                                   │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Every 6 hours (incremental update)                                    │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  Activity: incremental_cluster_update                                    │   │
+│   │                                                                          │   │
+│   │  SELECT * FROM metrics.server_metrics                                    │   │
+│   │  WHERE datacenter_id = $1                                                │   │
+│   │  AND recorded_at &gt; NOW() - INTERVAL &#39;6 hours&#39;                            │   │
+│   │                                                                          │   │
+│   │  → MiniBatchKMeans.partial_fit()                                         │   │
+│   │  → Calculate drift score                                                 │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Drift score &gt; threshold (2.0)?                                        │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  Activity: full_cluster_retrain                                          │   │
+│   │                                                                          │   │
+│   │  SELECT * FROM metrics.server_metrics                                    │   │
+│   │  WHERE datacenter_id = $1                                                │   │
+│   │  AND recorded_at &gt; NOW() - INTERVAL &#39;7 days&#39;                             │   │
+│   │                                                                          │   │
+│   │  → Fresh KMeans(n_clusters=5)                                            │   │
+│   │  → New centroids, scaler params                                          │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Persist new cluster definitions                                       │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  INSERT INTO erad.cluster_definitions                                    │   │
+│   │  (datacenter_id, version, centroids, scaler_mean, scaler_scale,          │   │
+│   │   silhouette_score, created_at, is_active)                               │   │
+│   │                                                                          │   │
+│   │  UPDATE erad.cluster_definitions SET is_active = false                   │   │
+│   │  WHERE datacenter_id = $1 AND id != $new_id                              │   │
+│   │                                                                          │   │
+│   │  INSERT INTO erad.drift_events                                           │   │
+│   │  (datacenter_id, drift_score, action_taken, created_at)                  │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="phase-3-policy-generation-distribution">2.3 Phase 3: Policy
+Generation &amp; Distribution</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 3: POLICY GENERATION &amp; DISTRIBUTION                     │
+│                              Data Flow Diagram                                   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   POLICY LIFECYCLE                                                               │
+│                                                                                  │
+│   ┌────────────────────────────────────────────────────────┐                    │
+│   │  1. POLICY GENERATION (Scheduled or manual)            │                    │
+│   │     PolicyGeneratorService                             │                    │
+│   └────────────────────────────────────────────────────────┘                    │
+│          │                                                                       │
+│          │ Generate policy for state + goal                                      │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  INSERT INTO erad.policies                                               │   │
+│   │  (id, version, state, goal, actions, parameters,                         │   │
+│   │   effectiveness_scores, avoid_list, created_at)                          │   │
+│   │                                                                          │   │
+│   │  Example:                                                                │   │
+│   │  {                                                                       │   │
+│   │    &quot;state&quot;: &quot;deep_idle&quot;,                                                 │   │
+│   │    &quot;goal&quot;: &quot;power_efficiency&quot;,                                           │   │
+│   │    &quot;actions&quot;: {                                                          │   │
+│   │      &quot;set_power_limit&quot;: {&quot;value&quot;: 50, &quot;enabled&quot;: true},                  │   │
+│   │      &quot;set_governor&quot;: {&quot;value&quot;: &quot;powersave&quot;, &quot;enabled&quot;: true},            │   │
+│   │      &quot;set_c_state&quot;: {&quot;value&quot;: &quot;C6&quot;, &quot;enabled&quot;: true}                     │   │
+│   │    },                                                                    │   │
+│   │    &quot;effectiveness_scores&quot;: {                                             │   │
+│   │      &quot;set_power_limit&quot;: 0.85,                                            │   │
+│   │      &quot;set_governor&quot;: 0.72,                                               │   │
+│   │      &quot;set_c_state&quot;: 0.91                                                 │   │
+│   │    }                                                                     │   │
+│   │  }                                                                       │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 2. POLICY ASSIGNMENT (link servers to policies)                       │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  INSERT INTO erad.policy_assignments                                     │   │
+│   │  (server_id, policy_id, assigned_at, assigned_by)                        │   │
+│   │                                                                          │   │
+│   │  -- Or update existing                                                   │   │
+│   │  UPDATE erad.policy_assignments                                          │   │
+│   │  SET policy_id = $new_policy_id, assigned_at = NOW()                     │   │
+│   │  WHERE server_id = $1                                                    │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 3. DISTRIBUTION (Temporal Signal to workflow)                         │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  ServerOptimizerWorkflow.update_policy(signal)                           │   │
+│   │                                                                          │   │
+│   │  For broadcast to many servers:                                          │   │
+│   │  for batch in chunks(server_ids, 100):                                   │   │
+│   │      send signals in parallel                                            │   │
+│   │      rate_limit(0.1s)                                                    │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ 4. EXECUTION (Probe pulls commands)                                   │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  INSERT INTO erad.pending_commands                                       │   │
+│   │  (server_id, command_type, payload, status, created_at)                  │   │
+│   │                                                                          │   │
+│   │  -- Probe polls this table (outbound only)                               │   │
+│   │  SELECT * FROM erad.pending_commands                                     │   │
+│   │  WHERE server_id = $1 AND status = &#39;pending&#39;                             │   │
+│   │  FOR UPDATE SKIP LOCKED                                                  │   │
+│   │  LIMIT 10                                                                │   │
+│   │                                                                          │   │
+│   │  -- Probe executes, reports back                                         │   │
+│   │  UPDATE erad.pending_commands                                            │   │
+│   │  SET status = &#39;completed&#39;, completed_at = NOW(), result = $result        │   │
+│   │  WHERE id = $command_id                                                  │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="phase-4-experimentation">2.4 Phase 4: Experimentation</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        PHASE 4: EXPERIMENTATION                                  │
+│                           Data Flow Diagram                                      │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   A/B EXPERIMENT LIFECYCLE                                                       │
+│                                                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  1. EXPERIMENT CREATION                                                  │   │
+│   │                                                                          │   │
+│   │  INSERT INTO experiments.experiments                                     │   │
+│   │  (id, name, description, goal, state, hypothesis,                        │   │
+│   │   control_policy_id, treatment_policy_id, target_servers,                │   │
+│   │   duration_hours, min_measurements, status, created_at)                  │   │
+│   │                                                                          │   │
+│   │  Example:                                                                │   │
+│   │  {                                                                       │   │
+│   │    &quot;name&quot;: &quot;deep_idle_c6_vs_c3&quot;,                                         │   │
+│   │    &quot;goal&quot;: &quot;power_efficiency&quot;,                                           │   │
+│   │    &quot;state&quot;: &quot;deep_idle&quot;,                                                 │   │
+│   │    &quot;hypothesis&quot;: &quot;C6 saves more power than C3 in deep idle&quot;,             │   │
+│   │    &quot;target_servers&quot;: 40,  -- 20 control + 20 treatment                   │   │
+│   │    &quot;duration_hours&quot;: 1                                                   │   │
+│   │  }                                                                       │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ ExperimentRunnerWorkflow starts                                       │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  2. SERVER ASSIGNMENT (via Saga)                                         │   │
+│   │                                                                          │   │
+│   │  INSERT INTO experiments.experiment_assignments                          │   │
+│   │  (experiment_id, server_id, arm, assigned_at)                            │   │
+│   │                                                                          │   │
+│   │  -- arm = &#39;control&#39; or &#39;treatment&#39;                                       │   │
+│   │  -- SELECT eligible servers (same state, not in other experiments)       │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Apply policies via Saga (with compensation)                           │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  3. MEASUREMENT COLLECTION                                               │   │
+│   │                                                                          │   │
+│   │  INSERT INTO experiments.measurements                                    │   │
+│   │  (experiment_id, server_id, arm, metric_name, metric_value,              │   │
+│   │   recorded_at)                                                           │   │
+│   │                                                                          │   │
+│   │  -- Continuous during experiment duration                                │   │
+│   │  -- power_watts, latency_p99, cpu_percent, etc.                          │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Duration complete or sufficient measurements                          │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  4. STATISTICAL ANALYSIS                                                 │   │
+│   │                                                                          │   │
+│   │  Activity: analyze_experiment                                            │   │
+│   │                                                                          │   │
+│   │  SELECT arm, metric_name,                                                │   │
+│   │         AVG(metric_value) as mean,                                       │   │
+│   │         STDDEV(metric_value) as std,                                     │   │
+│   │         COUNT(*) as n                                                    │   │
+│   │  FROM experiments.measurements                                           │   │
+│   │  WHERE experiment_id = $1                                                │   │
+│   │  GROUP BY arm, metric_name                                               │   │
+│   │                                                                          │   │
+│   │  → t-test / Mann-Whitney U                                               │   │
+│   │  → Effect size (Cohen&#39;s d)                                               │   │
+│   │  → Confidence interval                                                   │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│          │                                                                       │
+│          │ Persist results                                                       │
+│          ▼                                                                       │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  5. RESULTS STORAGE                                                      │   │
+│   │                                                                          │   │
+│   │  INSERT INTO experiments.experiment_results                              │   │
+│   │  (experiment_id, winner, effect_size, confidence, p_value,               │   │
+│   │   control_mean, control_std, treatment_mean, treatment_std,              │   │
+│   │   power_saved_kwh, recommendation, completed_at)                         │   │
+│   │                                                                          │   │
+│   │  UPDATE experiments.experiments                                          │   │
+│   │  SET status = &#39;completed&#39;, completed_at = NOW()                          │   │
+│   │  WHERE id = $1                                                           │   │
+│   │                                                                          │   │
+│   │  -- If winner = treatment → update policy effectiveness                  │   │
+│   │  UPDATE erad.policies                                                    │   │
+│   │  SET effectiveness_scores = updated_scores                               │   │
+│   │  WHERE id = $treatment_policy_id                                         │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="phase-5-continuous-learning-zon-master-db">2.5 Phase 5:
+Continuous Learning + ZON Master DB</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 5: CONTINUOUS LEARNING + ZON MASTER                     │
+│                              Data Flow Diagram                                   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   LOCAL LEARNING (Per Customer)                                                  │
+│                                                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  LearningPipelineWorkflow (Daily 3AM)                                    │   │
+│   │                                                                          │   │
+│   │  1. Fetch completed experiments                                          │   │
+│   │     SELECT * FROM experiments.experiment_results                         │   │
+│   │     WHERE completed_at &gt; NOW() - INTERVAL &#39;7 days&#39;                       │   │
+│   │                                                                          │   │
+│   │  2. Update effectiveness scores                                          │   │
+│   │     UPDATE erad.policies                                                 │   │
+│   │     SET effectiveness_scores = recalculated_scores                       │   │
+│   │                                                                          │   │
+│   │  3. Discover patterns                                                    │   │
+│   │     - Which actions work best for which states?                          │   │
+│   │     - Time-of-day correlations?                                          │   │
+│   │     - Hardware-specific insights?                                        │   │
+│   │                                                                          │   │
+│   │  4. Store learnings                                                      │   │
+│   │     INSERT INTO erad.local_learnings                                     │   │
+│   │     (pattern_name, description, confidence, supporting_experiments)      │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                         │                                        │
+│                                         │ Anonymize &amp; upload                     │
+│                                         ▼                                        │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  ZON MASTER DATABASE (Central Supabase - ZON Infrastructure)             │   │
+│   │                                                                          │   │
+│   │  ┌───────────────────────────────────────────────────────────────────┐  │   │
+│   │  │  zon_master.experiments                                           │  │   │
+│   │  │  - customer_hash (anonymized)                                     │  │   │
+│   │  │  - hardware_profile                                               │  │   │
+│   │  │  - workload_signature                                             │  │   │
+│   │  │  - experiment results (aggregated)                                │  │   │
+│   │  └───────────────────────────────────────────────────────────────────┘  │   │
+│   │                                         │                                │   │
+│   │                                         │ Weekly synthesis                │   │
+│   │                                         ▼                                │   │
+│   │  ┌───────────────────────────────────────────────────────────────────┐  │   │
+│   │  │  ZONRecursiveLearningWorkflow (Weekly)                            │  │   │
+│   │  │                                                                   │  │   │
+│   │  │  1. Cluster by hardware profile                                   │  │   │
+│   │  │  2. Discover cross-customer patterns                              │  │   │
+│   │  │  3. Generate universal policies                                   │  │   │
+│   │  │  4. Create failure prevention rules                               │  │   │
+│   │  └───────────────────────────────────────────────────────────────────┘  │   │
+│   │                                         │                                │   │
+│   │                                         │ Publish                        │   │
+│   │                                         ▼                                │   │
+│   │  ┌───────────────────────────────────────────────────────────────────┐  │   │
+│   │  │  zon_master.universal_policies                                    │  │   │
+│   │  │  zon_master.aggregated_learnings                                  │  │   │
+│   │  │  zon_master.failure_rules                                         │  │   │
+│   │  └───────────────────────────────────────────────────────────────────┘  │   │
+│   │                                         │                                │   │
+│   └─────────────────────────────────────────┼────────────────────────────────┘   │
+│                                             │                                    │
+│                                             │ Pull (all customers)               │
+│                                             ▼                                    │
+│   ┌─────────────────────────────────────────────────────────────────────────┐   │
+│   │  BACK TO CUSTOMERS                                                       │   │
+│   │                                                                          │   │
+│   │  New customers get:                                                      │   │
+│   │  - Pre-trained policies from 100K+ experiments                           │   │
+│   │  - Hardware-specific optimizations                                       │   │
+│   │  - Failure prevention rules                                              │   │
+│   │                                                                          │   │
+│   │  Existing customers get:                                                 │   │
+│   │  - Updated universal policies as fallbacks                               │   │
+│   │  - New learnings to validate locally                                     │   │
+│   └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="schema-design">3. Schema Design</h2>
+<h3 id="entity-relationship-diagram">Entity Relationship Diagram</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              ENTITY RELATIONSHIPS                                │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   ┌──────────────┐         ┌──────────────┐         ┌──────────────┐            │
+│   │  customers   │ 1     N │ datacenters  │ 1     N │   servers    │            │
+│   │──────────────│─────────│──────────────│─────────│──────────────│            │
+│   │ id           │         │ id           │         │ id           │            │
+│   │ name         │         │ customer_id  │←────────│ datacenter_id│            │
+│   │ tier         │         │ name         │         │ hostname     │            │
+│   │ created_at   │         │ region       │         │ hardware_    │            │
+│   └──────────────┘         │ created_at   │         │   profile    │            │
+│                            └──────────────┘         │ probe_id     │──┐         │
+│                                                     │ created_at   │  │         │
+│                                                     └──────────────┘  │         │
+│                                                            │          │         │
+│                                    ┌───────────────────────┼──────────┘         │
+│                                    │                       │                    │
+│                                    ▼                       ▼                    │
+│   ┌──────────────┐         ┌──────────────┐         ┌──────────────┐            │
+│   │   probes     │         │server_metrics│         │server_states │            │
+│   │──────────────│         │──────────────│         │──────────────│            │
+│   │ id           │◄────────│ server_id    │─────────│ server_id    │            │
+│   │ server_id    │         │ cpu_percent  │         │ current_state│            │
+│   │ status       │         │ power_watts  │         │ cluster_id   │──┐         │
+│   │ last_seen    │         │ memory_%     │         │ confidence   │  │         │
+│   │ version      │         │ gpu_util     │         │ assigned_at  │  │         │
+│   └──────────────┘         │ recorded_at  │         └──────────────┘  │         │
+│                            └──────────────┘                │          │         │
+│                              (partitioned)                 │          │         │
+│                                                            │          │         │
+│                                    ┌───────────────────────┘          │         │
+│                                    ▼                                  │         │
+│   ┌──────────────┐         ┌──────────────┐         ┌────────────────┼─┐       │
+│   │state_        │         │cluster_      │◄────────│                │ │       │
+│   │transitions   │         │definitions   │         │                ▼ │       │
+│   │──────────────│         │──────────────│         │         ┌──────────────┐ │
+│   │ server_id    │─────────│ id           │         │         │  policies    │ │
+│   │ from_state   │         │ datacenter_id│         │         │──────────────│ │
+│   │ to_state     │         │ version      │         │         │ id           │ │
+│   │ transitioned_│         │ centroids    │         │         │ version      │ │
+│   │   at         │         │ scaler_params│         │         │ state        │ │
+│   └──────────────┘         │ is_active    │         │         │ goal         │ │
+│                            └──────────────┘         │         │ actions      │ │
+│                                                     │         │ effectiveness│ │
+│                                                     │         │   _scores    │ │
+│   ┌──────────────┐         ┌──────────────┐        │         │ avoid_list   │ │
+│   │ experiments  │ 1     N │experiment_   │        │         └──────────────┘ │
+│   │──────────────│─────────│assignments   │        │                │         │
+│   │ id           │         │──────────────│        │                │         │
+│   │ name         │         │ experiment_id│        │                │         │
+│   │ goal         │         │ server_id    │────────┘                │         │
+│   │ control_     │         │ arm          │                         │         │
+│   │   policy_id  │─────────│ assigned_at  │                         │         │
+│   │ treatment_   │         └──────────────┘                         │         │
+│   │   policy_id  │─────────────────────────────────────────────────┘         │
+│   │ status       │                                                            │
+│   └──────────────┘         ┌──────────────┐         ┌──────────────┐          │
+│          │                 │ measurements │         │experiment_   │          │
+│          │ 1             N │──────────────│         │results       │          │
+│          └─────────────────│ experiment_id│         │──────────────│          │
+│                            │ server_id    │         │ experiment_id│◄─────────┘
+│                            │ arm          │         │ winner       │
+│                            │ metric_name  │         │ effect_size  │
+│                            │ metric_value │         │ confidence   │
+│                            │ recorded_at  │         │ p_value      │
+│                            └──────────────┘         │ completed_at │
+│                                                     └──────────────┘
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="table-specifications">4. Table Specifications</h2>
+<h3 id="core-tables-public-schema">4.1 Core Tables (public schema)</h3>
+<h4 id="customers">customers</h4>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">public</span>.customers (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    tier TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;standard&#39;</span> <span class="kw">CHECK</span> (tier <span class="kw">IN</span> (<span class="st">&#39;free&#39;</span>, <span class="st">&#39;standard&#39;</span>, <span class="st">&#39;enterprise&#39;</span>)),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    settings JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;{}&#39;</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">true</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    updated_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">-- Unique constraint</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">UNIQUE</span> <span class="kw">INDEX</span> idx_customers_name <span class="kw">ON</span> <span class="kw">public</span>.customers(name) <span class="kw">WHERE</span> is_active <span class="op">=</span> <span class="kw">true</span>;</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">-- Trigger for updated_at</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TRIGGER</span> set_customers_updated_at</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">BEFORE</span> <span class="kw">UPDATE</span> <span class="kw">ON</span> <span class="kw">public</span>.customers</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">EACH</span> <span class="kw">ROW</span> <span class="kw">EXECUTE</span> <span class="kw">FUNCTION</span> <span class="kw">public</span>.set_updated_at();</span></code></pre></div>
+<h4 id="datacenters">datacenters</h4>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">public</span>.datacenters (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    customer_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.customers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    region TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    timezone TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;UTC&#39;</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    settings JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;{}&#39;</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">true</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    updated_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(customer_id, name)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_datacenters_customer_id <span class="kw">ON</span> <span class="kw">public</span>.datacenters(customer_id);</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_datacenters_region <span class="kw">ON</span> <span class="kw">public</span>.datacenters(region);</span></code></pre></div>
+<h4 id="servers">servers</h4>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">public</span>.servers (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.datacenters(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    hostname TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Hardware profile (for ZON Master matching)</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    hardware_profile TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;unknown&#39;</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    tdp_watts <span class="dt">INTEGER</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    idle_power_watts <span class="dt">INTEGER</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    cpu_cores <span class="dt">INTEGER</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    memory_gb <span class="dt">INTEGER</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    gpu_count <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    gpu_model TEXT,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Status</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    status TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;active&#39;</span> <span class="kw">CHECK</span> (status <span class="kw">IN</span> (<span class="st">&#39;active&#39;</span>, <span class="st">&#39;maintenance&#39;</span>, <span class="st">&#39;decommissioned&#39;</span>)),</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Temporal workflow tracking</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    workflow_id TEXT,  <span class="co">-- e.g., &quot;server-optimizer-{id}&quot;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Metadata</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    tags JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    updated_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(datacenter_id, hostname)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_servers_datacenter_id <span class="kw">ON</span> <span class="kw">public</span>.servers(datacenter_id);</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_servers_hardware_profile <span class="kw">ON</span> <span class="kw">public</span>.servers(hardware_profile);</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_servers_status <span class="kw">ON</span> <span class="kw">public</span>.servers(status);</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_servers_workflow_id <span class="kw">ON</span> <span class="kw">public</span>.servers(workflow_id);</span></code></pre></div>
+<h4 id="probes">probes</h4>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">public</span>.probes (</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Connection info</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    status TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;offline&#39;</span> <span class="kw">CHECK</span> (status <span class="kw">IN</span> (<span class="st">&#39;online&#39;</span>, <span class="st">&#39;offline&#39;</span>, <span class="st">&#39;error&#39;</span>)),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    last_seen_at TIMESTAMPTZ,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    last_metrics_at TIMESTAMPTZ,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Version info</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    version TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;0.0.0&#39;</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    capabilities JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Error tracking</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    last_error TEXT,</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    error_count <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    updated_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(server_id)</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_probes_status <span class="kw">ON</span> <span class="kw">public</span>.probes(status);</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_probes_last_seen <span class="kw">ON</span> <span class="kw">public</span>.probes(last_seen_at);</span></code></pre></div>
+<h3 id="metrics-tables-metrics-schema">4.2 Metrics Tables (metrics
+schema)</h3>
+<h4 id="server_metrics-partitioned-by-time">server_metrics (partitioned
+by time)</h4>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SCHEMA</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> metrics;</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">-- Parent table (partitioned)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> metrics.server_metrics (</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- Denormalized for query efficiency</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Core metrics</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    cpu_percent <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    power_watts <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    memory_percent <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- GPU metrics (nullable for non-GPU servers)</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    gpu_utilization <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>),</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    gpu_memory_percent <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    gpu_power_watts <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">2</span>),</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Extended metrics</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    load_average_1m <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">2</span>),</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    load_average_5m <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">2</span>),</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    load_average_15m <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">2</span>),</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    disk_io_read_mbps <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    disk_io_write_mbps <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    network_rx_mbps <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    network_tx_mbps <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Latency (if applicable)</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    latency_p50_ms <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    latency_p99_ms <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamp</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>    recorded_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (recorded_at, <span class="kw">id</span>)</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>) <span class="kw">PARTITION</span> <span class="kw">BY</span> <span class="kw">RANGE</span> (recorded_at);</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a><span class="co">-- Create partitions (example: weekly)</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> metrics.server_metrics_2026_w10 </span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PARTITION</span> <span class="kw">OF</span> metrics.server_metrics</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">VALUES</span> <span class="kw">FROM</span> (<span class="st">&#39;2026-03-02&#39;</span>) <span class="kw">TO</span> (<span class="st">&#39;2026-03-09&#39;</span>);</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> metrics.server_metrics_2026_w11 </span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PARTITION</span> <span class="kw">OF</span> metrics.server_metrics</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">VALUES</span> <span class="kw">FROM</span> (<span class="st">&#39;2026-03-09&#39;</span>) <span class="kw">TO</span> (<span class="st">&#39;2026-03-16&#39;</span>);</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a><span class="co">-- More partitions created automatically by cron job</span></span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a><span class="co">-- Indexes (created on each partition)</span></span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_metrics_server_id <span class="kw">ON</span> metrics.server_metrics(server_id, recorded_at <span class="kw">DESC</span>);</span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_metrics_datacenter_id <span class="kw">ON</span> metrics.server_metrics(datacenter_id, recorded_at <span class="kw">DESC</span>);</span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_metrics_cpu <span class="kw">ON</span> metrics.server_metrics(cpu_percent, recorded_at <span class="kw">DESC</span>);</span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_metrics_power <span class="kw">ON</span> metrics.server_metrics(power_watts, recorded_at <span class="kw">DESC</span>);</span></code></pre></div>
+<h3 id="erad-tables-erad-schema">4.3 ERAD Tables (erad schema)</h3>
+<h4 id="cluster_definitions">cluster_definitions</h4>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SCHEMA</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> erad;</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.cluster_definitions (</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.datacenters(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Version (monotonically increasing per datacenter)</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    version <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Cluster parameters (5 clusters)</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    centroids JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- [[cpu, power, mem, gpu], ...]</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    scaler_mean JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- [mean_cpu, mean_power, ...]</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    scaler_scale JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- [scale_cpu, scale_power, ...]</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Quality metrics</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    silhouette_score <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    inertia <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    samples_used <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Labels</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    cluster_labels JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- [&quot;deep_idle&quot;, &quot;light&quot;, ...]</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Status</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">false</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    activated_at TIMESTAMPTZ,</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    deactivated_at TIMESTAMPTZ,</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(datacenter_id, version)</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_cluster_definitions_datacenter <span class="kw">ON</span> erad.cluster_definitions(datacenter_id);</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_cluster_definitions_active <span class="kw">ON</span> erad.cluster_definitions(datacenter_id, is_active) <span class="kw">WHERE</span> is_active <span class="op">=</span> <span class="kw">true</span>;</span></code></pre></div>
+<h4 id="server_states">server_states</h4>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.server_states (</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Current state</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    current_state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;deep_idle&quot;, &quot;light&quot;, etc.</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    cluster_index <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- 0-4</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    cluster_definition_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> erad.cluster_definitions(<span class="kw">id</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Confidence</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- Distance to centroid (normalized)</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    distance_to_centroid <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Previous state (for transition tracking)</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    previous_state TEXT,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    assigned_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    state_changed_at TIMESTAMPTZ,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Duration in current state</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    time_in_state_seconds <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_states_state <span class="kw">ON</span> erad.server_states(current_state);</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_server_states_cluster <span class="kw">ON</span> erad.server_states(cluster_definition_id);</span></code></pre></div>
+<h4 id="state_transitions">state_transitions</h4>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.state_transitions (</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    from_state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    to_state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Context at transition</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    trigger_reason TEXT,  <span class="co">-- &quot;metrics_change&quot;, &quot;manual&quot;, &quot;retrain&quot;</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    cpu_at_transition <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    power_at_transition <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">2</span>),</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    transitioned_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">-- Partitioned by time for efficient cleanup</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_state_transitions_server <span class="kw">ON</span> erad.state_transitions(server_id, transitioned_at <span class="kw">DESC</span>);</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_state_transitions_states <span class="kw">ON</span> erad.state_transitions(from_state, to_state);</span></code></pre></div>
+<h4 id="policies">policies</h4>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.policies (</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Identity</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    version <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    description TEXT,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Targeting</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;deep_idle&quot;, &quot;light&quot;, etc. or &quot;*&quot; for all</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    goal TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,   <span class="co">-- &quot;power_efficiency&quot;, &quot;performance&quot;, etc.</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Actions</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    actions JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Example:</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- {</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_power_limit&quot;: {&quot;value&quot;: 50, &quot;enabled&quot;: true},</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_governor&quot;: {&quot;value&quot;: &quot;powersave&quot;, &quot;enabled&quot;: true},</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_c_state&quot;: {&quot;value&quot;: &quot;C6&quot;, &quot;enabled&quot;: true}</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- }</span></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Effectiveness (learned from experiments)</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    effectiveness_scores JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;{}&#39;</span>,</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Example:</span></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- {</span></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_power_limit&quot;: 0.85,</span></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_governor&quot;: 0.72,</span></span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;set_c_state&quot;: 0.91</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- }</span></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Avoid list (actions that failed)</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>    avoid_list JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Parameters</span></span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">parameters</span> JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;{}&#39;</span>,</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Example:</span></span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- {</span></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;min_hold_time_seconds&quot;: 60,</span></span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">--   &quot;ramp_rate&quot;: &quot;gradual&quot;</span></span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- }</span></span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Status</span></span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">true</span>,</span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps</span></span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a>    updated_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(version, state, goal)</span>
+<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_policies_state_goal <span class="kw">ON</span> erad.policies(state, goal) <span class="kw">WHERE</span> is_active <span class="op">=</span> <span class="kw">true</span>;</span>
+<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_policies_active <span class="kw">ON</span> erad.policies(is_active);</span></code></pre></div>
+<h4 id="policy_assignments">policy_assignments</h4>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.policy_assignments (</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    policy_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> erad.policies(<span class="kw">id</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Assignment metadata</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    assigned_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    assigned_by TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;system&#39;</span>,  <span class="co">-- &quot;system&quot;, &quot;experiment&quot;, &quot;manual&quot;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Previous policy (for rollback)</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    previous_policy_id UUID <span class="kw">REFERENCES</span> erad.policies(<span class="kw">id</span>),</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Override (temporary policy for experiments)</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    override_policy_id UUID <span class="kw">REFERENCES</span> erad.policies(<span class="kw">id</span>),</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    override_expires_at TIMESTAMPTZ</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_policy_assignments_policy <span class="kw">ON</span> erad.policy_assignments(policy_id);</span></code></pre></div>
+<h4
+id="pending_commands-for-outbound-only-probe-pattern">pending_commands
+(for outbound-only probe pattern)</h4>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.pending_commands (</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Command</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    command_type TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;set_power_limit&quot;, &quot;set_governor&quot;, etc.</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    payload JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Status</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    status TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;pending&#39;</span> <span class="kw">CHECK</span> (status <span class="kw">IN</span> (<span class="st">&#39;pending&#39;</span>, <span class="st">&#39;in_progress&#39;</span>, <span class="st">&#39;completed&#39;</span>, <span class="st">&#39;failed&#39;</span>, <span class="st">&#39;cancelled&#39;</span>)),</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Priority</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    priority <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,  <span class="co">-- Higher = more urgent</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Result</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    result JSONB,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    error_message TEXT,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    started_at TIMESTAMPTZ,</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>    completed_at TIMESTAMPTZ,</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>    expires_at TIMESTAMPTZ  <span class="co">-- Auto-cancel if not picked up</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_pending_commands_server_status <span class="kw">ON</span> erad.pending_commands(server_id, status) <span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;pending&#39;</span>;</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_pending_commands_status <span class="kw">ON</span> erad.pending_commands(status, created_at);</span></code></pre></div>
+<h4 id="drift_events">drift_events</h4>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.drift_events (</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.datacenters(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    drift_score <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    threshold_used <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    action_taken TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;none&quot;, &quot;incremental_update&quot;, &quot;full_retrain&quot;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Details</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    details JSONB,</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_drift_events_datacenter <span class="kw">ON</span> erad.drift_events(datacenter_id, created_at <span class="kw">DESC</span>);</span></code></pre></div>
+<h3 id="experiments-tables-experiments-schema">4.4 Experiments Tables
+(experiments schema)</h3>
+<h4 id="experiments">experiments</h4>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SCHEMA</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> experiments;</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> experiments.experiments (</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.datacenters(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Identity</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    description TEXT,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Hypothesis</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    goal TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    hypothesis TEXT,</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Policies</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    control_policy_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> erad.policies(<span class="kw">id</span>),</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    treatment_policy_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> erad.policies(<span class="kw">id</span>),</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Design</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    target_server_count <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>    min_measurements <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">100</span>,</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>    duration_hours <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Status</span></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>    status TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;draft&#39;</span> <span class="kw">CHECK</span> (status <span class="kw">IN</span> (<span class="st">&#39;draft&#39;</span>, <span class="st">&#39;running&#39;</span>, <span class="st">&#39;completed&#39;</span>, <span class="st">&#39;cancelled&#39;</span>, <span class="st">&#39;failed&#39;</span>)),</span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Temporal tracking</span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>    workflow_id TEXT,</span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timestamps</span></span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>    started_at TIMESTAMPTZ,</span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>    completed_at TIMESTAMPTZ</span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_experiments_datacenter <span class="kw">ON</span> experiments.experiments(datacenter_id);</span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_experiments_status <span class="kw">ON</span> experiments.experiments(status);</span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_experiments_goal_state <span class="kw">ON</span> experiments.experiments(goal, state);</span></code></pre></div>
+<h4 id="experiment_assignments">experiment_assignments</h4>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> experiments.experiment_assignments (</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    experiment_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> experiments.experiments(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    arm TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (arm <span class="kw">IN</span> (<span class="st">&#39;control&#39;</span>, <span class="st">&#39;treatment&#39;</span>)),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Baseline captured at assignment</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    baseline_metrics JSONB,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    assigned_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(experiment_id, server_id)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_experiment_assignments_experiment <span class="kw">ON</span> experiments.experiment_assignments(experiment_id);</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_experiment_assignments_server <span class="kw">ON</span> experiments.experiment_assignments(server_id);</span></code></pre></div>
+<h4 id="measurements">measurements</h4>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> experiments.measurements (</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    experiment_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> experiments.experiments(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    server_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.servers(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    arm TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    metric_name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;power_watts&quot;, &quot;latency_p99&quot;, etc.</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    metric_value <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    recorded_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- Partitioned by time (similar to server_metrics)</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_measurements_experiment <span class="kw">ON</span> experiments.measurements(experiment_id, recorded_at);</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_measurements_analysis <span class="kw">ON</span> experiments.measurements(experiment_id, arm, metric_name);</span></code></pre></div>
+<h4 id="experiment_results">experiment_results</h4>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> experiments.experiment_results (</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    experiment_id UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">REFERENCES</span> experiments.experiments(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Outcome</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    winner TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (winner <span class="kw">IN</span> (<span class="st">&#39;control&#39;</span>, <span class="st">&#39;treatment&#39;</span>, <span class="st">&#39;inconclusive&#39;</span>)),</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Statistics</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    effect_size <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- Cohen&#39;s d</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,   <span class="co">-- 0-1</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    p_value <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">6</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Control metrics</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    control_mean <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    control_std <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    control_n <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Treatment metrics</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    treatment_mean <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    treatment_std <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    treatment_n <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Business impact</span></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    power_saved_kwh <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">4</span>),</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    latency_impact_ms <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">4</span>),</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Recommendation</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>    recommendation TEXT,</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Full statistics</span></span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>    full_stats JSONB,</span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>    completed_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h3 id="zon-master-tables-zon_master-schema">4.5 ZON Master Tables
+(zon_master schema)</h3>
+<blockquote>
+<p><strong>Note</strong>: These tables exist on <strong>ZON Central
+Supabase</strong>, not customer instances.</p>
+</blockquote>
+<h4 id="zon_master_experiments">zon_master_experiments</h4>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SCHEMA</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> zon_master;</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> zon_master.experiments (</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Anonymized identity</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    customer_hash TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- SHA256 of customer_id</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    deployment_hash TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    experiment_id_hash TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Context (no PII)</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    server_count <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    hardware_profile TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    workload_signature TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    datacenter_region TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Experiment</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    experiment_type TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>    optimization_type TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    state_context TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>    goal TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>    control_policy JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,   <span class="co">-- Structure only, no identifiers</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>    treatment_policy JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Timing</span></span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    started_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    ended_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>    duration_minutes <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>    measurements <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Results (aggregated)</span></span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>    control_metrics JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>    treatment_metrics JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>    winner TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>    effect_size <span class="dt">DECIMAL</span>(<span class="dv">6</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>    p_value <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">6</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Outcomes</span></span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>    power_saved_kwh <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">4</span>),</span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>    latency_impact_ms <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">4</span>),</span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>    success <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>    failure_reason TEXT,</span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW()</span>
+<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_experiments_hardware <span class="kw">ON</span> zon_master.experiments(hardware_profile);</span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_experiments_workload <span class="kw">ON</span> zon_master.experiments(workload_signature);</span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_experiments_optimization <span class="kw">ON</span> zon_master.experiments(optimization_type);</span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_experiments_state_goal <span class="kw">ON</span> zon_master.experiments(state_context, goal);</span></code></pre></div>
+<h4 id="zon_aggregated_learnings">zon_aggregated_learnings</h4>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> zon_master.aggregated_learnings (</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    learning_id TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">category</span> TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,  <span class="co">-- &quot;hardware&quot;, &quot;workload&quot;, &quot;optimization&quot;, &quot;failure&quot;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    pattern_name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    pattern_description TEXT,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Evidence</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    supporting_experiments <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    total_servers_tested <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Applicability</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    applicable_hardware JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    applicable_workloads JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    applicable_states JSONB <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;[]&#39;</span>,</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Recommendation</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    recommended_action TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    expected_improvement <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>),</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    risk_level TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;low&#39;</span>,</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Versioning</span></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    discovered_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    last_validated TIMESTAMPTZ,</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    validation_count <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">true</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_learnings_category <span class="kw">ON</span> zon_master.aggregated_learnings(<span class="kw">category</span>);</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_learnings_confidence <span class="kw">ON</span> zon_master.aggregated_learnings(confidence <span class="kw">DESC</span>);</span></code></pre></div>
+<h4 id="zon_universal_policies">zon_universal_policies</h4>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> zon_master.universal_policies (</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    version <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    hardware_profile TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    workload_signature TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    state TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    goal TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    recommended_policy JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    effectiveness_score <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>),</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    supporting_experiments <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(hardware_profile, workload_signature, state, goal, version)</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_policies_lookup <span class="kw">ON</span> zon_master.universal_policies(</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>    hardware_profile, workload_signature, state, goal</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h4 id="zon_failure_rules">zon_failure_rules</h4>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> zon_master.failure_rules (</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    rule_id TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    trigger_conditions JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    prevention_action TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    severity TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;warning&#39;</span>,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    source_experiments <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    last_triggered TIMESTAMPTZ,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    trigger_count <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">true</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_zon_failure_rules_active <span class="kw">ON</span> zon_master.failure_rules(is_active) <span class="kw">WHERE</span> is_active <span class="op">=</span> <span class="kw">true</span>;</span></code></pre></div>
+<hr />
+<h2 id="indexes-performance">5. Indexes &amp; Performance</h2>
+<h3 id="critical-query-patterns">Critical Query Patterns</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr>
+<th>Query</th>
+<th>Tables</th>
+<th>Index Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch recent metrics by datacenter</td>
+<td><code>server_metrics</code></td>
+<td>Composite <code>(datacenter_id, recorded_at DESC)</code></td>
+</tr>
+<tr>
+<td>Get server current state</td>
+<td><code>server_states</code></td>
+<td>Primary key <code>(server_id)</code></td>
+</tr>
+<tr>
+<td>Find servers in state</td>
+<td><code>server_states</code></td>
+<td>Index on <code>(current_state)</code></td>
+</tr>
+<tr>
+<td>Get active policy for state+goal</td>
+<td><code>policies</code></td>
+<td>Partial index <code>WHERE is_active = true</code></td>
+</tr>
+<tr>
+<td>Poll pending commands</td>
+<td><code>pending_commands</code></td>
+<td>Partial index <code>WHERE status = 'pending'</code></td>
+</tr>
+<tr>
+<td>Experiment measurements for analysis</td>
+<td><code>measurements</code></td>
+<td>Composite <code>(experiment_id, arm, metric_name)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="partition-strategy">Partition Strategy</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Automatic partition creation (run weekly via cron)</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">OR</span> <span class="kw">REPLACE</span> <span class="kw">FUNCTION</span> metrics.create_weekly_partition()</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>RETURNS void <span class="kw">AS</span> $$</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    partition_name TEXT;</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    start_date <span class="dt">DATE</span>;</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    end_date <span class="dt">DATE</span>;</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    start_date <span class="op">:=</span> date_trunc(<span class="st">&#39;week&#39;</span>, <span class="fu">CURRENT_DATE</span> <span class="op">+</span> <span class="dt">INTERVAL</span> <span class="st">&#39;1 week&#39;</span>);</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    end_date <span class="op">:=</span> start_date <span class="op">+</span> <span class="dt">INTERVAL</span> <span class="st">&#39;1 week&#39;</span>;</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    partition_name <span class="op">:=</span> <span class="st">&#39;server_metrics_&#39;</span> <span class="op">||</span> <span class="fu">to_char</span>(start_date, <span class="st">&#39;IYYY_&quot;w&quot;IW&#39;</span>);</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">EXECUTE</span> format(</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;CREATE TABLE IF NOT EXISTS metrics.%I </span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="st">         PARTITION OF metrics.server_metrics </span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="st">         FOR VALUES FROM (%L) TO (%L)&#39;</span>,</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>        partition_name, start_date, end_date</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>    );</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span>;</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>$$ LANGUAGE plpgsql;</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="co">-- Retention: drop partitions older than 90 days</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">OR</span> <span class="kw">REPLACE</span> <span class="kw">FUNCTION</span> metrics.drop_old_partitions()</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>RETURNS void <span class="kw">AS</span> $$</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>    r <span class="dt">RECORD</span>;</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> r <span class="kw">IN</span> </span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>        <span class="kw">SELECT</span> tablename <span class="kw">FROM</span> pg_tables </span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>        <span class="kw">WHERE</span> schemaname <span class="op">=</span> <span class="st">&#39;metrics&#39;</span> </span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        <span class="kw">AND</span> tablename <span class="kw">LIKE</span> <span class="st">&#39;server_metrics_%&#39;</span></span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>        <span class="kw">AND</span> <span class="fu">to_date</span>(substring(tablename <span class="kw">from</span> <span class="st">&#39;server_metrics_(\d{4}_w\d{2})&#39;</span>), <span class="st">&#39;IYYY_&quot;w&quot;IW&#39;</span>) </span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>            <span class="op">&lt;</span> <span class="fu">CURRENT_DATE</span> <span class="op">-</span> <span class="dt">INTERVAL</span> <span class="st">&#39;90 days&#39;</span></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">LOOP</span></span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>        <span class="kw">EXECUTE</span> <span class="st">&#39;DROP TABLE metrics.&#39;</span> <span class="op">||</span> r.tablename;</span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">END</span> <span class="cf">LOOP</span>;</span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span>;</span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>$$ LANGUAGE plpgsql;</span></code></pre></div>
+<hr />
+<h2 id="row-level-security-rls">6. Row Level Security (RLS)</h2>
+<h3 id="security-model">Security Model</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              RLS SECURITY MODEL                                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│   ROLES                                                                          │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐        │
+│   │    anon      │  │ authenticated│  │service_role  │  │ erad_worker  │        │
+│   │──────────────│  │──────────────│  │──────────────│  │──────────────│        │
+│   │ Public API   │  │ Customer     │  │ Backend      │  │ Temporal     │        │
+│   │ (none)       │  │ Dashboard    │  │ Admin        │  │ Activities   │        │
+│   └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘        │
+│          │                 │                 │                 │                │
+│          │                 │                 │                 │                │
+│          ▼                 ▼                 ▼                 ▼                │
+│   ┌──────────────────────────────────────────────────────────────────────────┐  │
+│   │  customers      │ own data only  │ all customers │ own customer only  │  │  │
+│   │  datacenters    │ own data only  │ all           │ own customer only  │  │  │
+│   │  servers        │ own data only  │ all           │ own customer only  │  │  │
+│   │  server_metrics │ own data only  │ all           │ own customer only  │  │  │
+│   │  erad.*         │ own data only  │ all           │ own customer only  │  │  │
+│   │  experiments.*  │ own data only  │ all           │ own customer only  │  │  │
+│   └──────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="rls-policies">RLS Policies</h3>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Enable RLS</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="kw">public</span>.customers <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="kw">public</span>.datacenters <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="kw">public</span>.servers <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="kw">public</span>.probes <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> metrics.server_metrics <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> erad.server_states <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> erad.policies <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> erad.policy_assignments <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> erad.pending_commands <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> experiments.experiments <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> experiments.experiment_assignments <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> experiments.measurements <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> experiments.experiment_results <span class="kw">ENABLE</span> <span class="kw">ROW</span> <span class="kw">LEVEL</span> SECURITY;</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="co">-- Helper function: Get customer_id from JWT</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">OR</span> <span class="kw">REPLACE</span> <span class="kw">FUNCTION</span> auth.customer_id()</span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>RETURNS UUID <span class="kw">AS</span> $$</span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> (auth.jwt() <span class="op">-&gt;</span> <span class="st">&#39;app_metadata&#39;</span> <span class="op">-&gt;&gt;</span> <span class="st">&#39;customer_id&#39;</span>):<span class="ch">:UUID</span>;</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>$$ LANGUAGE SQL STABLE;</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a><span class="co">-- Customers: user can only see their own customer</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Users can view own customer&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.customers</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">USING</span> (<span class="kw">id</span> <span class="op">=</span> auth.customer_id());</span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a><span class="co">-- Datacenters: user can see datacenters belonging to their customer</span></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Users can view own datacenters&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.datacenters</span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">USING</span> (customer_id <span class="op">=</span> auth.customer_id());</span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Users can insert own datacenters&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.datacenters</span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">INSERT</span> <span class="kw">WITH</span> <span class="kw">CHECK</span> (customer_id <span class="op">=</span> auth.customer_id());</span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a><span class="co">-- Servers: user can see servers in their datacenters</span></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Users can view own servers&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.servers</span>
+<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">USING</span> (</span>
+<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a>        datacenter_id <span class="kw">IN</span> (</span>
+<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1"></a>            <span class="kw">SELECT</span> <span class="kw">id</span> <span class="kw">FROM</span> <span class="kw">public</span>.datacenters <span class="kw">WHERE</span> customer_id <span class="op">=</span> auth.customer_id()</span>
+<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1"></a>    );</span>
+<span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a><span class="co">-- Server metrics: user can see metrics for their servers</span></span>
+<span id="cb30-42"><a href="#cb30-42" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Users can view own metrics&quot;</span> <span class="kw">ON</span> metrics.server_metrics</span>
+<span id="cb30-43"><a href="#cb30-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">USING</span> (</span>
+<span id="cb30-44"><a href="#cb30-44" aria-hidden="true" tabindex="-1"></a>        server_id <span class="kw">IN</span> (</span>
+<span id="cb30-45"><a href="#cb30-45" aria-hidden="true" tabindex="-1"></a>            <span class="kw">SELECT</span> s.<span class="kw">id</span> <span class="kw">FROM</span> <span class="kw">public</span>.servers s</span>
+<span id="cb30-46"><a href="#cb30-46" aria-hidden="true" tabindex="-1"></a>            <span class="kw">JOIN</span> <span class="kw">public</span>.datacenters d <span class="kw">ON</span> s.datacenter_id <span class="op">=</span> d.<span class="kw">id</span></span>
+<span id="cb30-47"><a href="#cb30-47" aria-hidden="true" tabindex="-1"></a>            <span class="kw">WHERE</span> d.customer_id <span class="op">=</span> auth.customer_id()</span>
+<span id="cb30-48"><a href="#cb30-48" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb30-49"><a href="#cb30-49" aria-hidden="true" tabindex="-1"></a>    );</span>
+<span id="cb30-50"><a href="#cb30-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-51"><a href="#cb30-51" aria-hidden="true" tabindex="-1"></a><span class="co">-- Service role: full access</span></span>
+<span id="cb30-52"><a href="#cb30-52" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;Service role has full access&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.customers</span>
+<span id="cb30-53"><a href="#cb30-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">ALL</span> <span class="kw">USING</span> (auth.<span class="kw">role</span>() <span class="op">=</span> <span class="st">&#39;service_role&#39;</span>);</span>
+<span id="cb30-54"><a href="#cb30-54" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb30-55"><a href="#cb30-55" aria-hidden="true" tabindex="-1"></a><span class="co">-- (Repeat for all tables)</span></span>
+<span id="cb30-56"><a href="#cb30-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-57"><a href="#cb30-57" aria-hidden="true" tabindex="-1"></a><span class="co">-- ERAD Worker role: scoped to customer in request</span></span>
+<span id="cb30-58"><a href="#cb30-58" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">ROLE</span> erad_worker;</span>
+<span id="cb30-59"><a href="#cb30-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-60"><a href="#cb30-60" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> POLICY <span class="ot">&quot;ERAD worker scoped access&quot;</span> <span class="kw">ON</span> <span class="kw">public</span>.servers</span>
+<span id="cb30-61"><a href="#cb30-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">FOR</span> <span class="kw">ALL</span> <span class="kw">USING</span> (</span>
+<span id="cb30-62"><a href="#cb30-62" aria-hidden="true" tabindex="-1"></a>        auth.<span class="kw">role</span>() <span class="op">=</span> <span class="st">&#39;erad_worker&#39;</span> </span>
+<span id="cb30-63"><a href="#cb30-63" aria-hidden="true" tabindex="-1"></a>        <span class="kw">AND</span> datacenter_id <span class="kw">IN</span> (</span>
+<span id="cb30-64"><a href="#cb30-64" aria-hidden="true" tabindex="-1"></a>            <span class="kw">SELECT</span> <span class="kw">id</span> <span class="kw">FROM</span> <span class="kw">public</span>.datacenters </span>
+<span id="cb30-65"><a href="#cb30-65" aria-hidden="true" tabindex="-1"></a>            <span class="kw">WHERE</span> customer_id <span class="op">=</span> current_setting(<span class="st">&#39;app.current_customer_id&#39;</span>):<span class="ch">:UUID</span></span>
+<span id="cb30-66"><a href="#cb30-66" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb30-67"><a href="#cb30-67" aria-hidden="true" tabindex="-1"></a>    );</span></code></pre></div>
+<hr />
+<h2 id="migrations">7. Migrations</h2>
+<h3 id="migration-order">Migration Order</h3>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 1: Core tables</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">001_create_schemas.sql</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="ex">002_create_customers.sql</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="ex">003_create_datacenters.sql</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="ex">004_create_servers.sql</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="ex">005_create_probes.sql</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 2: Metrics</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="ex">010_create_server_metrics_partitioned.sql</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="ex">011_create_metrics_functions.sql</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 3: ERAD</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a><span class="ex">020_create_cluster_definitions.sql</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a><span class="ex">021_create_server_states.sql</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="ex">022_create_state_transitions.sql</span></span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a><span class="ex">023_create_policies.sql</span></span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a><span class="ex">024_create_policy_assignments.sql</span></span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a><span class="ex">025_create_pending_commands.sql</span></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a><span class="ex">026_create_drift_events.sql</span></span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 4: Experiments</span></span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a><span class="ex">030_create_experiments.sql</span></span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a><span class="ex">031_create_experiment_assignments.sql</span></span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a><span class="ex">032_create_measurements.sql</span></span>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a><span class="ex">033_create_experiment_results.sql</span></span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 5: RLS</span></span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a><span class="ex">040_enable_rls.sql</span></span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a><span class="ex">041_create_rls_policies.sql</span></span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Phase 6: ZON Master (Central only)</span></span>
+<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a><span class="ex">050_create_zon_master_experiments.sql</span></span>
+<span id="cb31-33"><a href="#cb31-33" aria-hidden="true" tabindex="-1"></a><span class="ex">051_create_zon_aggregated_learnings.sql</span></span>
+<span id="cb31-34"><a href="#cb31-34" aria-hidden="true" tabindex="-1"></a><span class="ex">052_create_zon_universal_policies.sql</span></span>
+<span id="cb31-35"><a href="#cb31-35" aria-hidden="true" tabindex="-1"></a><span class="ex">053_create_zon_failure_rules.sql</span></span></code></pre></div>
+<h3 id="sample-migration-file">Sample Migration File</h3>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 020_create_cluster_definitions.sql</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- ERAD Cluster Definitions table</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SCHEMA</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> erad;</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad.cluster_definitions (</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    datacenter_id UUID <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> <span class="kw">public</span>.datacenters(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    version <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    centroids JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>    scaler_mean JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>    scaler_scale JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>    silhouette_score <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    inertia <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>),</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>    samples_used <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>    cluster_labels JSONB <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>    is_active <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="kw">false</span>,</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>    activated_at TIMESTAMPTZ,</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>    deactivated_at TIMESTAMPTZ,</span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span>(datacenter_id, version)</span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_cluster_definitions_datacenter <span class="kw">ON</span> erad.cluster_definitions(datacenter_id);</span>
+<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_cluster_definitions_active <span class="kw">ON</span> erad.cluster_definitions(datacenter_id, is_active) <span class="kw">WHERE</span> is_active <span class="op">=</span> <span class="kw">true</span>;</span>
+<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span> <span class="kw">ON</span> <span class="kw">TABLE</span> erad.cluster_definitions <span class="kw">IS</span> <span class="st">&#39;Stores K-Means clustering models for each datacenter&#39;</span>;</span>
+<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span> <span class="kw">ON</span> <span class="kw">COLUMN</span> erad.cluster_definitions.centroids <span class="kw">IS</span> <span class="st">&#39;Array of centroid coordinates: [[cpu, power, mem, gpu], ...]&#39;</span>;</span>
+<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span> <span class="kw">ON</span> <span class="kw">COLUMN</span> erad.cluster_definitions.cluster_labels <span class="kw">IS</span> <span class="st">&#39;Human-readable labels: [&quot;deep_idle&quot;, &quot;light&quot;, ...]&#39;</span>;</span>
+<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-33"><a href="#cb32-33" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;</span></code></pre></div>
+<hr />
+<h2 id="summary">Summary</h2>
+<h3 id="table-count">Table Count</h3>
+<table>
+<thead>
+<tr>
+<th>Schema</th>
+<th>Tables</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>4</td>
+<td>Core entities</td>
+</tr>
+<tr>
+<td><code>metrics</code></td>
+<td>1 (partitioned)</td>
+<td>Time-series data</td>
+</tr>
+<tr>
+<td><code>erad</code></td>
+<td>7</td>
+<td>ERAD state machine</td>
+</tr>
+<tr>
+<td><code>experiments</code></td>
+<td>4</td>
+<td>A/B testing</td>
+</tr>
+<tr>
+<td><code>zon_master</code></td>
+<td>4</td>
+<td>Cross-customer learning</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>20</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-design-decisions">Key Design Decisions</h3>
+<ol type="1">
+<li><strong>Partitioned metrics table</strong> — Weekly partitions,
+90-day retention</li>
+<li><strong>Denormalized datacenter_id</strong> — Avoids joins in hot
+path queries</li>
+<li><strong>JSONB for flexible schemas</strong> — Policies, metrics,
+centroids</li>
+<li><strong>Outbound-only via pending_commands</strong> — Probes poll,
+don’t expose ports</li>
+<li><strong>Separate ZON Master schema</strong> — Cross-customer
+learning isolated</li>
+</ol>
+<hr />
+<p><em>This schema supports Option A (Entity-per-Server) Temporal
+architecture scaling to 100K+ servers.</em></p>
+</body>
+</html>

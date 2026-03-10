@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zon.io/erad/hardware_profile.schema.json",
+  "title": "ERAD Hardware Profile",
+  "description": "Schema for server hardware profiles",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "vendor",
+    "model",
+    "category",
+    "power",
+    "power_management"
+  ],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Unique profile identifier"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Hardware vendor"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model name/number"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["cpu_general", "amd_epyc", "gpu_training", "gpu_inference", "edge_compact", "storage_nvme", "storage_hdd"],
+      "description": "Server category"
+    },
+    "form_factor": {
+      "type": "string",
+      "enum": ["1U", "2U", "4U", "8U", "tower", "blade"],
+      "description": "Physical form factor"
+    },
+    "cpu": {
+      "type": "object",
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "enum": ["Intel", "AMD", "ARM"]
+        },
+        "family": {
+          "type": "string"
+        },
+        "codename": {
+          "type": "string"
+        },
+        "sockets": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cores_per_socket": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_frequency_ghz": {
+          "type": "number"
+        },
+        "turbo_frequency_ghz": {
+          "type": "number"
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "required": ["tdp_watts", "idle_power_watts"],
+      "properties": {
+        "tdp_watts": {
+          "type": "integer",
+          "description": "Thermal Design Power"
+        },
+        "idle_power_watts": {
+          "type": "integer",
+          "description": "Power consumption at idle"
+        },
+        "typical_power_watts": {
+          "type": "integer",
+          "description": "Typical power consumption"
+        },
+        "max_power_watts": {
+          "type": "integer",
+          "description": "Maximum power consumption"
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "max_gb": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["DDR4", "DDR5", "HBM2", "HBM3"]
+        },
+        "channels": {
+          "type": "integer"
+        }
+      }
+    },
+    "gpu": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "vendor": {
+              "type": "string",
+              "enum": ["NVIDIA", "AMD", "Intel"]
+            },
+            "memory_gb_per_gpu": {
+              "type": "integer"
+            },
+            "tdp_per_gpu_watts": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
+    "power_management": {
+      "type": "object",
+      "properties": {
+        "c_states_available": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["C0", "C1", "C1E", "C2", "C3", "C6", "C10"]
+          }
+        },
+        "p_states_available": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "governors_available": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["performance", "powersave", "schedutil", "ondemand", "conservative", "userspace"]
+          }
+        },
+        "rapl_supported": {
+          "type": "boolean"
+        },
+        "vendor_power_capping": {
+          "type": "string",
+          "description": "Vendor-specific power management tool"
+        },
+        "gpu_power_management": {
+          "type": "object",
+          "properties": {
+            "nvidia_smi_supported": {
+              "type": "boolean"
+            },
+            "persistence_mode_supported": {
+              "type": "boolean"
+            },
+            "mig_supported": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "common_use_cases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "market_prevalence": {
+      "type": "string",
+      "enum": ["very_high", "high", "medium", "low"],
+      "description": "How common this server type is"
+    }
+  }
+}

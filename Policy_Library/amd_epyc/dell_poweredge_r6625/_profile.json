@@ -1,0 +1,55 @@
+{
+  "profile_id": "dell_poweredge_r6625",
+  "vendor": "Dell",
+  "model": "PowerEdge R6625",
+  "category": "amd_epyc",
+  "form_factor": "1U",
+  "cpu": {
+    "vendor": "AMD",
+    "family": "EPYC 9004",
+    "codename": "Genoa",
+    "sockets": 2,
+    "cores_per_socket": 96,
+    "base_frequency_ghz": 2.0,
+    "turbo_frequency_ghz": 3.7
+  },
+  "power": {
+    "tdp_watts": 600,
+    "idle_power_watts": 140,
+    "typical_power_watts": 380,
+    "max_power_watts": 700
+  },
+  "memory": {
+    "max_gb": 12288,
+    "type": "DDR5",
+    "channels": 24
+  },
+  "gpu": null,
+  "power_management": {
+    "c_states_available": [
+      "C0",
+      "C1",
+      "C2",
+      "C6"
+    ],
+    "p_states_available": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "governors_available": [
+      "performance",
+      "powersave",
+      "schedutil",
+      "ondemand"
+    ],
+    "rapl_supported": true,
+    "vendor_power_capping": "Dell iDRAC"
+  },
+  "common_use_cases": [
+    "High-density compute",
+    "Web",
+    "Microservices"
+  ],
+  "market_prevalence": "high"
+}

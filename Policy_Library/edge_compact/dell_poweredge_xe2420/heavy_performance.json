@@ -1,0 +1,55 @@
+{
+  "policy_id": "dell_poweredge_xe2420__heavy__performance__v1",
+  "version": 1,
+  "hardware_profile": "dell_poweredge_xe2420",
+  "state": "heavy",
+  "goal": "performance",
+  "description": "Performance optimization for Dell PowerEdge XE2420 in heavy state (50-85% CPU)",
+  "actions": {
+    "set_power_limit": {
+      "value_watts": 400,
+      "formula": "tdp_power * 1.0",
+      "enabled": false,
+      "priority": 1,
+      "method": "rapl"
+    },
+    "set_governor": {
+      "value": "performance",
+      "enabled": true,
+      "priority": 2
+    },
+    "set_c_state": {
+      "value": "C0",
+      "enabled": true,
+      "priority": 3
+    },
+    "vendor_power_cap": {
+      "tool": "Dell iDRAC",
+      "enabled": false,
+      "priority": 10,
+      "note": "Use Dell iDRAC for hardware-level power capping"
+    }
+  },
+  "effectiveness_scores": {
+    "set_power_limit": 0.8,
+    "set_governor": 0.75,
+    "set_c_state": 0.85,
+    "vendor_power_cap": 0.75
+  },
+  "avoid_list": [],
+  "parameters": {
+    "min_hold_time_seconds": 45,
+    "ramp_rate": "fast",
+    "expected_power_reduction_percent": 0
+  },
+  "source": {
+    "type": "industry_standard",
+    "version": "v1.0",
+    "references": [
+      "Intel Power Management Guide",
+      "Dell Server Technical Specifications"
+    ]
+  },
+  "created_at": "2026-03-09T23:11:08.082378+00:00",
+  "updated_at": "2026-03-09T23:11:08.082378+00:00"
+}

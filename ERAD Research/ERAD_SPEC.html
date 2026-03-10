@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ERAD SPEC</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ERAD SPEC</h1>
+</header>
+<h1 id="e-rad-spec-the-universal-discovery-engine">E-RAD SPEC — The
+Universal Discovery Engine</h1>
+<blockquote>
+<p><strong>Component</strong>: E-RAD (Energy-Radiance Autonomous
+Discovery)<br />
+<strong>Version</strong>: 1.0<br />
+<strong>Last Updated</strong>: March 5, 2026<br />
+<strong>Status</strong>: DRAFT — Proposed New Component<br />
+<strong>Owner</strong>: Engineering Team</p>
+</blockquote>
+<hr />
+<h2 id="executive-summary">1. Executive Summary</h2>
+<p><strong>E-RAD</strong> (Energy-Radiance Autonomous Discovery) is the
+meta-learning layer of ZON Radiance that synthesizes knowledge from
+optimization experiments, tracks what works across the fleet, and
+continuously improves the system’s decision-making capabilities.</p>
+<p>While the A/O Server performs analysis (clustering, anomaly
+detection, experiments), E-RAD sits above it as the <strong>learning
+brain</strong> that: - Remembers outcomes across time - Identifies
+patterns that transcend individual experiments - Builds institutional
+knowledge about server optimization - Makes the entire system smarter
+with each optimization cycle</p>
+<p><strong>E-RAD is what makes ZON Radiance an AI-native learning
+system, not just an automation tool.</strong></p>
+<hr />
+<h2 id="problem-statement">2. Problem Statement</h2>
+<h3 id="the-gap-in-current-architecture">The Gap in Current
+Architecture</h3>
+<p>ZON Radiance has sophisticated components: - <strong>Probes</strong>
+collect metrics - <strong>Local Optimizers</strong> execute per-server
+decisions - <strong>Global Optimizers</strong> coordinate fleet-wide
+strategy - <strong>A/O Server</strong> performs clustering, experiments,
+anomaly detection</p>
+<p>But there’s no unified component that: 1. <strong>Synthesizes
+learning</strong> across thousands of experiments 2. <strong>Tracks
+effectiveness</strong> of optimization strategies over time 3.
+<strong>Discovers new optimization opportunities</strong> from
+accumulated data 4. <strong>Transfers knowledge</strong> from one server
+cluster to another 5. <strong>Evolves strategies</strong> as workloads
+and hardware change</p>
+<p>Without E-RAD, each optimization cycle starts nearly fresh. With
+E-RAD, the system compounds its intelligence.</p>
+<hr />
+<h2 id="e-rad-definition">3. E-RAD Definition</h2>
+<h3 id="what-e-rad-is">3.1 What E-RAD Is</h3>
+<p>E-RAD is the <strong>Universal Discovery Engine</strong> — the
+learning layer that:</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Observes</strong></td>
+<td>Ingests all optimization outcomes, metrics, and experiment
+results</td>
+</tr>
+<tr>
+<td><strong>Learns</strong></td>
+<td>Updates effectiveness scores, identifies winning strategies, detects
+failures</td>
+</tr>
+<tr>
+<td><strong>Discovers</strong></td>
+<td>Finds new optimization opportunities from pattern analysis</td>
+</tr>
+<tr>
+<td><strong>Recommends</strong></td>
+<td>Suggests next-best-actions to Global and Local Optimizers</td>
+</tr>
+<tr>
+<td><strong>Evolves</strong></td>
+<td>Continuously refines its models based on new evidence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-e-rad-is-not">3.2 What E-RAD Is NOT</h3>
+<table>
+<thead>
+<tr>
+<th>E-RAD is NOT</th>
+<th>That’s the job of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The execution engine</td>
+<td>AgentOne + Probes</td>
+</tr>
+<tr>
+<td>The clustering engine</td>
+<td>A/O Server</td>
+</tr>
+<tr>
+<td>The experiment runner</td>
+<td>A/O Server + Experimenter</td>
+</tr>
+<tr>
+<td>The per-server decision maker</td>
+<td>Local Optimizer</td>
+</tr>
+<tr>
+<td>The fleet coordinator</td>
+<td>Global Optimizer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E-RAD learns. Others act.</strong></p>
+<h3 id="canonical-definition-for-glossary">3.3 Canonical Definition (for
+Glossary)</h3>
+<blockquote>
+<p><strong>E-RAD (Energy-Radiance Autonomous Discovery)</strong> — The
+meta-learning layer of ZON Radiance that synthesizes knowledge from
+optimization experiments, maintains effectiveness scores, discovers new
+optimization opportunities, and continuously improves the system’s
+decision-making capabilities. E-RAD wraps the A/O Server’s analytical
+capabilities with persistent learning and knowledge synthesis.</p>
+</blockquote>
+<hr />
+<h2 id="architecture">4. Architecture</h2>
+<h3 id="position-in-zon-radiance-stack">4.1 Position in ZON Radiance
+Stack</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                         ┌─────────────────────────┐                         │
+│                         │         E-RAD           │                         │
+│                         │   Universal Discovery   │                         │
+│                         │        Engine           │                         │
+│                         │                         │                         │
+│                         │  • Knowledge Synthesis  │                         │
+│                         │  • Effectiveness Learning│                        │
+│                         │  • Pattern Discovery    │                         │
+│                         │  • Strategy Evolution   │                         │
+│                         └───────────┬─────────────┘                         │
+│                                     │                                       │
+│                    ┌────────────────┼────────────────┐                      │
+│                    ▼                ▼                ▼                      │
+│             ┌────────────┐   ┌────────────┐   ┌────────────┐               │
+│             │   IDEAS    │   │  METHODS   │   │   PLANS    │               │
+│             │            │   │            │   │            │               │
+│             │ &quot;What CAN  │──▶│ &quot;How to    │──▶│ &quot;Do it on  │               │
+│             │  we do?&quot;   │   │  do it&quot;    │   │  this host&quot;│               │
+│             └────────────┘   └────────────┘   └────────────┘               │
+│                    │                                  ▲                     │
+│                    │                                  │                     │
+│                    ▼                                  │                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                        A/O SERVER                                    │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌────────────┐  │   │
+│  │  │ Clustering  │  │  Anomaly    │  │   Trend     │  │Experimenter│  │   │
+│  │  │             │  │  Detection  │  │  Analysis   │  │            │  │   │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘  └────────────┘  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                     │                                       │
+│                    ┌────────────────┼────────────────┐                      │
+│                    ▼                ▼                ▼                      │
+│             ┌────────────┐   ┌────────────┐   ┌────────────┐               │
+│             │  Global    │   │   Local    │   │   Local    │               │
+│             │ Optimizer  │   │ Optimizer  │   │ Optimizer  │               │
+│             └────────────┘   └─────┬──────┘   └─────┬──────┘               │
+│                                    │                │                       │
+│                                    ▼                ▼                       │
+│                              [Probe A]        [Probe B]                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="component-relationships">4.2 Component Relationships</h3>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>E-RAD’s Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A/O Server</strong></td>
+<td>E-RAD wraps and extends A/O Server; uses its clustering/experiments
+as inputs</td>
+</tr>
+<tr>
+<td><strong>Global Optimizer</strong></td>
+<td>E-RAD recommends fleet-wide strategies; GO executes them</td>
+</tr>
+<tr>
+<td><strong>Local Optimizer</strong></td>
+<td>E-RAD updates effectiveness scores that LO uses for selection</td>
+</tr>
+<tr>
+<td><strong>Three-Tier Model</strong></td>
+<td>E-RAD populates Ideas, ranks Methods, tracks Plan outcomes</td>
+</tr>
+<tr>
+<td><strong>Supabase</strong></td>
+<td>E-RAD reads/writes to learning tables (effectiveness, patterns,
+knowledge)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-rad-internal-architecture">4.3 E-RAD Internal
+Architecture</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                              E-RAD INTERNALS                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                        KNOWLEDGE STORE                               │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌────────────┐  │   │
+│  │  │Effectiveness│  │  Pattern    │  │  Strategy   │  │  Failure   │  │   │
+│  │  │   Scores    │  │  Library    │  │  Playbook   │  │  Registry  │  │   │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘  └────────────┘  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                     │                                       │
+│                                     ▼                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                        LEARNING ENGINE                               │   │
+│  │                                                                      │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐                  │   │
+│  │  │  Outcome    │  │   Pattern   │  │  Strategy   │                  │   │
+│  │  │  Analyzer   │  │  Recognizer │  │  Evolver    │                  │   │
+│  │  │             │  │             │  │             │                  │   │
+│  │  │ Processes   │  │ Identifies  │  │ Evolves     │                  │   │
+│  │  │ experiment  │  │ cross-exp   │  │ strategies  │                  │   │
+│  │  │ results     │  │ patterns    │  │ over time   │                  │   │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                     │                                       │
+│                                     ▼                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                      RECOMMENDATION ENGINE                           │   │
+│  │                                                                      │   │
+│  │  • Ranks optimization options by predicted effectiveness             │   │
+│  │  • Suggests new experiments based on knowledge gaps                  │   │
+│  │  • Identifies servers that would benefit from proven strategies      │   │
+│  │  • Detects when strategies are degrading and need refresh            │   │
+│  │                                                                      │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="the-learning-loop">5. The Learning Loop</h2>
+<p>E-RAD implements a continuous learning loop that compounds
+intelligence over time.</p>
+<h3 id="the-observe-decide-act-learn-cycle">5.1 The OBSERVE → DECIDE →
+ACT → LEARN Cycle</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                           E-RAD LEARNING LOOP                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│       ┌─────────┐         ┌──────────┐         ┌──────────┐                │
+│       │ OBSERVE │────────▶│  DECIDE  │────────▶│   ACT    │                │
+│       │         │         │          │         │          │                │
+│       │ Collect │         │ Pick best│         │ Apply    │                │
+│       │ metrics │         │ strategy │         │ change   │                │
+│       └─────────┘         └──────────┘         └────┬─────┘                │
+│            ▲                                        │                       │
+│            │                                        │                       │
+│            │              ┌──────────┐              │                       │
+│            └──────────────│  LEARN   │◀─────────────┘                       │
+│                           │          │                                      │
+│                           │ Record   │                                      │
+│                           │ results  │                                      │
+│                           │ Update   │                                      │
+│                           │ scores   │                                      │
+│                           └──────────┘                                      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="learning-loop-details">5.2 Learning Loop Details</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What Happens</th>
+<th>E-RAD’s Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OBSERVE</strong></td>
+<td>Probes collect metrics; A/O Server clusters servers</td>
+<td>E-RAD ingests cluster assignments and metric patterns</td>
+</tr>
+<tr>
+<td><strong>DECIDE</strong></td>
+<td>Local Optimizer selects optimization</td>
+<td>E-RAD provides effectiveness scores to rank options</td>
+</tr>
+<tr>
+<td><strong>ACT</strong></td>
+<td>AgentOne executes via Probe MCP</td>
+<td>E-RAD watches but doesn’t execute</td>
+</tr>
+<tr>
+<td><strong>LEARN</strong></td>
+<td>Results recorded to database</td>
+<td>E-RAD analyzes outcome, updates effectiveness scores, detects
+patterns</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-e-rad-learns">5.3 What E-RAD Learns</h3>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 35%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Learning Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effectiveness</strong></td>
+<td>Which optimizations work for which server states</td>
+<td>“powersave governor saves 15% on idle servers”</td>
+</tr>
+<tr>
+<td><strong>Patterns</strong></td>
+<td>Cross-server regularities</td>
+<td>“GPU-idle + CPU-idle pattern indicates night workload”</td>
+</tr>
+<tr>
+<td><strong>Failures</strong></td>
+<td>What to avoid</td>
+<td>“aggressive frequency scaling causes latency spikes on web
+servers”</td>
+</tr>
+<tr>
+<td><strong>Transfers</strong></td>
+<td>What works in Cluster A might work in Cluster B</td>
+<td>“Cluster 3 matches Cluster 1’s profile — apply same strategy”</td>
+</tr>
+<tr>
+<td><strong>Degradation</strong></td>
+<td>When strategies stop working</td>
+<td>“powersave effectiveness dropped from 85% to 60% — workload
+changed”</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="data-model">6. Data Model</h2>
+<h3 id="e-rad-tables-proposed">6.1 E-RAD Tables (Proposed)</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Effectiveness scores for optimization strategies</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad_effectiveness (</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    optimization_idea_id UUID <span class="kw">REFERENCES</span> optimization_ideas(<span class="kw">id</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    cluster_id TEXT,                    <span class="co">-- Server cluster this applies to</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    context_hash TEXT,                  <span class="co">-- Hash of system state features</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    win_count <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,        <span class="co">-- Successful applications</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    loss_count <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,       <span class="co">-- Failed applications</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    total_energy_saved_kwh <span class="dt">DECIMAL</span>,     <span class="co">-- Cumulative energy saved</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    avg_performance_impact <span class="dt">DECIMAL</span>,     <span class="co">-- Average performance delta</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    effectiveness_score <span class="dt">DECIMAL</span>,        <span class="co">-- Computed score (0-1)</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>,                 <span class="co">-- Statistical confidence</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    last_updated TIMESTAMPTZ <span class="kw">DEFAULT</span> now(),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">DEFAULT</span> now()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">-- Pattern library — discovered regularities</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad_patterns (</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    pattern_name TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    pattern_type TEXT,                  <span class="co">-- &#39;workload&#39;, &#39;time&#39;, &#39;hardware&#39;, &#39;correlation&#39;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    detection_rule JSONB,               <span class="co">-- How to detect this pattern</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    recommended_action TEXT,            <span class="co">-- What to do when detected</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    discovery_date TIMESTAMPTZ <span class="kw">DEFAULT</span> now(),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    last_seen TIMESTAMPTZ,</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    occurrence_count <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">0</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">-- Failure registry — what to avoid</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad_failures (</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    optimization_idea_id UUID <span class="kw">REFERENCES</span> optimization_ideas(<span class="kw">id</span>),</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    failure_context JSONB,              <span class="co">-- Conditions that caused failure</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    failure_type TEXT,                  <span class="co">-- &#39;performance_degradation&#39;, &#39;instability&#39;, &#39;rollback&#39;</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    severity TEXT,                      <span class="co">-- &#39;critical&#39;, &#39;major&#39;, &#39;minor&#39;</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    avoidance_rule JSONB,               <span class="co">-- When to NOT apply this optimization</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    occurrence_count <span class="dt">INTEGER</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    first_seen TIMESTAMPTZ <span class="kw">DEFAULT</span> now(),</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    last_seen TIMESTAMPTZ <span class="kw">DEFAULT</span> now()</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">-- Knowledge synthesis — high-level learnings</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> erad_knowledge (</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> UUID <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">DEFAULT</span> gen_random_uuid(),</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    knowledge_type TEXT,                <span class="co">-- &#39;strategy&#39;, &#39;constraint&#39;, &#39;insight&#39;</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    title TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    description TEXT,</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    evidence JSONB,                     <span class="co">-- Supporting data/experiments</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">DECIMAL</span>,</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    applicable_contexts JSONB,          <span class="co">-- Where this knowledge applies</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    created_at TIMESTAMPTZ <span class="kw">DEFAULT</span> now(),</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    validated_at TIMESTAMPTZ</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h3 id="integration-with-existing-tables">6.2 Integration with Existing
+Tables</h3>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr>
+<th>Existing Table</th>
+<th>E-RAD Integration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optimization_ideas</code></td>
+<td>E-RAD ranks ideas by learned effectiveness</td>
+</tr>
+<tr>
+<td><code>optimization_objects</code></td>
+<td>E-RAD suggests parameter values based on context</td>
+</tr>
+<tr>
+<td><code>optimization_instances</code></td>
+<td>E-RAD learns from instance outcomes</td>
+</tr>
+<tr>
+<td><code>experiments</code></td>
+<td>E-RAD synthesizes cross-experiment patterns</td>
+</tr>
+<tr>
+<td><code>server_metrics</code></td>
+<td>E-RAD detects state patterns for matching</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-rad-processes">7. E-RAD Processes</h2>
+<h3 id="effectiveness-score-update">7.1 Effectiveness Score Update</h3>
+<p>After each optimization completes:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> update_effectiveness(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    optimization_id: UUID,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    cluster_id: <span class="bu">str</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    context: SystemState,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    outcome: OptimizationOutcome</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Update E-RAD effectiveness score based on optimization outcome.</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Compute context hash for matching similar situations</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    context_hash <span class="op">=</span> hash_system_state(context)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Get or create effectiveness record</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    record <span class="op">=</span> <span class="cf">await</span> get_or_create_effectiveness(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        optimization_id, cluster_id, context_hash</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Update win/loss counts</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> outcome.success <span class="kw">and</span> outcome.energy_saved <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        record.win_count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        record.total_energy_saved_kwh <span class="op">+=</span> outcome.energy_saved</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        record.loss_count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Recompute effectiveness score (Bayesian update)</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    record.effectiveness_score <span class="op">=</span> compute_bayesian_score(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        wins<span class="op">=</span>record.win_count,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        losses<span class="op">=</span>record.loss_count,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        prior<span class="op">=</span><span class="fl">0.5</span>  <span class="co"># Neutral prior</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 5. Update confidence based on sample size</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    record.confidence <span class="op">=</span> compute_confidence(</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        n<span class="op">=</span>record.win_count <span class="op">+</span> record.loss_count</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 6. Persist</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> save_effectiveness(record)</span></code></pre></div>
+<h3 id="pattern-discovery">7.2 Pattern Discovery</h3>
+<p>Periodic batch process to find patterns:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> discover_patterns():</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Analyze accumulated data to discover new patterns.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Get recent optimization outcomes</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    outcomes <span class="op">=</span> <span class="cf">await</span> get_recent_outcomes(days<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Cluster by context features</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    clusters <span class="op">=</span> cluster_by_context(outcomes)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. For each cluster, identify regularities</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cluster <span class="kw">in</span> clusters:</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Time patterns (e.g., &quot;idle at night&quot;)</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        time_pattern <span class="op">=</span> detect_time_pattern(cluster)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> time_pattern:</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">await</span> register_pattern(time_pattern)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Workload patterns (e.g., &quot;GPU-bound batch jobs&quot;)</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        workload_pattern <span class="op">=</span> detect_workload_pattern(cluster)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> workload_pattern:</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">await</span> register_pattern(workload_pattern)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Correlation patterns (e.g., &quot;high temp → performance drop&quot;)</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        correlation <span class="op">=</span> detect_correlation(cluster)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> correlation:</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">await</span> register_pattern(correlation)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Cross-cluster knowledge transfer</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> identify_transferable_strategies(clusters)</span></code></pre></div>
+<h3 id="recommendation-generation">7.3 Recommendation Generation</h3>
+<p>When Local Optimizer needs to select:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> recommend_optimization(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    hostname: <span class="bu">str</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    current_state: SystemState,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    available_ideas: List[OptimizationIdea]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> RankedRecommendations:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">    E-RAD recommends best optimization for current situation.</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Get server&#39;s cluster assignment</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    cluster_id <span class="op">=</span> <span class="cf">await</span> get_cluster_assignment(hostname)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Hash current state for matching</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    context_hash <span class="op">=</span> hash_system_state(current_state)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Get effectiveness scores for all available ideas</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> []</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idea <span class="kw">in</span> available_ideas:</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        effectiveness <span class="op">=</span> <span class="cf">await</span> get_effectiveness(</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>            idea.<span class="bu">id</span>, cluster_id, context_hash</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Check failure registry</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        failure_risk <span class="op">=</span> <span class="cf">await</span> get_failure_risk(idea.<span class="bu">id</span>, current_state)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Compute final score</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        final_score <span class="op">=</span> effectiveness.score <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> failure_risk)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        scores.append(RankedOption(</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>            idea<span class="op">=</span>idea,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>            score<span class="op">=</span>final_score,</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>            confidence<span class="op">=</span>effectiveness.confidence,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>            evidence<span class="op">=</span>effectiveness.evidence_summary</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        ))</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Sort by score, return top recommendations</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sorted</span>(scores, key<span class="op">=</span><span class="kw">lambda</span> x: x.score, reverse<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<hr />
+<h2 id="integration-points">8. Integration Points</h2>
+<h3 id="e-rad-ao-server">8.1 E-RAD ↔︎ A/O Server</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Data Flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A/O → E-RAD</td>
+<td>Cluster assignments, experiment results, anomaly alerts</td>
+</tr>
+<tr>
+<td>E-RAD → A/O</td>
+<td>Experiment suggestions, hypothesis priorities</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-rad-optimizers">8.2 E-RAD ↔︎ Optimizers</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Data Flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-RAD → Global Optimizer</td>
+<td>Fleet-wide strategy recommendations, constraint updates</td>
+</tr>
+<tr>
+<td>E-RAD → Local Optimizer</td>
+<td>Effectiveness scores for selection, failure warnings</td>
+</tr>
+<tr>
+<td>Local Optimizer → E-RAD</td>
+<td>Optimization outcomes for learning</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-rad-supabase">8.3 E-RAD ↔︎ Supabase</h3>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read</td>
+<td><code>optimization_instances</code>, <code>experiments</code>,
+<code>server_metrics</code>, <code>clusters</code></td>
+</tr>
+<tr>
+<td>Write</td>
+<td><code>erad_effectiveness</code>, <code>erad_patterns</code>,
+<code>erad_failures</code>, <code>erad_knowledge</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deployment">9. Deployment</h2>
+<h3 id="e-rad-as-part-of-ao-server">9.1 E-RAD as Part of A/O Server</h3>
+<p>E-RAD is not a separate deployable service. It extends the A/O
+Server:</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│              A/O SERVER (Port 8765)             │
+│                                                 │
+│  ┌─────────────────────────────────────────┐   │
+│  │           ANALYSIS LAYER                 │   │
+│  │  Clustering │ Anomaly │ Trends │ Expts   │   │
+│  └─────────────────────────────────────────┘   │
+│                                                 │
+│  ┌─────────────────────────────────────────┐   │
+│  │           E-RAD LAYER                    │   │  ← NEW
+│  │  Learning │ Patterns │ Recommendations   │   │
+│  └─────────────────────────────────────────┘   │
+│                                                 │
+└─────────────────────────────────────────────────┘</code></pre>
+<h3 id="e-rad-mcp-tools-proposed">9.2 E-RAD MCP Tools (Proposed)</h3>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>erad_get_recommendation</code></td>
+<td>Get ranked optimization suggestions for a server</td>
+</tr>
+<tr>
+<td><code>erad_report_outcome</code></td>
+<td>Report optimization result for learning</td>
+</tr>
+<tr>
+<td><code>erad_get_effectiveness</code></td>
+<td>Query effectiveness score for an optimization</td>
+</tr>
+<tr>
+<td><code>erad_get_patterns</code></td>
+<td>Get discovered patterns for a context</td>
+</tr>
+<tr>
+<td><code>erad_get_failures</code></td>
+<td>Get failure warnings for a proposed optimization</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="success-metrics">10. Success Metrics</h2>
+<h3 id="e-rad-health-metrics">10.1 E-RAD Health Metrics</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 27%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prediction Accuracy</strong></td>
+<td>&gt;80%</td>
+<td>Recommended optimizations succeed</td>
+</tr>
+<tr>
+<td><strong>Coverage</strong></td>
+<td>&gt;90%</td>
+<td>E-RAD has effectiveness data for most scenarios</td>
+</tr>
+<tr>
+<td><strong>Pattern Discovery Rate</strong></td>
+<td>&gt;1/week</td>
+<td>New patterns identified from data</td>
+</tr>
+<tr>
+<td><strong>Knowledge Transfer Success</strong></td>
+<td>&gt;70%</td>
+<td>Strategies that work in one cluster work in similar clusters</td>
+</tr>
+</tbody>
+</table>
+<h3 id="business-impact-metrics">10.2 Business Impact Metrics</h3>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Energy Savings Improvement</strong></td>
+<td>% increase in kWh saved over time (learning effect)</td>
+</tr>
+<tr>
+<td><strong>Failure Rate Reduction</strong></td>
+<td>% decrease in rolled-back optimizations</td>
+</tr>
+<tr>
+<td><strong>Time to Optimal</strong></td>
+<td>How quickly E-RAD converges on best strategy for new server
+types</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="implementation-phases">11. Implementation Phases</h2>
+<h3 id="phase-1-foundation-current-sprint">Phase 1: Foundation (Current
+Sprint)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Define E-RAD tables in Supabase
+schema</label></li>
+<li><label><input type="checkbox" />Implement basic effectiveness score
+tracking</label></li>
+<li><label><input type="checkbox" />Integrate with Local Optimizer
+selection</label></li>
+</ul>
+<h3 id="phase-2-learning-engine">Phase 2: Learning Engine</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Implement Bayesian effectiveness
+updates</label></li>
+<li><label><input type="checkbox" />Add failure registry and avoidance
+logic</label></li>
+<li><label><input type="checkbox" />Build pattern discovery batch
+job</label></li>
+</ul>
+<h3 id="phase-3-advanced-discovery">Phase 3: Advanced Discovery</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Cross-cluster knowledge
+transfer</label></li>
+<li><label><input type="checkbox" />Strategy degradation
+detection</label></li>
+<li><label><input type="checkbox" />Automated experiment
+suggestion</label></li>
+</ul>
+<h3 id="phase-4-intelligence-amplification">Phase 4: Intelligence
+Amplification</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />LLM-assisted pattern
+interpretation</label></li>
+<li><label><input type="checkbox" />Natural language knowledge
+synthesis</label></li>
+<li><label><input type="checkbox" />Proactive optimization
+recommendations</label></li>
+</ul>
+<hr />
+<h2 id="related-specifications">12. Related Specifications</h2>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr>
+<th>Document</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./OPTIMIZERS_SPEC.md">OPTIMIZERS_SPEC.md</a></td>
+<td>E-RAD extends optimizer lifecycle</td>
+</tr>
+<tr>
+<td><a href="./RADIANCE_SPEC.md">RADIANCE_SPEC.md</a></td>
+<td>E-RAD fits into overall architecture</td>
+</tr>
+<tr>
+<td>[A/O Server docs]</td>
+<td>E-RAD wraps A/O Server capabilities</td>
+</tr>
+<tr>
+<td>[Three-Tier Model]</td>
+<td>E-RAD learns from Ideas → Methods → Plans</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-questions">13. Open Questions</h2>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 32%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Should E-RAD be a separate service or embedded in A/O?</td>
+<td>Proposed: Embedded</td>
+<td>Simpler deployment, shared data access</td>
+</tr>
+<tr>
+<td>How often should pattern discovery run?</td>
+<td>TBD</td>
+<td>Daily? Weekly? On-demand?</td>
+</tr>
+<tr>
+<td>What’s the cold-start strategy for new deployments?</td>
+<td>TBD</td>
+<td>Pre-seed with industry benchmarks?</td>
+</tr>
+<tr>
+<td>How to handle E-RAD knowledge across customer boundaries?</td>
+<td>TBD</td>
+<td>Privacy-preserving federated learning?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>This specification defines E-RAD as the meta-learning layer of
+ZON Radiance. E-RAD transforms Radiance from an automation tool into a
+continuously improving intelligent system.</em></p>
+<hr />
+<p><strong>Document History</strong> - 2026-03-05 v1.0: Initial draft
+created</p>
+</body>
+</html>

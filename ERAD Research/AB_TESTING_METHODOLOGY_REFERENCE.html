@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AB TESTING METHODOLOGY REFERENCE</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">AB TESTING METHODOLOGY REFERENCE</h1>
+</header>
+<h1 id="ab-testing-methodology-for-server-optimization">A/B Testing
+Methodology for Server Optimization</h1>
+<p><strong>Version</strong>: 1.0<br />
+<strong>Date</strong>: March 5, 2026<br />
+<strong>Status</strong>: REFERENCE DOCUMENT<br />
+<strong>Downstream</strong>: Experimenter Component, E-RAD Learning
+Validation<br />
+<strong>Context</strong>: ZON Radiance — Infrastructure Optimization via
+Controlled Experiments</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-why-ab-testing-for-infrastructure">Why A/B Testing for
+Infrastructure</a></li>
+<li><a href="#2-experimental-design-fundamentals">Experimental Design
+Fundamentals</a></li>
+<li><a href="#3-statistical-tests-for-performance-metrics">Statistical
+Tests for Performance Metrics</a></li>
+<li><a href="#4-sample-size-calculation">Sample Size
+Calculation</a></li>
+<li><a href="#5-measurement-windows">Measurement Windows</a></li>
+<li><a href="#6-confounding-variables--controls">Confounding Variables
+&amp; Controls</a></li>
+<li><a href="#7-variance-reduction-cuped">Variance Reduction
+(CUPED)</a></li>
+<li><a href="#8-sequential-testing--early-stopping">Sequential Testing
+&amp; Early Stopping</a></li>
+<li><a href="#9-multi-armed-bandits">Multi-Armed Bandits</a></li>
+<li><a href="#10-decision-criteria--rollout-rules">Decision Criteria
+&amp; Rollout Rules</a></li>
+<li><a href="#11-worked-examples">Worked Examples</a></li>
+<li><a href="#12-implementation-guidance-for-radiance">Implementation
+Guidance for Radiance</a></li>
+<li><a href="#13-references">References</a></li>
+</ol>
+<hr />
+<h2 id="why-ab-testing-for-infrastructure">1. Why A/B Testing for
+Infrastructure</h2>
+<h3 id="the-problem-with-uncontrolled-optimization">The Problem with
+Uncontrolled Optimization</h3>
+<p>Server optimization changes (CPU governor settings, memory allocation
+policies, I/O scheduler parameters, container resource limits, kernel
+tuning) can have subtle, interacting effects. Without controlled
+experiments:</p>
+<ul>
+<li><strong>Regression risk</strong>: A change that improves CPU
+utilization may degrade tail latency</li>
+<li><strong>Confounding</strong>: Performance improvements may coincide
+with workload changes, not the optimization itself</li>
+<li><strong>Irreproducibility</strong>: “It worked in staging” fails in
+production due to different traffic patterns</li>
+<li><strong>Compounding errors</strong>: Sequential unvalidated changes
+accumulate unknown interactions</li>
+</ul>
+<h3 id="how-infrastructure-ab-differs-from-webux-ab">How Infrastructure
+A/B Differs from Web/UX A/B</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 33%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Web/UX A/B Testing</th>
+<th>Infrastructure A/B Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit of randomization</strong></td>
+<td>Users/sessions</td>
+<td>Servers/pods/time windows</td>
+</tr>
+<tr>
+<td><strong>Metric distribution</strong></td>
+<td>Often binary (click/no-click)</td>
+<td>Continuous, heavy-tailed (latency, power)</td>
+</tr>
+<tr>
+<td><strong>Sample size</strong></td>
+<td>Millions of users</td>
+<td>Tens to hundreds of servers</td>
+</tr>
+<tr>
+<td><strong>Measurement cadence</strong></td>
+<td>Per-event</td>
+<td>Per-interval (1min, 5min aggregates)</td>
+</tr>
+<tr>
+<td><strong>Confounders</strong></td>
+<td>User demographics</td>
+<td>Time-of-day, workload mix, hardware heterogeneity</td>
+</tr>
+<tr>
+<td><strong>Effect size</strong></td>
+<td>0.1–2% relative lift</td>
+<td>2–15% relative change in power/performance</td>
+</tr>
+<tr>
+<td><strong>Stationarity</strong></td>
+<td>Mostly stationary</td>
+<td>Strongly non-stationary (diurnal, weekly cycles)</td>
+</tr>
+<tr>
+<td><strong>Cost of error</strong></td>
+<td>Lost conversions</td>
+<td>Hardware damage, SLA violations, outages</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key insight</strong>: Infrastructure experiments have
+<em>fewer units</em> but <em>more measurements per unit</em>, creating
+autocorrelated time-series data that violates standard i.i.d.
+assumptions. This fundamentally shapes our statistical approach.</p>
+</blockquote>
+<h3 id="precedent-google-deepmind-data-center-optimization">Precedent:
+Google DeepMind Data Center Optimization</h3>
+<p>Google’s DeepMind achieved a <strong>40% reduction in cooling
+energy</strong> (15% overall PUE improvement) using ML-driven
+optimization of data center cooling systems. Their approach used
+model-predictive control with reinforcement learning, trained on
+thousands of sensor data points. Critically, they validated improvements
+through controlled A/B comparisons between ML-controlled and
+PID-controlled periods.</p>
+<blockquote>
+<p><strong>Source</strong>: Lazic et al., “Data center cooling using
+model-predictive control,” NeurIPS 2018 (<a
+href="https://proceedings.neurips.cc/paper/7638-data-center-cooling-using-model-predictive-control.pdf">paper</a>);
+Evans &amp; Gao, “DeepMind AI Reduces Google Data Centre Cooling Bill by
+40%,” <a
+href="https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/">DeepMind
+Blog, 2016</a></p>
+</blockquote>
+<hr />
+<h2 id="experimental-design-fundamentals">2. Experimental Design
+Fundamentals</h2>
+<h3 id="experiment-structure">2.1 Experiment Structure</h3>
+<p>Every Radiance experiment follows this structure:</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│                 EXPERIMENT                        │
+│                                                   │
+│  ┌──────────────┐     ┌──────────────────┐       │
+│  │   CONTROL     │     │   TREATMENT       │      │
+│  │  (unchanged)  │     │  (optimization    │      │
+│  │               │     │   applied)        │      │
+│  │  Servers:     │     │  Servers:         │      │
+│  │  S1, S3, S5   │     │  S2, S4, S6      │      │
+│  └──────────────┘     └──────────────────┘       │
+│                                                   │
+│  Primary Metric: Power consumption (watts)        │
+│  Guardrail Metrics: p99 latency, error rate       │
+│  Duration: 7–28 days                              │
+│  Decision: Statistical significance + effect size  │
+└─────────────────────────────────────────────────┘</code></pre>
+<h3 id="randomization-strategies-for-servers">2.2 Randomization
+Strategies for Servers</h3>
+<p><strong>Server-level randomization</strong> (recommended for
+Radiance):</p>
+<ol type="1">
+<li><p><strong>Simple random assignment</strong>: Each server
+independently assigned to control/treatment with probability 0.5. Works
+when servers are homogeneous.</p></li>
+<li><p><strong>Stratified randomization</strong>: Group servers by
+hardware generation, rack location, or workload type, then randomize
+within strata. <strong>Preferred</strong> — reduces variance from
+hardware heterogeneity.</p></li>
+<li><p><strong>Paired design</strong>: Match servers by similar
+characteristics (same CPU, same rack, similar historical load), assign
+one of each pair to treatment. Most powerful for small fleet
+sizes.</p></li>
+<li><p><strong>Switchback (crossover) design</strong>: Each server
+alternates between control and treatment across time windows. Eliminates
+between-server variance entirely but introduces carryover
+effects.</p></li>
+</ol>
+<pre><code>Switchback Design Example:
+                Hour 1    Hour 2    Hour 3    Hour 4
+Server A:     [Control] [Treat]   [Control] [Treat]
+Server B:     [Treat]   [Control] [Treat]   [Control]</code></pre>
+<blockquote>
+<p><strong>Recommendation for Radiance</strong>: Use <strong>stratified
+randomization</strong> for fleet-wide experiments and <strong>paired
+design</strong> for small-N experiments (&lt; 20 servers). Reserve
+switchback for parameters with no carryover (e.g., CPU frequency scaling
+has near-instant effect; memory page cache changes have long
+carryover).</p>
+</blockquote>
+<h3 id="hypothesis-formulation">2.3 Hypothesis Formulation</h3>
+<p>Every experiment must pre-register:</p>
+<ol type="1">
+<li><p><strong>Null hypothesis (H₀)</strong>: The optimization has no
+effect on the primary metric</p>
+<ul>
+<li>H₀: μ_treatment = μ_control</li>
+</ul></li>
+<li><p><strong>Alternative hypothesis (H₁)</strong>: The optimization
+changes the primary metric</p>
+<ul>
+<li>H₁: μ_treatment ≠ μ_control (two-sided)</li>
+<li>H₁: μ_treatment &lt; μ_control (one-sided, for power reduction)</li>
+</ul></li>
+<li><p><strong>Primary metric</strong>: One metric that drives the
+decision (e.g., average power consumption in watts)</p></li>
+<li><p><strong>Guardrail metrics</strong>: Metrics that must not degrade
+beyond a threshold (e.g., p99 latency must not increase &gt;
+5%)</p></li>
+<li><p><strong>Minimum Detectable Effect (MDE)</strong>: The smallest
+effect worth detecting (e.g., 3% power reduction)</p></li>
+</ol>
+<blockquote>
+<p><strong>Rule</strong>: One primary metric per experiment. Everything
+else is a guardrail or secondary metric. This prevents multiple-testing
+inflation.</p>
+</blockquote>
+<hr />
+<h2 id="statistical-tests-for-performance-metrics">3. Statistical Tests
+for Performance Metrics</h2>
+<h3 id="test-selection-decision-tree">3.1 Test Selection Decision
+Tree</h3>
+<pre><code>                    Is your metric continuous?
+                    /                        \
+                  YES                         NO (binary)
+                  /                             \
+        Is n ≥ 30 per group?              Use Chi-squared
+        /                \                 or Fisher&#39;s exact
+      YES                NO
+      /                    \
+  Are distributions        Use Mann-Whitney U
+  approximately normal     or permutation test
+  (or CLT applies)?
+    /            \
+  YES            NO (heavy tails,
+  /              extreme skew)
+Welch&#39;s          Bootstrap or
+t-test           Mann-Whitney U</code></pre>
+<h3 id="welchs-t-test-primary-recommendation">3.2 Welch’s t-test
+(Primary Recommendation)</h3>
+<p><strong>When to use</strong>: Comparing means of two groups with
+continuous metrics, n ≥ 30 per group, even with unequal variances.</p>
+<p><strong>Why Welch’s over Student’s t</strong>: Welch’s t-test does
+not assume equal variances between groups — critical for infrastructure
+where treatment may change variance (e.g., an optimization that reduces
+average power may also reduce power variance).</p>
+<p><strong>Formula</strong>:</p>
+<pre><code>t = (X̄₁ - X̄₂) / √(s₁²/n₁ + s₂²/n₂)
+
+Where:
+  X̄₁, X̄₂  = sample means of control and treatment
+  s₁², s₂² = sample variances
+  n₁, n₂   = sample sizes
+
+Degrees of freedom (Welch-Satterthwaite):
+  df = (s₁²/n₁ + s₂²/n₂)² / [(s₁²/n₁)²/(n₁-1) + (s₂²/n₂)²/(n₂-1)]</code></pre>
+<p><strong>Key properties</strong>: - Robust to unequal variances -
+Robust to moderate non-normality when n ≥ 30 (Central Limit Theorem) -
+Directly estimates the mean difference — what we usually care about for
+power/performance - Well-understood confidence intervals</p>
+<blockquote>
+<p><strong>Source</strong>: Ergin &amp; Koskan (2023) compared Student’s
+t, Welch’s t, and Mann-Whitney U across violations of parametric
+assumptions. Welch’s t maintained correct Type I error rates even with
+unequal variances and moderate non-normality. (<a
+href="https://www.researchgate.net/publication/373523075">ResearchGate</a>)</p>
+</blockquote>
+<p><strong>Python implementation</strong>:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> welch_t_test(control: np.ndarray, treatment: np.ndarray, alpha: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.05</span>):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Two-sample Welch&#39;s t-test for infrastructure metrics.</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">        t_stat: Test statistic</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">        p_value: Two-sided p-value</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">        ci: 95% confidence interval for the difference</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">        effect_size: Cohen&#39;s d</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    t_stat, p_value <span class="op">=</span> stats.ttest_ind(control, treatment, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Confidence interval for the difference</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    mean_diff <span class="op">=</span> treatment.mean() <span class="op">-</span> control.mean()</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    se <span class="op">=</span> np.sqrt(treatment.var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="op">/</span><span class="bu">len</span>(treatment) <span class="op">+</span> control.var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="op">/</span><span class="bu">len</span>(control))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Welch-Satterthwaite degrees of freedom</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    s1, s2 <span class="op">=</span> control.var(ddof<span class="op">=</span><span class="dv">1</span>), treatment.var(ddof<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    n1, n2 <span class="op">=</span> <span class="bu">len</span>(control), <span class="bu">len</span>(treatment)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> (s1<span class="op">/</span>n1 <span class="op">+</span> s2<span class="op">/</span>n2)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> ((s1<span class="op">/</span>n1)<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(n1<span class="op">-</span><span class="dv">1</span>) <span class="op">+</span> (s2<span class="op">/</span>n2)<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(n2<span class="op">-</span><span class="dv">1</span>))</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    t_crit <span class="op">=</span> stats.t.ppf(<span class="dv">1</span> <span class="op">-</span> alpha<span class="op">/</span><span class="dv">2</span>, df)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> (mean_diff <span class="op">-</span> t_crit <span class="op">*</span> se, mean_diff <span class="op">+</span> t_crit <span class="op">*</span> se)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cohen&#39;s d (pooled standard deviation)</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    pooled_std <span class="op">=</span> np.sqrt(((n1<span class="op">-</span><span class="dv">1</span>)<span class="op">*</span>s1 <span class="op">+</span> (n2<span class="op">-</span><span class="dv">1</span>)<span class="op">*</span>s2) <span class="op">/</span> (n1<span class="op">+</span>n2<span class="op">-</span><span class="dv">2</span>))</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    cohens_d <span class="op">=</span> mean_diff <span class="op">/</span> pooled_std</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;t_statistic&#39;</span>: t_stat,</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;p_value&#39;</span>: p_value,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;mean_difference&#39;</span>: mean_diff,</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;confidence_interval&#39;</span>: ci,</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;cohens_d&#39;</span>: cohens_d,</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;degrees_of_freedom&#39;</span>: df</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<h3 id="mann-whitney-u-test-non-parametric-alternative">3.3 Mann-Whitney
+U Test (Non-parametric Alternative)</h3>
+<p><strong>When to use</strong>: - Small samples (n &lt; 30 per group) -
+Heavily skewed distributions that resist transformation - Ordinal data
+or when you care about <em>stochastic dominance</em> rather than mean
+difference - As a robustness check alongside Welch’s t-test</p>
+<p><strong>What it actually tests</strong>: Whether values from one
+group tend to be larger than values from the other (stochastic
+dominance). It does <strong>not</strong> compare means or medians — it
+compares the probability P(X_treatment &gt; X_control).</p>
+<blockquote>
+<p><strong>Source</strong>: Statsig’s analysis notes: “Mann-Whitney just
+ranks your data points and compares the groups — no assumptions about
+bell curves required… instead of comparing average revenue between
+groups, you’re asking a simpler question: which group tends to have
+higher values overall?” (<a
+href="https://www.statsig.com/perspectives/mannwhitney-nonparametric-abtesting">Statsig</a>)</p>
+</blockquote>
+<blockquote>
+<p><strong>Caution</strong>: Georgiev (2024) argues that for mean-based
+metrics (which most infrastructure metrics are), Welch’s t-test is
+perfectly suitable even for non-normal data, and Mann-Whitney can be
+misleading because it tests a different hypothesis than “are the means
+different?” (<a
+href="https://blog.analytics-toolkit.com/2024/stop-abusing-the-mann-whitney-u-test-mwu/">Analytics
+Toolkit</a>)</p>
+</blockquote>
+<p><strong>Formula</strong>:</p>
+<pre><code>U₁ = R₁ - n₁(n₁+1)/2
+
+Where:
+  R₁ = sum of ranks for group 1
+  n₁ = sample size of group 1
+
+For large samples, the test statistic is approximately normal:
+  z = (U - n₁n₂/2) / √(n₁n₂(n₁+n₂+1)/12)</code></pre>
+<p><strong>Python implementation</strong>:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mann_whitney_test(control: np.ndarray, treatment: np.ndarray):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Mann-Whitney U test for non-parametric comparison.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Use as robustness check alongside Welch&#39;s t-test.</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    u_stat, p_value <span class="op">=</span> stats.mannwhitneyu(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        control, treatment, alternative<span class="op">=</span><span class="st">&#39;two-sided&#39;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rank-biserial correlation (effect size for Mann-Whitney)</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    n1, n2 <span class="op">=</span> <span class="bu">len</span>(control), <span class="bu">len</span>(treatment)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> (<span class="dv">2</span> <span class="op">*</span> u_stat) <span class="op">/</span> (n1 <span class="op">*</span> n2)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;u_statistic&#39;</span>: u_stat,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;p_value&#39;</span>: p_value,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;rank_biserial_r&#39;</span>: r,  <span class="co"># -1 to 1, like correlation</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;n_control&#39;</span>: n1,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;n_treatment&#39;</span>: n2</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<h3 id="bootstrap-confidence-intervals-recommended-supplement">3.4
+Bootstrap Confidence Intervals (Recommended Supplement)</h3>
+<p><strong>When to use</strong>: Always, as a supplement. Bootstrap
+methods make no distributional assumptions and provide intuitive
+confidence intervals for any statistic (mean, median, percentiles,
+ratios).</p>
+<p><strong>Particularly valuable for infrastructure metrics
+because</strong>: - Power consumption and latency distributions are
+often heavy-tailed - We frequently care about percentiles (p95, p99
+latency) not just means - Bootstrap handles ratio metrics naturally
+(e.g., performance-per-watt)</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bootstrap_ci(control: np.ndarray, treatment: np.ndarray, </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                 statistic<span class="op">=</span>np.mean, n_bootstrap<span class="op">=</span><span class="dv">10000</span>, alpha<span class="op">=</span><span class="fl">0.05</span>):</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Bootstrap confidence interval for the difference in any statistic.</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Works for means, medians, percentiles, ratios, etc.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    diffs <span class="op">=</span> []</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_bootstrap):</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        ctrl_sample <span class="op">=</span> np.random.choice(control, size<span class="op">=</span><span class="bu">len</span>(control), replace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        treat_sample <span class="op">=</span> np.random.choice(treatment, size<span class="op">=</span><span class="bu">len</span>(treatment), replace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        diffs.append(statistic(treat_sample) <span class="op">-</span> statistic(ctrl_sample))</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    diffs <span class="op">=</span> np.array(diffs)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    ci_lower <span class="op">=</span> np.percentile(diffs, <span class="dv">100</span> <span class="op">*</span> alpha<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    ci_upper <span class="op">=</span> np.percentile(diffs, <span class="dv">100</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> alpha<span class="op">/</span><span class="dv">2</span>))</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;observed_diff&#39;</span>: statistic(treatment) <span class="op">-</span> statistic(control),</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;ci_lower&#39;</span>: ci_lower,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;ci_upper&#39;</span>: ci_upper,</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;bootstrap_se&#39;</span>: diffs.std(),</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;p_value_approx&#39;</span>: np.mean(diffs <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="op">*</span> <span class="dv">2</span>  <span class="co"># two-sided</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: Bootstrap CI for p99 latency difference</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> bootstrap_ci(</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    control_latencies, treatment_latencies,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    statistic<span class="op">=</span><span class="kw">lambda</span> x: np.percentile(x, <span class="dv">99</span>)</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="permutation-test-exact-non-parametric">3.5 Permutation Test
+(Exact Non-parametric)</h3>
+<p><strong>When to use</strong>: Small samples where even bootstrap may
+be unreliable (n &lt; 15 per group). Provides exact p-values by
+enumerating all possible assignments.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> permutation_test(control: np.ndarray, treatment: np.ndarray, </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                     n_permutations<span class="op">=</span><span class="dv">100000</span>):</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Permutation test — the gold standard for small samples.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Tests whether the observed difference could arise by chance</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">    under random assignment.</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    observed_diff <span class="op">=</span> treatment.mean() <span class="op">-</span> control.mean()</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    combined <span class="op">=</span> np.concatenate([control, treatment])</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    n_ctrl <span class="op">=</span> <span class="bu">len</span>(control)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    count_extreme <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_permutations):</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        np.random.shuffle(combined)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        perm_diff <span class="op">=</span> combined[n_ctrl:].mean() <span class="op">-</span> combined[:n_ctrl].mean()</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">abs</span>(perm_diff) <span class="op">&gt;=</span> <span class="bu">abs</span>(observed_diff):</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>            count_extreme <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;observed_diff&#39;</span>: observed_diff,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;p_value&#39;</span>: count_extreme <span class="op">/</span> n_permutations</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<h3 id="recommendation-matrix-for-radiance">3.6 Recommendation Matrix
+for Radiance</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 26%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Primary Test</th>
+<th>Supplement</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fleet-wide experiment (n ≥ 30 servers/group)</td>
+<td>Welch’s t-test</td>
+<td>Bootstrap CI</td>
+<td>CLT applies; mean difference is the target</td>
+</tr>
+<tr>
+<td>Small fleet (n &lt; 30 servers/group)</td>
+<td>Permutation test</td>
+<td>Mann-Whitney U</td>
+<td>Exact inference; no distributional assumptions</td>
+</tr>
+<tr>
+<td>Tail latency comparison (p95, p99)</td>
+<td>Bootstrap CI</td>
+<td>—</td>
+<td>No parametric test for percentile differences</td>
+</tr>
+<tr>
+<td>Binary metric (error rate, SLA compliance)</td>
+<td>Chi-squared / Fisher’s exact</td>
+<td>—</td>
+<td>Standard for proportions</td>
+</tr>
+<tr>
+<td>Time-series comparison (switchback design)</td>
+<td>Paired t-test or Wilcoxon signed-rank</td>
+<td>Bootstrap CI</td>
+<td>Accounts for within-server correlation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sample-size-calculation">4. Sample Size Calculation</h2>
+<h3 id="the-fundamental-formula">4.1 The Fundamental Formula</h3>
+<p>For a two-sample t-test comparing means:</p>
+<pre><code>n = 2 × [(z_{α/2} + z_β)² × σ²] / δ²
+
+Where:
+  n     = sample size per group
+  z_{α/2} = critical value for significance level (1.96 for α=0.05)
+  z_β   = critical value for power (0.84 for 80% power, 1.28 for 90%)
+  σ     = standard deviation of the metric
+  δ     = minimum detectable effect (absolute difference)
+
+Equivalently, using relative MDE:
+  n = 2 × [(z_{α/2} + z_β)² × CV²] / (MDE_relative)²
+
+Where:
+  CV = coefficient of variation (σ/μ)
+  MDE_relative = δ/μ (e.g., 0.05 for 5% relative change)</code></pre>
+<h3 id="practical-sample-size-tables-for-infrastructure">4.2 Practical
+Sample Size Tables for Infrastructure</h3>
+<p><strong>Assumptions</strong>: Two-sided test, α = 0.05</p>
+<table>
+<thead>
+<tr>
+<th>Relative MDE</th>
+<th>CV = 0.10</th>
+<th>CV = 0.20</th>
+<th>CV = 0.30</th>
+<th>CV = 0.50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power = 80%</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2%</td>
+<td>197</td>
+<td>786</td>
+<td>1,769</td>
+<td>4,914</td>
+</tr>
+<tr>
+<td>3%</td>
+<td>88</td>
+<td>350</td>
+<td>786</td>
+<td>2,184</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>32</td>
+<td>126</td>
+<td>283</td>
+<td>786</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>8</td>
+<td>32</td>
+<td>71</td>
+<td>197</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>4</td>
+<td>14</td>
+<td>32</td>
+<td>88</td>
+</tr>
+<tr>
+<td><strong>Power = 90%</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2%</td>
+<td>264</td>
+<td>1,053</td>
+<td>2,369</td>
+<td>6,581</td>
+</tr>
+<tr>
+<td>3%</td>
+<td>117</td>
+<td>468</td>
+<td>1,053</td>
+<td>2,925</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>43</td>
+<td>169</td>
+<td>379</td>
+<td>1,053</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>11</td>
+<td>43</td>
+<td>95</td>
+<td>264</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>5</td>
+<td>19</td>
+<td>43</td>
+<td>117</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Reading the table</strong>: With CV=0.20 (typical for server
+power consumption), to detect a 5% reduction with 80% power, you need
+<strong>126 measurement intervals per group</strong>. With 10 servers
+per group measured every 5 minutes over 24 hours, that’s 2,880
+measurements per server — but <strong>autocorrelation</strong> means
+effective sample size is much smaller (see §4.3).</p>
+</blockquote>
+<h3 id="adjusting-for-autocorrelation-critical-for-infrastructure">4.3
+Adjusting for Autocorrelation (Critical for Infrastructure)</h3>
+<p>Server metrics are time-series data. Consecutive 5-minute power
+readings from the same server are highly correlated. The
+<strong>effective sample size</strong> is much smaller than the raw
+count:</p>
+<pre><code>n_effective = n / (1 + (n-1) × ρ̄)
+
+Where:
+  n = raw number of observations
+  ρ̄ = average autocorrelation
+
+Simplified (for large n):
+  n_effective ≈ n × (1 - ρ) / (1 + ρ)
+
+Example:
+  n = 2,880 (24 hours of 5-min readings)
+  ρ = 0.85 (typical for power consumption)
+  n_effective ≈ 2,880 × 0.15 / 1.85 ≈ 233</code></pre>
+<p><strong>Practical approach</strong>: Aggregate to longer intervals
+(hourly, 4-hourly) to reduce autocorrelation, then apply standard
+formulas. Alternatively, use the <strong>server</strong> as the unit of
+analysis (one observation per server = mean over the experiment period),
+which eliminates within-server autocorrelation entirely.</p>
+<h3 id="server-level-analysis-recommended">4.4 Server-Level Analysis
+(Recommended)</h3>
+<p>When using servers as the unit of analysis:</p>
+<pre><code>Required servers per group = 2 × [(z_{α/2} + z_β)² × CV_between²] / (MDE_relative)²
+
+Where:
+  CV_between = between-server coefficient of variation</code></pre>
+<p><strong>Typical values for server power consumption</strong>: -
+CV_between ≈ 0.05–0.15 (homogeneous fleet) - CV_between ≈ 0.15–0.30
+(heterogeneous fleet)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Relative MDE</th>
+<th>CV_between = 0.05</th>
+<th>CV_between = 0.10</th>
+<th>CV_between = 0.15</th>
+<th>CV_between = 0.20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3%</td>
+<td>22</td>
+<td>88</td>
+<td>197</td>
+<td>350</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>8</td>
+<td>32</td>
+<td>71</td>
+<td>126</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>2</td>
+<td>8</td>
+<td>18</td>
+<td>32</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>1</td>
+<td>4</td>
+<td>8</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key insight</strong>: For a homogeneous fleet (CV_between =
+0.10), detecting a 5% power reduction with 80% power requires only
+<strong>32 servers per group</strong> (64 total). This is achievable for
+most data center deployments.</p>
+</blockquote>
+<h3 id="python-sample-size-calculator">4.5 Python Sample Size
+Calculator</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_sample_size(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    mde_relative: <span class="bu">float</span>,      <span class="co"># e.g., 0.05 for 5%</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    cv: <span class="bu">float</span>,                 <span class="co"># coefficient of variation</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    alpha: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.05</span>,       <span class="co"># significance level</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    power: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.80</span>,       <span class="co"># statistical power</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    two_sided: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>     <span class="co"># two-sided test</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">    Calculate required sample size per group for a two-sample t-test.</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">        mde_relative: Minimum detectable effect as relative change</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">        cv: Coefficient of variation of the metric</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co">        alpha: Significance level</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">        power: Desired statistical power</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">        two_sided: Whether to use two-sided test</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="co">        Required sample size per group</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> two_sided:</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>        z_alpha <span class="op">=</span> stats.norm.ppf(<span class="dv">1</span> <span class="op">-</span> alpha<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>        z_alpha <span class="op">=</span> stats.norm.ppf(<span class="dv">1</span> <span class="op">-</span> alpha)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    z_beta <span class="op">=</span> stats.norm.ppf(power)</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> ((z_alpha <span class="op">+</span> z_beta) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> cv <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> (mde_relative <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(np.ceil(n))</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: How many servers needed to detect 5% power reduction?</span></span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> calculate_sample_size(</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>    mde_relative<span class="op">=</span><span class="fl">0.05</span>,</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>    cv<span class="op">=</span><span class="fl">0.10</span>,           <span class="co"># between-server CV for homogeneous fleet</span></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.05</span>,</span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>    power<span class="op">=</span><span class="fl">0.80</span></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Required servers per group: </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">&quot;</span>)  <span class="co"># → 32</span></span></code></pre></div>
+<blockquote>
+<p><strong>Source</strong>: Zhou, Lu &amp; Shallah (Apple, 2023), “All
+about sample-size calculations for A/B testing: novel extensions &amp;
+practical guide” (<a
+href="https://arxiv.org/pdf/2305.16459v1.pdf">arXiv:2305.16459</a>) —
+covers sample size for correlated data and relative treatment
+effects.</p>
+</blockquote>
+<hr />
+<h2 id="measurement-windows">5. Measurement Windows</h2>
+<h3 id="minimum-duration-rules">5.1 Minimum Duration Rules</h3>
+<p>Infrastructure experiments must run long enough to capture:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 48%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>Minimum Duration</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Diurnal cycle</strong></td>
+<td>24 hours</td>
+<td>Workload varies by time of day</td>
+</tr>
+<tr>
+<td><strong>Weekly cycle</strong></td>
+<td>7 days</td>
+<td>Weekday vs. weekend patterns</td>
+</tr>
+<tr>
+<td><strong>Monthly cycle</strong></td>
+<td>28+ days</td>
+<td>Billing cycles, batch jobs</td>
+</tr>
+<tr>
+<td><strong>Seasonal variation</strong></td>
+<td>Context-dependent</td>
+<td>Holiday traffic, weather (cooling)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule of thumb</strong>: Run for at least <strong>one full
+week</strong> to capture weekday/weekend variation. Extend to
+<strong>two weeks</strong> for high-variance metrics or small effect
+sizes.</p>
+</blockquote>
+<blockquote>
+<p><strong>Source</strong>: Statsig recommends: “Enforce a minimum
+exposure window so you cover typical usage cycles. A practical rule is
+at least one full week to catch weekday and weekend patterns.” (<a
+href="https://www.statsig.com/perspectives/sequentialtestingreduceabtime">Statsig</a>)</p>
+</blockquote>
+<h3 id="duration-calculation-from-power-analysis">5.2 Duration
+Calculation from Power Analysis</h3>
+<p>Given a fixed number of servers, the required duration is:</p>
+<pre><code>Duration = n_required / (n_servers × measurements_per_unit_time)
+
+Adjusted for autocorrelation:
+Duration = n_required / (n_servers × effective_measurements_per_unit_time)
+
+Example:
+  Need 126 effective measurements per group
+  Have 10 servers per group
+  Effective measurements per server per day ≈ 4 (hourly aggregates, ρ ≈ 0.5)
+  Duration = 126 / (10 × 4) ≈ 3.2 days → round up to 7 days (full week)</code></pre>
+<h3 id="warm-up-and-cool-down-periods">5.3 Warm-up and Cool-down
+Periods</h3>
+<pre><code>┌──────────┬─────────────────────────────┬──────────┐
+│ WARM-UP  │     MEASUREMENT WINDOW      │ COOL-DOWN│
+│ (discard)│     (data used for test)     │ (discard)│
+│ 1-4 hrs  │     7-28 days               │ 1-4 hrs  │
+└──────────┴─────────────────────────────┴──────────┘</code></pre>
+<ul>
+<li><strong>Warm-up</strong>: After applying an optimization, caches
+refill, JIT compilers re-optimize, memory allocators settle. Discard the
+first 1–4 hours of data.</li>
+<li><strong>Cool-down</strong>: Before reverting, capture steady-state.
+Discard data from the revert transition.</li>
+</ul>
+<h3 id="radiance-measurement-window-guidelines">5.4 Radiance Measurement
+Window Guidelines</h3>
+<table>
+<thead>
+<tr>
+<th>Optimization Type</th>
+<th>Minimum Window</th>
+<th>Recommended Window</th>
+<th>Warm-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU governor/frequency</td>
+<td>7 days</td>
+<td>14 days</td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>Memory allocation policy</td>
+<td>14 days</td>
+<td>28 days</td>
+<td>4 hours</td>
+</tr>
+<tr>
+<td>I/O scheduler</td>
+<td>7 days</td>
+<td>14 days</td>
+<td>2 hours</td>
+</tr>
+<tr>
+<td>Container resource limits</td>
+<td>7 days</td>
+<td>14 days</td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>Kernel parameters (sysctl)</td>
+<td>7 days</td>
+<td>14 days</td>
+<td>2 hours</td>
+</tr>
+<tr>
+<td>Cooling setpoint changes</td>
+<td>14 days</td>
+<td>28 days</td>
+<td>4 hours</td>
+</tr>
+<tr>
+<td>Network buffer tuning</td>
+<td>7 days</td>
+<td>14 days</td>
+<td>1 hour</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="confounding-variables-controls">6. Confounding Variables &amp;
+Controls</h2>
+<h3 id="major-confounders-in-server-experiments">6.1 Major Confounders
+in Server Experiments</h3>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 25%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr>
+<th>Confounder</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time of day</strong></td>
+<td>Workload varies 2–5× between peak and trough</td>
+<td>Ensure equal time coverage; use paired/switchback designs</td>
+</tr>
+<tr>
+<td><strong>Day of week</strong></td>
+<td>Weekend traffic differs from weekday</td>
+<td>Run full weeks; stratify analysis by day type</td>
+</tr>
+<tr>
+<td><strong>Workload mix</strong></td>
+<td>Different applications have different power profiles</td>
+<td>Stratify servers by workload type; use CUPED with pre-experiment
+workload metrics</td>
+</tr>
+<tr>
+<td><strong>Hardware heterogeneity</strong></td>
+<td>Different CPU generations have different power characteristics</td>
+<td>Stratify randomization by hardware generation; use paired
+designs</td>
+</tr>
+<tr>
+<td><strong>Ambient temperature</strong></td>
+<td>Affects cooling power and CPU throttling</td>
+<td>Record ambient temp; include as covariate in analysis</td>
+</tr>
+<tr>
+<td><strong>Software deployments</strong></td>
+<td>Code changes during experiment alter workload</td>
+<td>Freeze deployments during experiments; or record and adjust</td>
+</tr>
+<tr>
+<td><strong>Noisy neighbors</strong></td>
+<td>Co-located VMs/containers affect each other</td>
+<td>Use dedicated hardware for experiments; or measure and adjust</td>
+</tr>
+<tr>
+<td><strong>Maintenance events</strong></td>
+<td>Reboots, patches, hardware replacements</td>
+<td>Exclude affected servers; extend experiment duration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="blocking-and-stratification">6.2 Blocking and
+Stratification</h3>
+<p><strong>Blocking</strong> groups experimental units into homogeneous
+blocks before randomization. For server experiments:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stratified_randomize(servers: List[Server], strata_key: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Stratified randomization: within each stratum (e.g., hardware generation),</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">    randomly assign half to control and half to treatment.</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    strata <span class="op">=</span> defaultdict(<span class="bu">list</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> server <span class="kw">in</span> servers:</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        strata[<span class="bu">getattr</span>(server, strata_key)].append(server)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    assignments <span class="op">=</span> {}</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> stratum_name, stratum_servers <span class="kw">in</span> strata.items():</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        random.shuffle(stratum_servers)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        midpoint <span class="op">=</span> <span class="bu">len</span>(stratum_servers) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> s <span class="kw">in</span> stratum_servers[:midpoint]:</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>            assignments[s.<span class="bu">id</span>] <span class="op">=</span> <span class="st">&#39;control&#39;</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> s <span class="kw">in</span> stratum_servers[midpoint:]:</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>            assignments[s.<span class="bu">id</span>] <span class="op">=</span> <span class="st">&#39;treatment&#39;</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> assignments</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: Stratify by hardware generation</span></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>assignments <span class="op">=</span> stratified_randomize(fleet, strata_key<span class="op">=</span><span class="st">&#39;cpu_generation&#39;</span>)</span></code></pre></div>
+<h3 id="difference-in-differences-did">6.3 Difference-in-Differences
+(DiD)</h3>
+<p>For infrastructure experiments where randomization is imperfect or
+impossible, <strong>Difference-in-Differences</strong> provides causal
+estimates:</p>
+<pre><code>Treatment Effect = (Y_treatment_post - Y_treatment_pre) - (Y_control_post - Y_control_pre)
+
+Where:
+  Y_treatment_post = treatment group metric after optimization
+  Y_treatment_pre  = treatment group metric before optimization
+  Y_control_post   = control group metric after optimization (unchanged)
+  Y_control_pre    = control group metric before optimization</code></pre>
+<p>This removes time-invariant confounders (hardware differences) and
+common time trends (seasonal workload changes).</p>
+<h3 id="handling-non-stationarity">6.4 Handling Non-Stationarity</h3>
+<p>Server workloads are non-stationary. Two approaches:</p>
+<ol type="1">
+<li><p><strong>Normalization</strong>: Express metrics relative to
+workload</p>
+<pre><code>Efficiency = Power / Throughput  (watts per request)</code></pre>
+<p>This creates a stationary metric even when workload varies.</p></li>
+<li><p><strong>Regression adjustment</strong>: Include workload as a
+covariate</p>
+<pre><code>Power_adjusted = Power - β × (Workload - Workload_mean)</code></pre>
+<p>This is essentially CUPED applied to infrastructure metrics (see
+§7).</p></li>
+</ol>
+<hr />
+<h2 id="variance-reduction-cuped">7. Variance Reduction (CUPED)</h2>
+<h3 id="what-is-cuped">7.1 What is CUPED?</h3>
+<p><strong>CUPED</strong> (Controlled-experiment Using Pre-Experiment
+Data) uses pre-experiment measurements to reduce metric variance,
+enabling faster experiments or smaller sample sizes.</p>
+<blockquote>
+<p><strong>Source</strong>: Deng, Xu, Kohavi &amp; Walker (Microsoft,
+2013), “Improving the Sensitivity of Online Controlled Experiments by
+Utilizing Pre-Experiment Data,” WSDM ’13. (<a
+href="https://robotics.stanford.edu/~ronnyk/2013-02CUPEDImprovingSensitivityOfControlledExperiments.pdf">Paper</a>)</p>
+</blockquote>
+<h3 id="the-cuped-formula">7.2 The CUPED Formula</h3>
+<pre><code>Y_adjusted = Y_post - θ × (X_pre - X̄_pre)
+
+Where:
+  Y_post  = post-experiment metric value
+  X_pre   = pre-experiment metric value (same metric, measured before experiment)
+  X̄_pre  = overall mean of pre-experiment metric
+  θ       = Cov(Y_post, X_pre) / Var(X_pre)  (optimal coefficient)
+
+Variance reduction:
+  Var(Y_adjusted) = Var(Y_post) × (1 - ρ²)
+
+Where:
+  ρ = correlation between pre and post measurements</code></pre>
+<h3 id="why-cuped-is-powerful-for-infrastructure">7.3 Why CUPED is
+Powerful for Infrastructure</h3>
+<p>Server metrics are highly autocorrelated — a server that consumed
+400W last week will likely consume ~400W this week (absent changes).
+This means <strong>ρ is typically 0.7–0.95</strong> for infrastructure
+metrics.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 24%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pre-post correlation (ρ)</th>
+<th>Variance reduction</th>
+<th>Equivalent sample size multiplier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.50</td>
+<td>25%</td>
+<td>1.33×</td>
+</tr>
+<tr>
+<td>0.70</td>
+<td>51%</td>
+<td>2.04×</td>
+</tr>
+<tr>
+<td>0.80</td>
+<td>64%</td>
+<td>2.78×</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>81%</td>
+<td>5.26×</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>90%</td>
+<td>10.0×</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key insight</strong>: With ρ = 0.90 (typical for server
+power), CUPED gives you the equivalent of <strong>10× more
+data</strong>. An experiment that would need 100 servers can achieve the
+same power with just 10 servers.</p>
+</blockquote>
+<h3 id="cuped-extended-variance-reduction">7.4 CUPED++ (Extended
+Variance Reduction)</h3>
+<p>Eppo’s CUPED++ extends the original by regressing on
+<strong>multiple</strong> pre-experiment covariates:</p>
+<pre><code>Y_adjusted = Y_post - β₁×X₁_pre - β₂×X₂_pre - ... - βₖ×Xₖ_pre
+
+Where X₁...Xₖ include:
+  - Pre-experiment value of the primary metric
+  - Pre-experiment values of related metrics (CPU utilization, request rate, etc.)
+  - Server properties (hardware generation, rack location, etc.)</code></pre>
+<blockquote>
+<p><strong>Source</strong>: Spotify’s Confidence platform implements
+“full regression adjustment” following Negi &amp; Wooldridge (2021),
+which is more precise than original CUPED. (<a
+href="https://confidence.spotify.com/docs/stats/variance-reduction">Spotify
+Confidence Docs</a>)</p>
+</blockquote>
+<h3 id="cuped-implementation-for-radiance">7.5 CUPED Implementation for
+Radiance</h3>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cuped_adjustment(</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    y_post: np.ndarray,          <span class="co"># Post-experiment metric per server</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    x_pre: np.ndarray,           <span class="co"># Pre-experiment metric per server</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    group: np.ndarray,           <span class="co"># 0=control, 1=treatment</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    additional_covariates: np.ndarray <span class="op">=</span> <span class="va">None</span>  <span class="co"># Optional: CPU gen, rack, etc.</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">    CUPED variance reduction for infrastructure experiments.</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns adjusted treatment effect with reduced variance.</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Build covariate matrix</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> additional_covariates <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> np.column_stack([x_pre, additional_covariates])</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> x_pre.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fit separate regressions for control and treatment (CUPED++)</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>    ctrl_mask <span class="op">=</span> group <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>    treat_mask <span class="op">=</span> group <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>    reg_ctrl <span class="op">=</span> LinearRegression().fit(X[ctrl_mask], y_post[ctrl_mask])</span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>    reg_treat <span class="op">=</span> LinearRegression().fit(X[treat_mask], y_post[treat_mask])</span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjusted means (Negi-Wooldridge estimator)</span></span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>    X_mean <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>    y_ctrl_adj <span class="op">=</span> y_post[ctrl_mask].mean() <span class="op">+</span> reg_ctrl.coef_ <span class="op">@</span> (X_mean <span class="op">-</span> X[ctrl_mask].mean(axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>    y_treat_adj <span class="op">=</span> y_post[treat_mask].mean() <span class="op">+</span> reg_treat.coef_ <span class="op">@</span> (X_mean <span class="op">-</span> X[treat_mask].mean(axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Treatment effect</span></span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>    effect <span class="op">=</span> y_treat_adj <span class="op">-</span> y_ctrl_adj</span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Variance reduction rate</span></span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>    y_residual_ctrl <span class="op">=</span> y_post[ctrl_mask] <span class="op">-</span> reg_ctrl.predict(X[ctrl_mask])</span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>    y_residual_treat <span class="op">=</span> y_post[treat_mask] <span class="op">-</span> reg_treat.predict(X[treat_mask])</span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    var_original <span class="op">=</span> y_post[ctrl_mask].var() <span class="op">+</span> y_post[treat_mask].var()</span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>    var_adjusted <span class="op">=</span> y_residual_ctrl.var() <span class="op">+</span> y_residual_treat.var()</span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>    variance_reduction <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> var_adjusted <span class="op">/</span> var_original</span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;adjusted_effect&#39;</span>: effect,</span>
+<span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;unadjusted_effect&#39;</span>: y_post[treat_mask].mean() <span class="op">-</span> y_post[ctrl_mask].mean(),</span>
+<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;variance_reduction_rate&#39;</span>: variance_reduction,</span>
+<span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;ctrl_adjusted_mean&#39;</span>: y_ctrl_adj,</span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;treat_adjusted_mean&#39;</span>: y_treat_adj</span>
+<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<hr />
+<h2 id="sequential-testing-early-stopping">8. Sequential Testing &amp;
+Early Stopping</h2>
+<h3 id="the-peeking-problem">8.1 The Peeking Problem</h3>
+<p>If you check your experiment results daily and stop when p &lt; 0.05,
+your actual false positive rate is <strong>much higher than 5%</strong>.
+Spotify’s analysis shows that with continuous monitoring, the true FPR
+can exceed 20–30%.</p>
+<blockquote>
+<p><strong>Source</strong>: Spotify Engineering: “After we’ve conducted
+the first two tests, a false positive can be obtained in the first test
+or in the second test, given that the first test was negative… The true
+false positive rate grows quickly, and after repeated tests the
+experimenter encounters a true false positive rate that severely exceeds
+the intended 5% rate.” (<a
+href="https://engineering.atspotify.com/2023/03/choosing-sequential-testing-framework-comparisons-and-discussions">Spotify
+Engineering</a>)</p>
+</blockquote>
+<h3 id="sequential-testing-methods-compared">8.2 Sequential Testing
+Methods Compared</h3>
+<p>Based on Spotify’s comprehensive Monte Carlo comparison (100,000
+replications):</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 29%" />
+<col style="width: 27%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>FPR Control</th>
+<th>Power (0.2σ effect)</th>
+<th>Requires n estimate</th>
+<th>Data mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Group Sequential Test (GST)</strong></td>
+<td>✅ Exact</td>
+<td><strong>90%</strong> (best)</td>
+<td>Yes</td>
+<td>Batch</td>
+</tr>
+<tr>
+<td><strong>mSPRT</strong> (Optimizely/Netflix)</td>
+<td>✅ Conservative</td>
+<td>72–77%</td>
+<td>No (but helps)</td>
+<td>Streaming</td>
+</tr>
+<tr>
+<td><strong>GAVI</strong> (Eppo)</td>
+<td>✅ Conservative</td>
+<td>72–76%</td>
+<td>No (but helps)</td>
+<td>Streaming</td>
+</tr>
+<tr>
+<td><strong>Bonferroni</strong></td>
+<td>✅ Conservative</td>
+<td>62–75%</td>
+<td>No</td>
+<td>Batch</td>
+</tr>
+<tr>
+<td><strong>Corrected-alpha</strong> (Statsig)</td>
+<td>❌ Inflated (6–7%)</td>
+<td>N/A</td>
+<td>No</td>
+<td>Any</td>
+</tr>
+<tr>
+<td><strong>Fixed-sample t-test</strong> (no peeking)</td>
+<td>✅ Exact</td>
+<td>~90%</td>
+<td>Yes</td>
+<td>Batch</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source</strong>: Schultzberg &amp; Ankargren (Spotify, 2023),
+“Choosing a Sequential Testing Framework — Comparisons and Discussions”
+(<a
+href="https://engineering.atspotify.com/2023/03/choosing-sequential-testing-framework-comparisons-and-discussions">Spotify
+Engineering</a>). Simulation code: <a
+href="https://github.com/MSchultzberg/SeqTestBlog/blob/main/20230321_sim_blogg.R">GitHub</a></p>
+</blockquote>
+<h3 id="recommendation-for-radiance-group-sequential-test-gst">8.3
+Recommendation for Radiance: Group Sequential Test (GST)</h3>
+<p><strong>Why GST</strong>: Radiance experiments collect data in daily
+batches (not streaming). We can estimate the expected sample size from
+fleet size and planned duration. GST provides the <strong>highest
+power</strong> in this setting.</p>
+<p><strong>How GST works</strong>:</p>
+<ol type="1">
+<li>Before the experiment, specify the maximum sample size and number of
+planned interim analyses (e.g., daily checks for 14 days = 14
+analyses)</li>
+<li>Use an <strong>alpha spending function</strong> that allocates the
+total α = 0.05 across the interim analyses</li>
+<li>At each analysis, compare the test statistic to a boundary that
+accounts for all previous looks</li>
+<li>If the statistic crosses the <strong>efficacy boundary</strong> →
+stop and declare significant</li>
+<li>If the statistic crosses the <strong>futility boundary</strong> →
+stop and declare no effect</li>
+<li>Otherwise → continue collecting data</li>
+</ol>
+<p><strong>Alpha spending functions</strong>:</p>
+<pre><code>O&#39;Brien-Fleming (conservative early, aggressive late):
+  α(t) = 2 × [1 - Φ(z_{α/2} / √t)]
+  
+  Good for: Protecting against early false positives while maintaining
+  high power at the planned end of the experiment.
+
+Pocock (uniform spending):
+  α(t) = α × ln(1 + (e-1) × t)
+  
+  Good for: When early stopping for efficacy is a priority.
+
+Power family (Lan-DeMets):
+  α(t) = α × t^ρ  (ρ=2 for quadratic, ρ=3 for cubic)
+  
+  Good for: Flexible spending; ρ=3 is very conservative early.</code></pre>
+<blockquote>
+<p><strong>Recommendation</strong>: Use <strong>O’Brien-Fleming</strong>
+spending for Radiance. It spends very little alpha early (protecting
+against false positives from noisy early data) while maintaining
+near-full power at the planned end.</p>
+</blockquote>
+<h3 id="always-valid-inference-fallback">8.4 Always Valid Inference
+(Fallback)</h3>
+<p>When you <strong>cannot</strong> estimate the sample size in advance
+(e.g., experiment on a dynamically scaling fleet), use the
+<strong>mSPRT</strong> (mixture Sequential Probability Ratio Test):</p>
+<pre><code>Always Valid p-value at time n:
+  p_n = inf_{m ≤ n} [1 / Λ_m]
+
+Where Λ_m is the likelihood ratio mixed over a prior on the effect size:
+  Λ_n = ∫ L(θ; data_n) / L(0; data_n) × h(θ) dθ
+
+For normal data with known variance:
+  Λ_n = √(τ²/(n + τ²)) × exp(n² × X̄² / (2σ² × (n + τ²)))
+
+Where τ² is the mixing parameter (set based on expected effect size).</code></pre>
+<blockquote>
+<p><strong>Source</strong>: Johari, Pekelis &amp; Walsh (2015), “Always
+Valid Inference: Bringing Sequential Analysis to A/B Testing” (<a
+href="https://arxiv.org/abs/1512.04922">arXiv:1512.04922</a>)</p>
+</blockquote>
+<h3 id="practical-sequential-testing-implementation">8.5 Practical
+Sequential Testing Implementation</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> GroupSequentialTest:</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Group Sequential Test with O&#39;Brien-Fleming alpha spending.</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Designed for Radiance infrastructure experiments.</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, max_n: <span class="bu">int</span>, n_analyses: <span class="bu">int</span>, alpha: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.05</span>):</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.max_n <span class="op">=</span> max_n</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.n_analyses <span class="op">=</span> n_analyses</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.alpha <span class="op">=</span> alpha</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.analyses_done <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.alpha_spent <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> obrien_fleming_boundary(<span class="va">self</span>, information_fraction: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="co">        O&#39;Brien-Fleming spending function.</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="co">        Returns the cumulative alpha spent at this information fraction.</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a><span class="co">        &quot;&quot;&quot;</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> information_fraction <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="fl">0.0</span></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>        z <span class="op">=</span> stats.norm.ppf(<span class="dv">1</span> <span class="op">-</span> <span class="va">self</span>.alpha <span class="op">/</span> <span class="dv">2</span>) <span class="op">/</span> np.sqrt(information_fraction)</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> stats.norm.cdf(z))</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> analyze(<span class="va">self</span>, control: np.ndarray, treatment: np.ndarray) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a><span class="co">        Perform interim analysis. Call at each planned analysis point.</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a><span class="co">        &quot;&quot;&quot;</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.analyses_done <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>        current_n <span class="op">=</span> <span class="bu">len</span>(control) <span class="op">+</span> <span class="bu">len</span>(treatment)</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>        info_fraction <span class="op">=</span> <span class="bu">min</span>(current_n <span class="op">/</span> <span class="va">self</span>.max_n, <span class="fl">1.0</span>)</span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Alpha to spend at this analysis</span></span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>        cumulative_alpha <span class="op">=</span> <span class="va">self</span>.obrien_fleming_boundary(info_fraction)</span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a>        incremental_alpha <span class="op">=</span> cumulative_alpha <span class="op">-</span> <span class="va">self</span>.alpha_spent</span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.alpha_spent <span class="op">=</span> cumulative_alpha</span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Welch&#39;s t-test</span></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>        t_stat, p_value <span class="op">=</span> stats.ttest_ind(control, treatment, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Decision</span></span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> incremental_alpha <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> p_value <span class="op">&lt;</span> incremental_alpha:</span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a>            decision <span class="op">=</span> <span class="st">&#39;STOP_SIGNIFICANT&#39;</span></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> info_fraction <span class="op">&gt;=</span> <span class="fl">1.0</span>:</span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a>            decision <span class="op">=</span> <span class="st">&#39;STOP_COMPLETE&#39;</span> <span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="va">self</span>.alpha <span class="cf">else</span> <span class="st">&#39;STOP_NOT_SIGNIFICANT&#39;</span></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a>            decision <span class="op">=</span> <span class="st">&#39;CONTINUE&#39;</span></span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {</span>
+<span id="cb25-52"><a href="#cb25-52" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;analysis_number&#39;</span>: <span class="va">self</span>.analyses_done,</span>
+<span id="cb25-53"><a href="#cb25-53" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;information_fraction&#39;</span>: info_fraction,</span>
+<span id="cb25-54"><a href="#cb25-54" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;p_value&#39;</span>: p_value,</span>
+<span id="cb25-55"><a href="#cb25-55" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;boundary&#39;</span>: incremental_alpha,</span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;decision&#39;</span>: decision,</span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;mean_diff&#39;</span>: treatment.mean() <span class="op">-</span> control.mean(),</span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;alpha_spent_total&#39;</span>: <span class="va">self</span>.alpha_spent</span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true" tabindex="-1"></a>        }</span></code></pre></div>
+<hr />
+<h2 id="multi-armed-bandits">9. Multi-Armed Bandits</h2>
+<h3 id="when-bandits-beat-ab-tests">9.1 When Bandits Beat A/B Tests</h3>
+<p>Classical A/B testing allocates traffic equally (50/50) regardless of
+accumulating evidence. <strong>Multi-armed bandits</strong> dynamically
+shift allocation toward better-performing variants, reducing the cost of
+experimentation.</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 23%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>A/B Test</th>
+<th>Multi-Armed Bandit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goal</strong></td>
+<td>Identify the best variant with statistical rigor</td>
+<td>Maximize cumulative reward while learning</td>
+</tr>
+<tr>
+<td><strong>Allocation</strong></td>
+<td>Fixed (50/50)</td>
+<td>Dynamic (shifts toward winner)</td>
+</tr>
+<tr>
+<td><strong>Regret</strong></td>
+<td>High (equal allocation to inferior variant)</td>
+<td>Low (minimizes time on inferior variant)</td>
+</tr>
+<tr>
+<td><strong>Statistical guarantees</strong></td>
+<td>Strong (controlled FPR, power)</td>
+<td>Weaker (no fixed-sample guarantees)</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>One-time decisions, regulatory/safety</td>
+<td>Continuous optimization, many variants</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>For Radiance</strong>: Use A/B tests for
+<strong>validating</strong> optimizations (Experimenter component). Use
+bandits for <strong>exploring</strong> the optimization space (E-RAD
+learning).</p>
+</blockquote>
+<h3 id="thompson-sampling-recommended-for-radiance">9.2 Thompson
+Sampling (Recommended for Radiance)</h3>
+<p>Thompson Sampling is a Bayesian bandit algorithm that naturally
+balances exploration and exploitation:</p>
+<pre><code>Algorithm: Thompson Sampling for Server Optimization
+
+For each optimization variant k = 1, ..., K:
+  1. Maintain a posterior distribution over the expected reward:
+     - For normal rewards: N(μ_k, σ²_k)
+     - Prior: N(μ₀, σ²₀)  (e.g., μ₀ = current performance, σ₀ = large)
+  
+  2. At each decision point:
+     a. Sample θ_k ~ Posterior_k for each variant
+     b. Select variant k* = argmax(θ_k)
+     c. Apply variant k* to the next server/time-window
+     d. Observe reward (e.g., -power_consumption for minimization)
+     e. Update Posterior_k* with the new observation</code></pre>
+<p><strong>Why Thompson Sampling over UCB for infrastructure</strong>: -
+Naturally handles non-stationary rewards (server workloads change) -
+Better empirical performance in environments with changing reward
+distributions - Adaptive Thompson Sampling showed 24% lower cumulative
+regret than standard UCB in mutation environments</p>
+<blockquote>
+<p><strong>Source</strong>: Yu (2025), “Application of Dynamic
+Multi-Armed Bandit in Real-Time System: Comparative Study of Thompson
+Sampling and UCB Algorithm,” ITM Web of Conferences. (<a
+href="https://www.itm-conferences.org/articles/itmconf/pdf/2025/09/itmconf_cseit2025_01029.pdf">Paper</a>)</p>
+</blockquote>
+<h3 id="thompson-sampling-implementation">9.3 Thompson Sampling
+Implementation</h3>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass, field</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> List</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BanditArm:</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;One optimization variant.&quot;&quot;&quot;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    name: <span class="bu">str</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Normal-Normal conjugate model</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    mu: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.0</span>          <span class="co"># Posterior mean</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    tau: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1.0</span>          <span class="co"># Posterior precision (1/variance)</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    n_pulls: <span class="bu">int</span> <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    total_reward: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Prior parameters</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    mu_0: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    tau_0: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.01</span>       <span class="co"># Weak prior (large variance)</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    known_variance: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1.0</span>  <span class="co"># Observation noise variance</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ThompsonSamplingOptimizer:</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="co">    Thompson Sampling for server optimization exploration.</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="co">    Each arm represents a different optimization configuration.</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="co">    Rewards are negative power consumption (higher = better = less power).</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, arms: List[BanditArm]):</span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.arms <span class="op">=</span> arms</span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> select_arm(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Sample from each arm&#39;s posterior and select the best.&quot;&quot;&quot;</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>        samples <span class="op">=</span> []</span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> arm <span class="kw">in</span> <span class="va">self</span>.arms:</span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Sample from posterior N(mu, 1/tau)</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>            sample <span class="op">=</span> np.random.normal(arm.mu, <span class="fl">1.0</span> <span class="op">/</span> np.sqrt(arm.tau))</span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>            samples.append(sample)</span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">int</span>(np.argmax(samples))</span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> update(<span class="va">self</span>, arm_index: <span class="bu">int</span>, reward: <span class="bu">float</span>):</span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Update posterior after observing reward.&quot;&quot;&quot;</span></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>        arm <span class="op">=</span> <span class="va">self</span>.arms[arm_index]</span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a>        arm.n_pulls <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a>        arm.total_reward <span class="op">+=</span> reward</span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Normal-Normal conjugate update</span></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a>        precision_obs <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> arm.known_variance</span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a>        arm.tau <span class="op">=</span> arm.tau_0 <span class="op">+</span> arm.n_pulls <span class="op">*</span> precision_obs</span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a>        arm.mu <span class="op">=</span> (arm.tau_0 <span class="op">*</span> arm.mu_0 <span class="op">+</span> precision_obs <span class="op">*</span> arm.total_reward) <span class="op">/</span> arm.tau</span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_best_arm(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Return the arm with highest posterior mean.&quot;&quot;&quot;</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">int</span>(np.argmax([arm.mu <span class="cf">for</span> arm <span class="kw">in</span> <span class="va">self</span>.arms]))</span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_allocation_summary(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Summary of pulls and estimated performance per arm.&quot;&quot;&quot;</span></span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a>        total_pulls <span class="op">=</span> <span class="bu">sum</span>(arm.n_pulls <span class="cf">for</span> arm <span class="kw">in</span> <span class="va">self</span>.arms)</span>
+<span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {</span>
+<span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a>            arm.name: {</span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;pulls&#39;</span>: arm.n_pulls,</span>
+<span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;allocation_pct&#39;</span>: arm.n_pulls <span class="op">/</span> <span class="bu">max</span>(total_pulls, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span>,</span>
+<span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;estimated_reward&#39;</span>: arm.mu,</span>
+<span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;uncertainty&#39;</span>: <span class="fl">1.0</span> <span class="op">/</span> np.sqrt(arm.tau)</span>
+<span id="cb27-64"><a href="#cb27-64" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb27-65"><a href="#cb27-65" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> arm <span class="kw">in</span> <span class="va">self</span>.arms</span>
+<span id="cb27-66"><a href="#cb27-66" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb27-67"><a href="#cb27-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-68"><a href="#cb27-68" aria-hidden="true" tabindex="-1"></a><span class="co"># Example usage for Radiance E-RAD</span></span>
+<span id="cb27-69"><a href="#cb27-69" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> ThompsonSamplingOptimizer([</span>
+<span id="cb27-70"><a href="#cb27-70" aria-hidden="true" tabindex="-1"></a>    BanditArm(name<span class="op">=</span><span class="st">&quot;baseline&quot;</span>, mu_0<span class="op">=-</span><span class="dv">400</span>, known_variance<span class="op">=</span><span class="dv">100</span>),</span>
+<span id="cb27-71"><a href="#cb27-71" aria-hidden="true" tabindex="-1"></a>    BanditArm(name<span class="op">=</span><span class="st">&quot;cpu_powersave&quot;</span>, mu_0<span class="op">=-</span><span class="dv">400</span>, known_variance<span class="op">=</span><span class="dv">100</span>),</span>
+<span id="cb27-72"><a href="#cb27-72" aria-hidden="true" tabindex="-1"></a>    BanditArm(name<span class="op">=</span><span class="st">&quot;cpu_conservative&quot;</span>, mu_0<span class="op">=-</span><span class="dv">400</span>, known_variance<span class="op">=</span><span class="dv">100</span>),</span>
+<span id="cb27-73"><a href="#cb27-73" aria-hidden="true" tabindex="-1"></a>    BanditArm(name<span class="op">=</span><span class="st">&quot;cpu_schedutil&quot;</span>, mu_0<span class="op">=-</span><span class="dv">400</span>, known_variance<span class="op">=</span><span class="dv">100</span>),</span>
+<span id="cb27-74"><a href="#cb27-74" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb27-75"><a href="#cb27-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-76"><a href="#cb27-76" aria-hidden="true" tabindex="-1"></a><span class="co"># Each round: select config, apply to server, observe power</span></span>
+<span id="cb27-77"><a href="#cb27-77" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="bu">round</span> <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb27-78"><a href="#cb27-78" aria-hidden="true" tabindex="-1"></a>    arm_idx <span class="op">=</span> optimizer.select_arm()</span>
+<span id="cb27-79"><a href="#cb27-79" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ... apply optimization, measure power ...</span></span>
+<span id="cb27-80"><a href="#cb27-80" aria-hidden="true" tabindex="-1"></a>    reward <span class="op">=</span> <span class="op">-</span>observed_power_watts  <span class="co"># negative because we minimize</span></span>
+<span id="cb27-81"><a href="#cb27-81" aria-hidden="true" tabindex="-1"></a>    optimizer.update(arm_idx, reward)</span></code></pre></div>
+<h3 id="contextual-bandits-for-server-optimization">9.4 Contextual
+Bandits for Server Optimization</h3>
+<p>Standard bandits ignore context (workload type, time of day,
+hardware). <strong>Contextual bandits</strong> condition the decision on
+observable features:</p>
+<pre><code>At each decision point:
+  1. Observe context x = [workload_type, time_of_day, cpu_temp, request_rate, ...]
+  2. For each arm k, estimate E[reward | x, arm=k] using a model
+  3. Select arm with highest estimated reward (+ exploration bonus)
+  4. Observe reward, update model</code></pre>
+<p>This is the natural framework for E-RAD: the optimization should
+depend on the current server state.</p>
+<blockquote>
+<p><strong>Source</strong>: Foo &amp; Chang (2025), “Integrating
+Multi-Armed Bandit, Active Learning, and Distributed Computing for
+Scalable Optimization” (<a
+href="https://arxiv.org/html/2601.00615v1">arXiv:2601.00615</a>) —
+proposes ALMAB-DC framework combining bandits with surrogate modeling
+for expensive black-box optimization.</p>
+</blockquote>
+<hr />
+<h2 id="decision-criteria-rollout-rules">10. Decision Criteria &amp;
+Rollout Rules</h2>
+<h3 id="the-decision-framework">10.1 The Decision Framework</h3>
+<p>Every experiment produces a decision through this framework:</p>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                    DECISION MATRIX                       │
+│                                                          │
+│  1. Statistical Significance: p &lt; α (typically 0.05)     │
+│  2. Practical Significance: |effect| &gt; MDE               │
+│  3. Guardrail Check: No guardrail metric degraded        │
+│  4. Confidence Interval: CI excludes zero AND MDE        │
+│                                                          │
+│  ALL FOUR → SHIP                                         │
+│  1+2+3 but not 4 → EXTEND experiment                    │
+│  1 but not 2 → STATISTICALLY significant but             │
+│                 PRACTICALLY insignificant → DO NOT SHIP  │
+│  Guardrail violated → REVERT immediately                 │
+│  None → NO EFFECT DETECTED → DO NOT SHIP                │
+└─────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="effect-size-interpretation">10.2 Effect Size Interpretation</h3>
+<p><strong>Cohen’s d</strong> for infrastructure metrics:</p>
+<table>
+<thead>
+<tr>
+<th>Cohen’s d</th>
+<th>Interpretation</th>
+<th>Infrastructure Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01–0.10</td>
+<td>Negligible</td>
+<td>&lt; 1% power change</td>
+</tr>
+<tr>
+<td>0.10–0.30</td>
+<td>Small</td>
+<td>1–3% power reduction</td>
+</tr>
+<tr>
+<td>0.30–0.50</td>
+<td>Medium</td>
+<td>3–8% power reduction</td>
+</tr>
+<tr>
+<td>0.50–0.80</td>
+<td>Large</td>
+<td>8–15% power reduction</td>
+</tr>
+<tr>
+<td>&gt; 0.80</td>
+<td>Very large</td>
+<td>&gt; 15% power reduction</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source</strong>: Sullivan &amp; Feinn (2012), “Using Effect
+Size—or Why the P Value Is Not Enough,” J Grad Med Educ. (<a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3444174/">PMC</a>)</p>
+</blockquote>
+<p><strong>For Radiance</strong>: Set the MDE based on business
+value:</p>
+<pre><code>MDE = Cost_of_experiment / (Expected_savings_per_unit × Fleet_size × Time_horizon)
+
+Example:
+  Experiment cost: 14 days of suboptimal allocation on 50% of fleet
+  Fleet: 1000 servers at $0.10/hr each
+  If optimization saves 5% power → $0.005/hr/server
+  Annual savings: $0.005 × 1000 × 8760 = $43,800
+  
+  MDE should be set where annual savings justify the experiment cost.
+  For most Radiance experiments: MDE = 3–5% relative change.</code></pre>
+<h3 id="confidence-intervals-over-p-values">10.3 Confidence Intervals
+Over p-values</h3>
+<p><strong>Always report confidence intervals</strong>, not just
+p-values. A CI tells you:</p>
+<ol type="1">
+<li><strong>Direction</strong>: Is the effect positive or negative?</li>
+<li><strong>Magnitude</strong>: How large is the effect?</li>
+<li><strong>Precision</strong>: How certain are we about the
+magnitude?</li>
+<li><strong>Significance</strong>: Does the CI exclude zero?</li>
+</ol>
+<pre><code>Example output:
+  Treatment effect: -18.5 watts (95% CI: [-24.2, -12.8])
+  Relative effect: -4.6% (95% CI: [-6.1%, -3.2%])
+  Cohen&#39;s d: 0.42 (medium effect)
+  p-value: 0.0003
+  
+  Interpretation: The optimization reduces power consumption by 
+  12.8 to 24.2 watts per server (95% confidence). The entire CI 
+  is below zero AND below the MDE of -8 watts. → SHIP.</code></pre>
+<h3 id="guardrail-metrics">10.4 Guardrail Metrics</h3>
+<p>Guardrails prevent shipping optimizations that improve the primary
+metric at the cost of something else:</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>Guardrail</th>
+<th>Threshold</th>
+<th>Action if Violated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p99 latency</td>
+<td>Must not increase &gt; 5%</td>
+<td>Revert immediately</td>
+</tr>
+<tr>
+<td>Error rate</td>
+<td>Must not increase &gt; 0.1% absolute</td>
+<td>Revert immediately</td>
+</tr>
+<tr>
+<td>CPU thermal throttling events</td>
+<td>Must not increase</td>
+<td>Revert immediately</td>
+</tr>
+<tr>
+<td>Memory OOM events</td>
+<td>Must not increase</td>
+<td>Revert immediately</td>
+</tr>
+<tr>
+<td>Disk I/O latency</td>
+<td>Must not increase &gt; 10%</td>
+<td>Investigate; may continue</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rollout-decision-checklist">10.5 Rollout Decision Checklist</h3>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Experiment Rollout Decision</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>**Experiment**: <span class="co">[</span><span class="ot">name</span><span class="co">]</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>**Date**: <span class="co">[</span><span class="ot">date</span><span class="co">]</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>**Duration**: <span class="co">[</span><span class="ot">X days</span><span class="co">]</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>**Primary metric**: <span class="co">[</span><span class="ot">metric name</span><span class="co">]</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">### Statistical Results</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> p-value &lt; 0.05 (or sequential boundary crossed)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Effect size &gt; MDE (<span class="co">[</span><span class="ot">X</span><span class="co">]</span>% vs <span class="co">[</span><span class="ot">MDE</span><span class="co">]</span>% threshold)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 95% CI excludes zero: <span class="co">[</span><span class="ot">lower, upper</span><span class="co">]</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 95% CI excludes MDE: <span class="co">[</span><span class="ot">lower, upper</span><span class="co">]</span> vs MDE</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### Guardrail Check</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> p99 latency: <span class="co">[</span><span class="ot">change</span><span class="co">]</span>% (threshold: &lt; 5%)</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Error rate: <span class="co">[</span><span class="ot">change</span><span class="co">]</span>% (threshold: &lt; 0.1%)</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Thermal events: <span class="co">[</span><span class="ot">count</span><span class="co">]</span> (threshold: no increase)</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> OOM events: <span class="co">[</span><span class="ot">count</span><span class="co">]</span> (threshold: no increase)</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Practical Assessment</span></span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Effect is consistent across server strata (hardware generations)</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Effect is consistent across time periods (weekday/weekend)</span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> No anomalous behavior in secondary metrics</span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Warm-up period was excluded from analysis</span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a><span class="fu">### Decision</span></span>
+<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> **SHIP**: All criteria met → Roll out to 100% of fleet</span>
+<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> **EXTEND**: Promising but inconclusive → Run <span class="co">[</span><span class="ot">X</span><span class="co">]</span> more days</span>
+<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> **REVERT**: Guardrail violated or negative effect → Revert immediately</span>
+<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> **NO SHIP**: No significant effect → Archive learnings</span>
+<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a>**Approved by**: <span class="co">[</span><span class="ot">name</span><span class="co">]</span></span>
+<span id="cb32-33"><a href="#cb32-33" aria-hidden="true" tabindex="-1"></a>**Date**: <span class="co">[</span><span class="ot">date</span><span class="co">]</span></span></code></pre></div>
+<hr />
+<h2 id="worked-examples">11. Worked Examples</h2>
+<h3 id="example-cpu-governor-optimization">11.1 Example: CPU Governor
+Optimization</h3>
+<p><strong>Scenario</strong>: Test whether switching from
+<code>performance</code> to <code>schedutil</code> CPU governor reduces
+power consumption without degrading latency.</p>
+<p><strong>Setup</strong>: - Fleet: 200 servers, 2 hardware generations
+(100 each) - Stratified randomization: 50 control + 50 treatment per
+generation - Primary metric: Average power consumption (watts) -
+Guardrail: p99 request latency - MDE: 5% power reduction -
+Pre-experiment CV_between: 0.12 - Pre-post correlation (ρ): 0.88</p>
+<p><strong>Sample size check</strong>:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>n_raw <span class="op">=</span> calculate_sample_size(mde_relative<span class="op">=</span><span class="fl">0.05</span>, cv<span class="op">=</span><span class="fl">0.12</span>)  <span class="co"># → 46 per group</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># With CUPED (ρ=0.88): n_effective = 46 × (1 - 0.88²) = 46 × 0.226 ≈ 11 per group</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We have 50 per group per stratum → well powered ✓</span></span></code></pre></div>
+<p><strong>Duration</strong>: 14 days (2 full weeks to capture weekly
+patterns)</p>
+<p><strong>Results after 14 days</strong>:</p>
+<pre><code>Control (n=100 servers):
+  Mean power: 398.2 W, SD: 47.8 W
+
+Treatment (n=100 servers):
+  Mean power: 379.5 W, SD: 44.1 W
+
+Welch&#39;s t-test:
+  t = -2.88, p = 0.0044
+  Mean difference: -18.7 W
+  95% CI: [-31.5, -5.9] W
+  Relative effect: -4.7%
+  Cohen&#39;s d: 0.41
+
+CUPED-adjusted:
+  Adjusted mean difference: -19.2 W
+  95% CI: [-25.1, -13.3] W  (narrower!)
+  p &lt; 0.0001
+
+Guardrail (p99 latency):
+  Control: 142 ms, Treatment: 145 ms
+  Difference: +2.1% (within 5% threshold) ✓
+
+Bootstrap CI for p99 latency difference:
+  95% CI: [-1.2%, +5.4%]
+  Upper bound close to threshold → monitor closely</code></pre>
+<p><strong>Decision</strong>: SHIP with monitoring. The power reduction
+is statistically and practically significant. The p99 latency increase
+is within bounds but near the threshold — implement with enhanced
+latency monitoring for the first week of full rollout.</p>
+<h3 id="example-sequential-test-with-early-stopping">11.2 Example:
+Sequential Test with Early Stopping</h3>
+<p><strong>Scenario</strong>: Testing a memory page reclaim
+optimization. Using GST with O’Brien-Fleming spending, planned for 14
+daily analyses.</p>
+<pre><code>Day  | Info Fraction | p-value | OBF Boundary | Decision
+-----|---------------|---------|--------------|----------
+  1  |     0.07      | 0.42    |   0.00001    | CONTINUE
+  2  |     0.14      | 0.18    |   0.0003     | CONTINUE
+  3  |     0.21      | 0.08    |   0.002      | CONTINUE
+  4  |     0.29      | 0.03    |   0.006      | CONTINUE
+  5  |     0.36      | 0.012   |   0.012      | CONTINUE (barely)
+  6  |     0.43      | 0.005   |   0.018      | STOP ✓ (p &lt; boundary)
+  7  |     ---       | ---     |   ---        | ---</code></pre>
+<p><strong>Result</strong>: Experiment stopped at day 6 (instead of 14),
+saving 8 days. The optimization showed a clear effect that crossed the
+O’Brien-Fleming boundary. Total alpha spent: 0.018 out of 0.05
+budget.</p>
+<hr />
+<h2 id="implementation-guidance-for-radiance">12. Implementation
+Guidance for Radiance</h2>
+<h3 id="experimenter-component-design">12.1 Experimenter Component
+Design</h3>
+<p>The Experimenter component should implement:</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│                 EXPERIMENTER                         │
+│                                                      │
+│  ┌──────────────┐  ┌──────────────┐  ┌───────────┐ │
+│  │ Experiment    │  │ Assignment   │  │ Analysis  │ │
+│  │ Registry      │  │ Engine       │  │ Engine    │ │
+│  │               │  │              │  │           │ │
+│  │ - Define exp  │  │ - Stratified │  │ - Welch t │ │
+│  │ - Set MDE     │  │   random     │  │ - CUPED   │ │
+│  │ - Set metrics │  │ - Paired     │  │ - GST     │ │
+│  │ - Set guards  │  │ - Switchback │  │ - Bootstrap│ │
+│  └──────────────┘  └──────────────┘  └───────────┘ │
+│                                                      │
+│  ┌──────────────┐  ┌──────────────┐                 │
+│  │ Decision      │  │ Reporting    │                 │
+│  │ Engine        │  │ Engine       │                 │
+│  │               │  │              │                 │
+│  │ - Ship/revert │  │ - CI plots   │                 │
+│  │ - Guardrails  │  │ - Power calc │                 │
+│  │ - Auto-stop   │  │ - Audit log  │                 │
+│  └──────────────┘  └──────────────┘                 │
+└─────────────────────────────────────────────────────┘</code></pre>
+<h3 id="e-rad-learning-validation">12.2 E-RAD Learning Validation</h3>
+<p>E-RAD uses experiments to validate that its learned optimizations
+actually work:</p>
+<pre><code>E-RAD Learning Loop:
+  1. E-RAD proposes optimization O based on learned model
+  2. Experimenter creates A/B test: Control vs. O
+  3. Experiment runs for minimum duration
+  4. Analysis Engine evaluates results
+  5. If SHIP → E-RAD&#39;s model is validated; apply fleet-wide
+     If NO SHIP → E-RAD updates model with negative signal
+     If REVERT → E-RAD penalizes this optimization strongly
+  6. E-RAD proposes next optimization (informed by all prior experiments)</code></pre>
+<h3 id="bandit-experiment-hybrid">12.3 Bandit-Experiment Hybrid</h3>
+<p>For E-RAD’s exploration phase, combine bandits with validation:</p>
+<pre><code>Phase 1: EXPLORATION (Thompson Sampling)
+  - E-RAD uses contextual bandits to explore optimization space
+  - Each arm = a different configuration
+  - Runs on a small subset of fleet (10-20%)
+  - Duration: Until one arm clearly dominates (posterior probability &gt; 0.95)
+
+Phase 2: VALIDATION (A/B Test)
+  - Best arm from Phase 1 becomes the treatment
+  - Full A/B test on representative fleet subset
+  - GST with O&#39;Brien-Fleming spending
+  - Duration: 7-14 days minimum
+
+Phase 3: ROLLOUT
+  - If validated → gradual rollout (10% → 25% → 50% → 100%)
+  - Monitor guardrails at each stage
+  - Automatic revert if guardrails violated</code></pre>
+<h3 id="metric-definitions-for-radiance">12.4 Metric Definitions for
+Radiance</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 15%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Type</th>
+<th>Aggregation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>power_watts</code></td>
+<td>Server power draw</td>
+<td>Primary</td>
+<td>Mean per server per hour</td>
+</tr>
+<tr>
+<td><code>pue</code></td>
+<td>Power Usage Effectiveness</td>
+<td>Primary</td>
+<td>Facility-level ratio</td>
+</tr>
+<tr>
+<td><code>perf_per_watt</code></td>
+<td>Requests per watt</td>
+<td>Primary</td>
+<td>Ratio metric</td>
+</tr>
+<tr>
+<td><code>p50_latency_ms</code></td>
+<td>Median request latency</td>
+<td>Guardrail</td>
+<td>Per-server percentile</td>
+</tr>
+<tr>
+<td><code>p99_latency_ms</code></td>
+<td>99th percentile latency</td>
+<td>Guardrail</td>
+<td>Per-server percentile</td>
+</tr>
+<tr>
+<td><code>error_rate</code></td>
+<td>5xx responses / total</td>
+<td>Guardrail</td>
+<td>Per-server proportion</td>
+</tr>
+<tr>
+<td><code>cpu_throttle_events</code></td>
+<td>Thermal throttling count</td>
+<td>Guardrail</td>
+<td>Per-server count</td>
+</tr>
+<tr>
+<td><code>oom_events</code></td>
+<td>Out-of-memory kills</td>
+<td>Guardrail</td>
+<td>Per-server count</td>
+</tr>
+<tr>
+<td><code>cpu_utilization</code></td>
+<td>CPU busy percentage</td>
+<td>Secondary</td>
+<td>Mean per server per hour</td>
+</tr>
+<tr>
+<td><code>memory_utilization</code></td>
+<td>Memory usage percentage</td>
+<td>Secondary</td>
+<td>Mean per server per hour</td>
+</tr>
+<tr>
+<td><code>io_wait</code></td>
+<td>I/O wait percentage</td>
+<td>Secondary</td>
+<td>Mean per server per hour</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="references">13. References</h2>
+<h3 id="academic-papers">Academic Papers</h3>
+<ol type="1">
+<li><p><strong>Deng, Xu, Kohavi &amp; Walker (2013)</strong>. “Improving
+the Sensitivity of Online Controlled Experiments by Utilizing
+Pre-Experiment Data.” WSDM ’13. <a
+href="https://robotics.stanford.edu/~ronnyk/2013-02CUPEDImprovingSensitivityOfControlledExperiments.pdf">Paper</a>
+— <em>The original CUPED paper.</em></p></li>
+<li><p><strong>Johari, Pekelis &amp; Walsh (2015)</strong>. “Always
+Valid Inference: Bringing Sequential Analysis to A/B Testing.” <a
+href="https://arxiv.org/abs/1512.04922">arXiv:1512.04922</a> —
+<em>Foundation for mSPRT and always-valid p-values.</em></p></li>
+<li><p><strong>Lazic et al. (2018)</strong>. “Data center cooling using
+model-predictive control.” NeurIPS 2018. <a
+href="https://proceedings.neurips.cc/paper/7638-data-center-cooling-using-model-predictive-control.pdf">Paper</a>
+— <em>Google’s RL-based data center optimization.</em></p></li>
+<li><p><strong>Howard et al. (2021)</strong>. “Time-uniform,
+nonparametric, nonasymptotic confidence sequences.” Annals of
+Statistics. <a
+href="https://projecteuclid.org/journals/annals-of-statistics/volume-49/issue-2/Time-uniform-nonparametric-nonasymptotic-confidence-sequences/10.1214/20-AOS1991.full">Paper</a>
+— <em>Foundation for GAVI sequential testing.</em></p></li>
+<li><p><strong>Deng et al. (2023)</strong>. “From Augmentation to
+Decomposition: A New Look at CUPED in 2023.” <a
+href="https://arxiv.org/abs/2312.02935">arXiv:2312.02935</a> —
+<em>Modern extensions of CUPED.</em></p></li>
+<li><p><strong>Zhou, Lu &amp; Shallah (Apple, 2023)</strong>. “All about
+sample-size calculations for A/B testing: novel extensions &amp;
+practical guide.” <a
+href="https://arxiv.org/pdf/2305.16459v1.pdf">arXiv:2305.16459</a> —
+<em>Comprehensive sample size methodology.</em></p></li>
+<li><p><strong>Wei et al. (LinkedIn, 2025)</strong>. “Beyond Basic A/B
+Testing: Improving Statistical Efficiency for Business Growth.” <a
+href="https://arxiv.org/pdf/2505.08128">arXiv:2505.08128</a> —
+<em>Advanced variance reduction and efficiency methods.</em></p></li>
+<li><p><strong>Ergin &amp; Koskan (2023)</strong>. “Comparison of
+Student-t, Welch’s t, and Mann-Whitney U Tests in Terms of Type I Error
+Rate and Test Power.” Selcuk J. Agricultural and Food Sciences. <a
+href="https://www.researchgate.net/publication/373523075">ResearchGate</a>
+— <em>Empirical comparison of test robustness.</em></p></li>
+<li><p><strong>Yu (2025)</strong>. “Application of Dynamic Multi-Armed
+Bandit in Real-Time System: Comparative Study of Thompson Sampling and
+UCB Algorithm.” ITM Web of Conferences. <a
+href="https://www.itm-conferences.org/articles/itmconf/pdf/2025/09/itmconf_cseit2025_01029.pdf">Paper</a>
+— <em>Bandit algorithm comparison in dynamic environments.</em></p></li>
+<li><p><strong>Foo &amp; Chang (2025)</strong>. “Integrating Multi-Armed
+Bandit, Active Learning, and Distributed Computing for Scalable
+Optimization.” <a
+href="https://arxiv.org/html/2601.00615v1">arXiv:2601.00615</a> —
+<em>ALMAB-DC framework for expensive black-box
+optimization.</em></p></li>
+</ol>
+<h3 id="industry-resources">Industry Resources</h3>
+<ol start="11" type="1">
+<li><p><strong>Spotify Engineering (2023)</strong>. “Choosing a
+Sequential Testing Framework — Comparisons and Discussions.” <a
+href="https://engineering.atspotify.com/2023/03/choosing-sequential-testing-framework-comparisons-and-discussions">Blog</a>
+— <em>Comprehensive comparison of GST, mSPRT, GAVI,
+Bonferroni.</em></p></li>
+<li><p><strong>Spotify Confidence</strong>. “Variance Reduction
+(CUPED).” <a
+href="https://confidence.spotify.com/docs/stats/variance-reduction">Docs</a>
+— <em>Production CUPED implementation details.</em></p></li>
+<li><p><strong>Eppo Docs</strong>. “Running well powered experiments
+with smaller sample size.” <a
+href="https://docs.geteppo.com/guides/advanced-experimentation/running-well-powered-experiments/">Docs</a>
+— <em>Practical power optimization guide.</em></p></li>
+<li><p><strong>Statsig</strong>. “Mann-Whitney U: Non-parametric A/B
+testing.” <a
+href="https://www.statsig.com/perspectives/mannwhitney-nonparametric-abtesting">Blog</a>
+— <em>When and how to use non-parametric tests.</em></p></li>
+<li><p><strong>Statsig</strong>. “Sequential testing: Reducing A/B test
+duration.” <a
+href="https://www.statsig.com/perspectives/sequentialtestingreduceabtime">Blog</a>
+— <em>Practical sequential testing guide.</em></p></li>
+<li><p><strong>DeepMind (2016)</strong>. “DeepMind AI Reduces Google
+Data Centre Cooling Bill by 40%.” <a
+href="https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/">Blog</a>
+— <em>Landmark data center optimization result.</em></p></li>
+<li><p><strong>Georgiev (2024)</strong>. “Stop AbUsing the Mann-Whitney
+U Test (MWU).” <a
+href="https://blog.analytics-toolkit.com/2024/stop-abusing-the-mann-whitney-u-test-mwu/">Analytics
+Toolkit</a> — <em>Why Welch’s t-test is often better than
+Mann-Whitney.</em></p></li>
+</ol>
+<hr />
+<h2 id="appendix-a-quick-reference-card">Appendix A: Quick Reference
+Card</h2>
+<pre><code>╔══════════════════════════════════════════════════════════╗
+║           RADIANCE EXPERIMENT QUICK REFERENCE             ║
+╠══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  BEFORE EXPERIMENT:                                       ║
+║  □ Define H₀, H₁, primary metric, guardrails             ║
+║  □ Set MDE (typically 3-5% for power metrics)             ║
+║  □ Calculate sample size (use CUPED-adjusted estimate)    ║
+║  □ Choose design: stratified random (default) or paired   ║
+║  □ Collect 7+ days of pre-experiment baseline data        ║
+║  □ Pre-register experiment plan                           ║
+║                                                           ║
+║  DURING EXPERIMENT:                                       ║
+║  □ Use GST with O&#39;Brien-Fleming for interim checks        ║
+║  □ Check guardrails daily                                 ║
+║  □ Do NOT stop early without crossing GST boundary        ║
+║  □ Minimum duration: 7 days (14 recommended)              ║
+║  □ Exclude warm-up period (1-4 hours)                     ║
+║                                                           ║
+║  AFTER EXPERIMENT:                                        ║
+║  □ Run Welch&#39;s t-test + CUPED adjustment                  ║
+║  □ Report: effect size, CI, p-value, Cohen&#39;s d            ║
+║  □ Check all guardrails                                   ║
+║  □ Verify consistency across strata                       ║
+║  □ Decision: SHIP / EXTEND / REVERT / NO SHIP             ║
+║                                                           ║
+║  KEY FORMULAS:                                            ║
+║  n = 2(z_α/2 + z_β)²σ² / δ²                             ║
+║  CUPED: Var_reduced = Var × (1 - ρ²)                     ║
+║  Cohen&#39;s d = (X̄₁ - X̄₂) / s_pooled                      ║
+║                                                           ║
+╚══════════════════════════════════════════════════════════╝</code></pre>
+<hr />
+<p><em>Document generated for ZON Radiance Optimizer. This reference
+defines the statistical methodology for the Experimenter component and
+E-RAD learning validation system.</em></p>
+</body>
+</html>

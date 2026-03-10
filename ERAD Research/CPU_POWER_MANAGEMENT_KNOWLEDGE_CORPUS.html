@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CPU POWER MANAGEMENT KNOWLEDGE CORPUS</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CPU POWER MANAGEMENT KNOWLEDGE CORPUS</h1>
+</header>
+<h1 id="cpu-power-management-knowledge-corpus">CPU Power Management
+Knowledge Corpus</h1>
+<h2 id="for-zon-radiance-server-energy-optimization-platform">For ZON
+Radiance — Server Energy Optimization Platform</h2>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Date:</strong> 2026-03-05<br />
+<strong>Purpose:</strong> Definitive reference for E-RAD learning system
+— CPU governors, P-states, C-states, frequency scaling, and
+energy-performance tradeoffs in production data center servers.<br />
+<strong>Classification:</strong> Internal Knowledge Corpus —
+Optimization Intelligence</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a
+href="#1-architecture-overview-cpu-power-management-stack">Architecture
+Overview: CPU Power Management Stack</a></li>
+<li><a href="#2-linux-cpu-governors--deep-reference">Linux CPU Governors
+— Deep Reference</a></li>
+<li><a href="#3-intel-p-states-and-the-intel_pstate-driver">Intel
+P-States and the intel_pstate Driver</a></li>
+<li><a href="#4-amd-p-states-and-the-amd-pstate-driver">AMD P-States and
+the amd-pstate Driver</a></li>
+<li><a href="#5-c-states-idle-power-optimization">C-States: Idle Power
+Optimization</a></li>
+<li><a href="#6-energy-performance-preference-epp">Energy Performance
+Preference (EPP)</a></li>
+<li><a href="#7-production-commands--tools-reference">Production
+Commands &amp; Tools Reference</a></li>
+<li><a href="#8-server-optimization-decision-matrix">Server Optimization
+Decision Matrix</a></li>
+<li><a
+href="#9-quantified-energy-savings--research--case-studies">Quantified
+Energy Savings — Research &amp; Case Studies</a></li>
+<li><a href="#10-e-rad-integration-optimization-parameters">E-RAD
+Integration: Optimization Parameters</a></li>
+<li><a href="#11-references--sources">References &amp; Sources</a></li>
+</ol>
+<hr />
+<h2 id="architecture-overview-cpu-power-management-stack">1.
+Architecture Overview: CPU Power Management Stack</h2>
+<h3 id="the-linux-cpufreq-subsystem">The Linux CPUFreq Subsystem</h3>
+<p>The Linux kernel’s <code>cpufreq</code> subsystem is the central
+framework for CPU frequency and voltage scaling. It operates through
+three layers:</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│                   User Space                         │
+│  cpupower tool / sysfs / tuned / Radiance Probe     │
+├─────────────────────────────────────────────────────┤
+│              CPUFreq Core (Kernel)                    │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────────┐  │
+│  │ Governor  │  │ Governor  │  │    Governor       │  │
+│  │(schedutil)│  │(ondemand) │  │  (performance)    │  │
+│  └─────┬────┘  └─────┬────┘  └────────┬─────────┘  │
+│        └──────────────┼────────────────┘             │
+│                       ▼                              │
+│  ┌─────────────────────────────────────────────┐    │
+│  │           Scaling Driver                      │    │
+│  │  intel_pstate | amd-pstate | acpi-cpufreq    │    │
+│  └──────────────────┬──────────────────────────┘    │
+├─────────────────────┼───────────────────────────────┤
+│                     ▼                                │
+│              CPU Hardware                            │
+│  P-states (frequency/voltage) + C-states (idle)     │
+│  HWP (Hardware P-states) / CPPC                     │
+└─────────────────────────────────────────────────────┘</code></pre>
+<p><strong>Key Relationships:</strong> - <strong>Scaling Driver</strong>
+= hardware interface (how to change frequency) -
+<strong>Governor</strong> = policy algorithm (when to change frequency)
+- <strong>P-states</strong> = operational performance points (frequency
++ voltage pairs) - <strong>C-states</strong> = idle power states (what
+to turn off when idle)</p>
+<h3 id="scaling-drivers-by-platform">Scaling Drivers by Platform</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 32%" />
+<col style="width: 19%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Platform</th>
+<th>Mode</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intel_pstate</code></td>
+<td>Intel Sandy Bridge+</td>
+<td>Active or Passive</td>
+<td>Default for modern Intel. Active mode bypasses generic
+governors.</td>
+</tr>
+<tr>
+<td><code>amd-pstate</code> / <code>amd-pstate-epp</code></td>
+<td>AMD Zen 2+</td>
+<td>Active (EPP) or Passive (Guided)</td>
+<td>Default for EPYC Turin (Linux 6.13+). Uses CPPC.</td>
+</tr>
+<tr>
+<td><code>acpi-cpufreq</code></td>
+<td>Generic x86</td>
+<td>Passive only</td>
+<td>Legacy driver. Uses ACPI <code>_PSS</code> objects. Limited P-state
+range.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical distinction for Radiance probes:</strong> When
+<code>intel_pstate</code> operates in <strong>active mode</strong>, the
+<code>scaling_driver</code> shows <code>intel_pstate</code> and only
+<code>performance</code> and <code>powersave</code> governors are
+available — but these are NOT the generic governors. Intel’s
+<code>powersave</code> in active mode behaves like
+<code>schedutil</code> (proportional to utilization), not like the
+generic <code>powersave</code> (which locks to minimum frequency).</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://kernel.org/doc/html/v5.17/admin-guide/pm/intel_pstate.html">Linux
+Kernel Documentation — intel_pstate</a>: <em>“The powersave P-state
+selection algorithm provided by intel_pstate is not a counterpart of the
+generic powersave governor (roughly, it corresponds to the schedutil and
+ondemand governors).”</em></p>
+</blockquote>
+<hr />
+<h2 id="linux-cpu-governors-deep-reference">2. Linux CPU Governors —
+Deep Reference</h2>
+<h3 id="performance-governor">2.1 <code>performance</code> Governor</h3>
+<p><strong>Behavior:</strong> Locks CPU to the highest available
+frequency at all times.</p>
+<p><strong>When to use in data centers:</strong> - Latency-sensitive
+workloads (real-time trading, database OLTP, game servers) -
+Benchmarking and performance validation - Workloads where idle time is
+negligible (sustained high utilization &gt;80%) - When the “race to
+idle” strategy is optimal — finish fast, sleep deep</p>
+<p><strong>Energy impact:</strong> Highest power draw during idle
+periods. On underloaded servers, wastes 15-40W per CPU socket
+vs. dynamic governors.</p>
+<p><strong>Server tradeoff:</strong> On modern Intel/AMD with deep
+C-states, the performance governor can actually be energy-efficient for
+bursty workloads because the CPU completes work faster and enters deep
+C-states sooner. This is the “race to idle” principle.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set performance governor on all cores</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> performance <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/scaling_governor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or via cpupower</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> performance</span></code></pre></div>
+<h3 id="powersave-governor-generic">2.2 <code>powersave</code> Governor
+(Generic)</h3>
+<p><strong>Behavior:</strong> Locks CPU to the lowest available
+frequency at all times.</p>
+<p><strong>⚠️ CRITICAL WARNING:</strong> This is the
+<strong>generic</strong> <code>powersave</code> governor used with
+<code>acpi-cpufreq</code>. When <code>intel_pstate</code> is in active
+mode, the governor named “powersave” behaves completely differently (see
+Section 3).</p>
+<p><strong>When to use in data centers:</strong> - Almost never for
+production servers - Cold standby servers awaiting failover -
+Development/staging environments during off-hours - Servers being
+decommissioned but still online</p>
+<p><strong>Energy impact:</strong> Maximum power savings but severe
+performance degradation. CPU runs at minimum frequency regardless of
+load.</p>
+<blockquote>
+<p><strong>Research finding (EPFL, 2024):</strong> The generic powersave
+governor can paradoxically <em>increase</em> total energy consumption
+for some workloads because tasks take much longer to complete, keeping
+the server active (and consuming baseline power) for extended periods.
+The paper introduces “GreenDVFS” as an alternative that identifies
+optimal frequencies per workload scenario.<br />
+<strong>Source:</strong> Huang, Costero &amp; Atienza, “Is the powersave
+governor really saving power?”, EPFL ESL, 2024.</p>
+</blockquote>
+<h3 id="ondemand-governor">2.3 <code>ondemand</code> Governor</h3>
+<p><strong>Behavior:</strong> Rapidly scales frequency based on CPU
+utilization. Jumps to maximum frequency when load exceeds
+<code>up_threshold</code> (default: 95%), then gradually decreases.</p>
+<p><strong>Tunable parameters:</strong> | Parameter | Default |
+Description | |———–|———|————-| | <code>up_threshold</code> | 95 | CPU
+utilization % to trigger max frequency | | <code>sampling_rate</code> |
+~10ms | How often to check utilization | |
+<code>sampling_down_factor</code> | 1 | Multiplier for sampling rate
+when at max freq | | <code>ignore_nice_load</code> | 0 | Whether to
+ignore nice’d processes | | <code>powersave_bias</code> | 0 | Bias
+toward lower frequencies (0-1000) |</p>
+<p><strong>When to use in data centers:</strong> - General-purpose
+servers with variable workloads - Web servers, application servers with
+request-based patterns - When <code>schedutil</code> is not available
+(older kernels &lt;4.7)</p>
+<p><strong>Energy impact:</strong> Good balance. Typically saves 10-25%
+power vs. <code>performance</code> on servers with 30-60% average
+utilization.</p>
+<p><strong>Server tradeoff:</strong> The jump-to-max behavior can cause
+unnecessary power spikes. The <code>powersave_bias</code> parameter can
+mitigate this but requires per-workload tuning.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set ondemand with custom threshold</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> ondemand</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 80 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpufreq/ondemand/up_threshold</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 2 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpufreq/ondemand/sampling_down_factor</span></code></pre></div>
+<h3 id="conservative-governor">2.4 <code>conservative</code>
+Governor</h3>
+<p><strong>Behavior:</strong> Similar to <code>ondemand</code> but
+scales frequency incrementally (step by step) rather than jumping to
+maximum. Scales down gradually too.</p>
+<p><strong>Tunable parameters:</strong> | Parameter | Default |
+Description | |———–|———|————-| | <code>up_threshold</code> | 80 |
+Utilization % to step up frequency | | <code>down_threshold</code> | 20
+| Utilization % to step down frequency | | <code>freq_step</code> | 5 |
+Frequency change step (% of max) | | <code>sampling_rate</code> | ~10ms
+| Polling interval |</p>
+<p><strong>When to use in data centers:</strong> - Workloads with
+gradual load changes (batch processing, ETL) - Thermal-constrained
+environments where sudden frequency jumps cause thermal spikes -
+Environments prioritizing power stability over response time</p>
+<p><strong>Energy impact:</strong> Slightly better than
+<code>ondemand</code> for steady-state workloads (5-10% additional
+savings) but worse latency for bursty workloads.</p>
+<p><strong>Server tradeoff:</strong> The gradual scaling means the CPU
+may be running at a suboptimal frequency during load transitions. Not
+recommended for latency-sensitive services.</p>
+<h3 id="schedutil-governor-recommended-for-most-server-workloads">2.5
+<code>schedutil</code> Governor ⭐ RECOMMENDED FOR MOST SERVER
+WORKLOADS</h3>
+<p><strong>Behavior:</strong> Scheduler-driven frequency scaling. Unlike
+<code>ondemand</code>/<code>conservative</code> which poll utilization
+on a timer, <code>schedutil</code> is invoked directly by the Linux
+scheduler when it makes scheduling decisions. It uses the scheduler’s
+own utilization tracking (PELT — Per-Entity Load Tracking) to select
+frequencies.</p>
+<p><strong>Key advantages over timer-based governors:</strong> 1.
+<strong>No polling overhead</strong> — triggered by scheduler events,
+not timers 2. <strong>Per-task awareness</strong> — knows which tasks
+are running and their utilization history 3. <strong>Lower
+latency</strong> — reacts within the scheduler tick, not at a separate
+polling interval 4. <strong>Better integration</strong> — works with CFS
+bandwidth control, RT scheduling, and CPU capacity</p>
+<p><strong>When to use in data centers:</strong> - <strong>Default
+recommendation for Linux 4.7+ servers</strong> - Mixed workloads (web +
+batch + background) - Containerized/Kubernetes environments where
+per-task tracking matters - Virtualization hosts (KVM/QEMU) — better
+guest-aware scaling</p>
+<p><strong>Energy impact:</strong> Comparable to or better than
+<code>ondemand</code> with lower latency. Research shows
+<code>schedutil</code> achieves within 2-5% of <code>performance</code>
+governor throughput while saving 15-30% power on variable workloads.</p>
+<blockquote>
+<p><strong>Source:</strong> Linux Kernel Documentation, <a
+href="https://www.kernel.org/doc/html/v6.3/scheduler/schedutil.html">Schedutil</a>:
+schedutil uses the Per-Entity Load Tracking (PELT) signals from the
+scheduler to drive frequency selection, making it inherently more
+responsive than polling-based governors.</p>
+</blockquote>
+<p><strong>Configuration:</strong></p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set schedutil (requires kernel 4.7+ and passive mode for intel_pstate)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> schedutil</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># For intel_pstate, switch to passive mode first:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> passive <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/status</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> schedutil</span></code></pre></div>
+<h3 id="userspace-governor">2.6 <code>userspace</code> Governor</h3>
+<p><strong>Behavior:</strong> Delegates frequency control entirely to a
+userspace process. The kernel does not make any frequency decisions.</p>
+<p><strong>When to use in data centers:</strong> - <strong>This is what
+Radiance should use for direct optimization control</strong> - Custom
+optimization algorithms (E-RAD) - Research and experimentation - When
+the optimization system has better workload knowledge than kernel
+heuristics</p>
+<p><strong>Configuration:</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> userspace</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Then set specific frequency (in KHz)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-f</span> 2400000</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or via sysfs</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 2400000 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu0/cpufreq/scaling_setspeed</span></code></pre></div>
+<h3 id="governor-comparison-matrix">Governor Comparison Matrix</h3>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 27%" />
+<col style="width: 14%" />
+<col style="width: 24%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Governor</th>
+<th>Scaling Strategy</th>
+<th>Latency</th>
+<th>Power Savings</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>performance</code></td>
+<td>Static max</td>
+<td>None</td>
+<td>0% (baseline)</td>
+<td>Latency-critical, sustained load</td>
+</tr>
+<tr>
+<td><code>powersave</code> (generic)</td>
+<td>Static min</td>
+<td>Maximum</td>
+<td>40-60%</td>
+<td>Cold standby only</td>
+</tr>
+<tr>
+<td><code>ondemand</code></td>
+<td>Reactive, jump-to-max</td>
+<td>Medium (~10ms)</td>
+<td>10-25%</td>
+<td>General purpose, older kernels</td>
+</tr>
+<tr>
+<td><code>conservative</code></td>
+<td>Reactive, gradual</td>
+<td>High (~50ms)</td>
+<td>15-30%</td>
+<td>Thermal-constrained, batch</td>
+</tr>
+<tr>
+<td><code>schedutil</code></td>
+<td>Scheduler-driven</td>
+<td>Low (~1ms)</td>
+<td>15-30%</td>
+<td><strong>Default recommendation</strong></td>
+</tr>
+<tr>
+<td><code>userspace</code></td>
+<td>External control</td>
+<td>Depends</td>
+<td>Depends</td>
+<td><strong>E-RAD direct control</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="intel-p-states-and-the-intel_pstate-driver">3. Intel P-States
+and the <code>intel_pstate</code> Driver</h2>
+<h3 id="what-are-p-states">3.1 What Are P-States?</h3>
+<p>P-states (Performance States) are defined by ACPI as operational
+performance points combining a specific CPU frequency and voltage. Lower
+P-state numbers = higher performance:</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 33%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th>P-State</th>
+<th>Description</th>
+<th>Typical Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Maximum performance</td>
+<td>Highest frequency + voltage (includes turbo)</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Maximum non-turbo</td>
+<td>Highest guaranteed sustainable frequency</td>
+</tr>
+<tr>
+<td>P2-Pn</td>
+<td>Reduced performance</td>
+<td>Progressively lower frequency + voltage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The power-frequency relationship is superlinear:</strong>
+Power ∝ V² × f. Because voltage scales with frequency, reducing
+frequency by 20% can reduce power by ~50%.</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://www.thomas-krenn.com/en/wiki/Processor_P-states_and_C-states">Thomas-Krenn
+Wiki — Processor P-states and C-states</a>: <em>“P0 is the highest
+frequency (with the highest voltage). For Intel processors up to
+Haswell/Broadwell Architecture, the desired frequency is specified by
+the operating system by writing the desired values into special
+processor registers.”</em></p>
+</blockquote>
+<h3 id="intel_pstate-operation-modes">3.2 intel_pstate Operation
+Modes</h3>
+<h4 id="active-mode-default-for-hwp-capable-processors">Active Mode
+(Default for HWP-capable processors)</h4>
+<pre><code>scaling_driver = &quot;intel_pstate&quot;
+Available governors: performance, powersave (ONLY these two)</code></pre>
+<p>In active mode, <code>intel_pstate</code> bypasses the generic
+CPUFreq governor layer entirely. The two “governors” available are
+actually internal P-state selection algorithms:</p>
+<ul>
+<li><strong><code>performance</code></strong>: Sets EPP to 0 (maximum
+performance). Restricts P-state range to upper boundary. The processor’s
+HWP logic focuses entirely on performance.</li>
+<li><strong><code>powersave</code></strong>: Allows the processor’s HWP
+logic to use the full P-state range with the EPP value set via sysfs.
+This is NOT the generic powersave — it dynamically scales based on
+utilization.</li>
+</ul>
+<h4 id="passive-mode">Passive Mode</h4>
+<pre><code>scaling_driver = &quot;intel_cpufreq&quot;
+Available governors: all generic governors (schedutil, ondemand, conservative, etc.)</code></pre>
+<p>In passive mode, <code>intel_pstate</code> acts as a regular CPUFreq
+driver, exposing the full P-state range to generic governors. This is
+required to use <code>schedutil</code> or <code>ondemand</code> with
+Intel processors.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Switch to passive mode</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> passive <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/status</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Should show: intel_cpufreq</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Now all governors are available</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># conservative ondemand userspace powersave performance schedutil</span></span></code></pre></div>
+<h4 id="switching-modes-at-boot">Switching Modes at Boot</h4>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In /etc/default/grub, add to GRUB_CMDLINE_LINUX_DEFAULT:</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Force passive mode:</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>passive</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable intel_pstate entirely (fall back to acpi-cpufreq):</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>disable</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable HWP (Hardware P-states):</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>no_hwp</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Force active mode:</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>active</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Then: sudo update-grub &amp;&amp; reboot</span></span></code></pre></div>
+<h3 id="turbo-boost-control">3.3 Turbo Boost Control</h3>
+<p>Turbo Boost allows the CPU to exceed its base frequency when thermal
+and power budgets allow. This is critical for server optimization:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check turbo status (0 = turbo enabled, 1 = turbo disabled)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/intel_pstate/no_turbo</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable turbo boost</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/no_turbo</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Enable turbo boost</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/no_turbo</span></code></pre></div>
+<p><strong>Server optimization insight:</strong> Disabling turbo reduces
+maximum single-core performance but provides: - More predictable power
+consumption (easier for capacity planning) - Lower thermal output
+(reduced cooling requirements) - More consistent performance (no thermal
+throttling cycles) - Power savings of 10-30W per socket under load</p>
+<blockquote>
+<p><strong>Source:</strong> Mark Callaghan, <a
+href="http://smalldatum.blogspot.com/2024/10/managing-cpu-frequency-for-amd-on.html">Managing
+CPU frequency for AMD on Ubuntu 22.04</a>: <em>“My solution is:
+(optional) cap the max frequency the CPU can use, disable turbo boost…
+expect your server to run fast and hot, then throttle the CPU, then
+repeat forever. That might be fine for a laptop but isn’t good for
+[servers].”</em></p>
+</blockquote>
+<h3 id="global-p-state-limits">3.4 Global P-State Limits</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set maximum performance percentage (0-100, relative to max turbo)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 80 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set minimum performance percentage</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 20 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/intel_pstate/min_perf_pct</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Per-CPU frequency limits (in KHz)</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 2400000 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 800000 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq</span></code></pre></div>
+<h3 id="hardware-p-states-hwp-speed-shift">3.5 Hardware P-States (HWP) /
+Speed Shift</h3>
+<p>Since Intel Skylake, the CPU itself can manage P-state transitions
+(Speed Shift Technology). The OS provides hints via EPP (Energy
+Performance Preference) but the hardware makes the final decision.</p>
+<p><strong>HWP advantages:</strong> - Faster P-state transitions (~1ms
+vs ~10ms with OS-driven) - Hardware has better visibility into actual
+power/thermal state - Reduces OS overhead for frequency management</p>
+<p><strong>HWP disadvantage for optimization systems:</strong> - Less
+direct control — the OS can only hint, not command - EPP is a
+preference, not a guarantee</p>
+<hr />
+<h2 id="amd-p-states-and-the-amd-pstate-driver">4. AMD P-States and the
+<code>amd-pstate</code> Driver</h2>
+<h3 id="amd-cppc-collaborative-processor-performance-control">4.1 AMD
+CPPC (Collaborative Processor Performance Control)</h3>
+<p>AMD’s modern approach uses CPPC, which provides finer-grained
+frequency management than legacy ACPI P-states. Instead of discrete
+P-state steps, CPPC allows continuous performance level
+specification.</p>
+<h3 id="amd-pstate-driver-modes">4.2 amd-pstate Driver Modes</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Driver Name</th>
+<th>Kernel Param</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Active (EPP)</strong></td>
+<td><code>amd-pstate-epp</code></td>
+<td><code>amd_pstate=active</code></td>
+<td>Hardware-autonomous, OS provides EPP hints. Default for EPYC Turin
+(Linux 6.13+).</td>
+</tr>
+<tr>
+<td><strong>Guided</strong></td>
+<td><code>amd-pstate</code></td>
+<td><code>amd_pstate=guided</code></td>
+<td>OS sets min/max performance bounds, hardware selects within
+range.</td>
+</tr>
+<tr>
+<td><strong>Passive</strong></td>
+<td><code>amd-pstate</code></td>
+<td><code>amd_pstate=passive</code></td>
+<td>OS drives frequency via generic governors. Full governor
+support.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://www.phoronix.com/news/Linux-6.13-Power-Management">Phoronix
+— Linux 6.13 PM Switches EPYC Turin To AMD P-State</a>: <em>“AMD EPYC
+9005 ‘Turin’ CPUs defaulting to the AMD P-State driver. AMD Ryzen CPUs
+since Zen 2 with ACPI CPPC support have long been using the AMD P-State
+driver by default while the AMD EPYC server processors have kept to
+using the ACPI CPUFreq driver.”</em></p>
+</blockquote>
+<h3 id="amd-epp-configuration">4.3 AMD EPP Configuration</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current EPP</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Available preferences</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_available_preferences</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># default performance balance_performance balance_power power</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Set EPP for all cores</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> balance_performance <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify with cpupower</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info</span></code></pre></div>
+<h3 id="amd-power-profiles-bios">4.4 AMD Power Profiles (BIOS)</h3>
+<p>AMD EPYC processors support Power Profile Selection in BIOS: -
+<strong>Maximum Performance</strong>: All cores at maximum frequency -
+<strong>Power Saving</strong>: Aggressive frequency reduction -
+<strong>Efficiency Mode</strong>: Balanced performance-per-watt
+optimization</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://www.phoronix.com/review/amd-epyc-pstate-efficiency">Phoronix
+— AMD EPYC P-State Efficiency Benchmarks</a>: <em>“For those wanting to
+pursue maximum power efficiency and running in the most optimal
+configuration for performance-per-Watt, AMD EPYC BIOS tunables as well
+as recent Linux kernel driver improvements can help in driving even
+greater efficiency.”</em></p>
+</blockquote>
+<h3 id="amd-turbo-boost-control">4.5 AMD Turbo Boost Control</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># AMD uses a different sysfs path for boost control</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpufreq/boost</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 = boost enabled, 0 = boost disabled</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable AMD turbo/boost</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpufreq/boost</span></code></pre></div>
+<h3 id="practical-amd-server-recommendation">4.6 Practical AMD Server
+Recommendation</h3>
+<p>Based on Red Hat’s VM tuning case study (2025) for AMD EPYC:</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://developers.redhat.com/articles/2025/08/26/vm-tuning-case-study-balancing-power-and-performance-amd-processors">Red
+Hat Developer — VM tuning case study: Power &amp; performance on AMD
+processors</a>: The study found that switching from
+<code>acpi-cpufreq</code> to <code>amd-pstate-epp</code> with
+<code>balance_performance</code> EPP yielded significant performance
+improvements with comparable or lower power consumption.</p>
+</blockquote>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended AMD EPYC server configuration</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Ensure amd-pstate is active</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Should show: amd-pstate-epp</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Set balanced performance EPP</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> balance_performance <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. If amd-pstate not active, enable via kernel param:</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># GRUB_CMDLINE_LINUX_DEFAULT=&quot;amd_pstate=active&quot;</span></span></code></pre></div>
+<hr />
+<h2 id="c-states-idle-power-optimization">5. C-States: Idle Power
+Optimization</h2>
+<h3 id="c-state-hierarchy">5.1 C-State Hierarchy</h3>
+<p>C-states control what happens when a CPU core has no instructions to
+execute. Deeper C-states save more power but take longer to wake up:</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>C-State</th>
+<th>Name</th>
+<th>What’s Off</th>
+<th>Power Savings</th>
+<th>Wake Latency</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>Active</td>
+<td>Nothing (executing)</td>
+<td>0% (baseline)</td>
+<td>0</td>
+<td>Active processing</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Halt</td>
+<td>Core clock stopped</td>
+<td>~10%</td>
+<td>~1 μs</td>
+<td>Very brief idle</td>
+</tr>
+<tr>
+<td>C1E</td>
+<td>Enhanced Halt</td>
+<td>+ reduced voltage</td>
+<td>~15%</td>
+<td>~2 μs</td>
+<td>Short idle</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Sleep</td>
+<td>+ L1/L2 flushed, clocks off</td>
+<td>~30%</td>
+<td>~50 μs</td>
+<td>Medium idle</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Deep Sleep</td>
+<td>+ core state saved, power gated</td>
+<td>~60%</td>
+<td>~100 μs</td>
+<td>Extended idle</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Deeper Sleep</td>
+<td>+ LLC may be flushed</td>
+<td>~70%</td>
+<td>~150 μs</td>
+<td>Long idle</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Deepest Sleep</td>
+<td>+ LLC must be flushed</td>
+<td>~80%</td>
+<td>~200 μs</td>
+<td>Very long idle</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://www.thomas-krenn.com/en/wiki/Processor_P-states_and_C-states">Thomas-Krenn
+Wiki — Processor P-states and C-states</a> and <a
+href="https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/xeon-e3-1200v5-vol-1-datasheet.pdf">Intel
+Xeon E3-1200 v5 Datasheet, Chapter 4: Power Management</a></p>
+</blockquote>
+<h3 id="core-c-states-vs.-package-c-states">5.2 Core C-States
+vs. Package C-States</h3>
+<ul>
+<li><strong>Core C-states (CC-states):</strong> Per-core idle states.
+Each core can independently enter different C-states.</li>
+<li><strong>Package C-states (PC-states):</strong> Whole-package idle
+states. The package can only enter a PC-state when ALL cores are in
+sufficiently deep CC-states.</li>
+</ul>
+<p><strong>Implication for server optimization:</strong> A single active
+core prevents the entire package from entering deep PC-states. Workload
+consolidation (pinning tasks to fewer cores) enables deeper package
+C-states on the remaining cores.</p>
+<h3 id="c-state-control-commands">5.3 C-State Control Commands</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># View available C-states and their latencies</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> idle-info</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output:</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># CPUidle driver: intel_idle</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># CPUidle governor: menu</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyzing CPU 0:</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   Number of idle states: 4</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#   Available idle states: POLL C1 C1E C6</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   POLL: latency:0, usage:12345, duration:0.00</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">#   C1:   latency:2, usage:67890, duration:5.00</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#   C1E:  latency:10, usage:45678, duration:20.00</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">#   C6:   latency:133, usage:23456, duration:500.00</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable a specific C-state (e.g., disable C6 on all CPUs)</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-d</span> 3  <span class="co"># Disable state index 3</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Enable a specific C-state</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-e</span> 3</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable all C-states deeper than C1 via kernel parameter</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="co"># GRUB_CMDLINE_LINUX_DEFAULT=&quot;intel_idle.max_cstate=1 processor.max_cstate=1&quot;</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current C-state residency</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/name</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/time</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/usage</span></code></pre></div>
+<h3 id="c-state-optimization-for-servers">5.4 C-State Optimization for
+Servers</h3>
+<p><strong>Latency-sensitive workloads (databases,
+trading):</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Limit to C1 only — minimal wake latency</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In /etc/default/grub:</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="va">GRUB_CMDLINE_LINUX_DEFAULT</span><span class="op">=</span><span class="st">&quot;intel_idle.max_cstate=1 processor.max_cstate=1&quot;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or at runtime:</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-D</span> 10  <span class="co"># Disable states with latency &gt; 10μs</span></span></code></pre></div>
+<p><strong>Throughput workloads (batch, analytics):</strong></p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Allow deep C-states — maximize idle power savings</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Default behavior, no changes needed</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify deep states are available:</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> idle-info</span></code></pre></div>
+<p><strong>Network-intensive workloads:</strong></p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># C-states can increase network latency (NIC interrupt wake time)</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Intel recommends limiting C-states for high-throughput networking:</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: Intel Ethernet 800 Series Linux Performance Tuning Guide</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="va">GRUB_CMDLINE_LINUX_DEFAULT</span><span class="op">=</span><span class="st">&quot;intel_idle.max_cstate=2&quot;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://edc.intel.com/content/www/us/en/design/products/ethernet/perf-tuning-guide-800-series-linux/">Intel
+Ethernet 800 Series Linux Performance Tuning Guide</a>: CPU Package
+C-State Control section recommends limiting C-states for
+latency-sensitive networking workloads.</p>
+</blockquote>
+<hr />
+<h2 id="energy-performance-preference-epp">6. Energy Performance
+Preference (EPP)</h2>
+<h3 id="what-is-epp">6.1 What Is EPP?</h3>
+<p>EPP is a hardware-level hint that tells the CPU’s internal power
+management logic how to balance performance vs. energy efficiency. It’s
+available on Intel (Skylake+) and AMD (Zen 2+) processors with HWP/CPPC
+support.</p>
+<h3 id="epp-values">6.2 EPP Values</h3>
+<table>
+<thead>
+<tr>
+<th>Named Preference</th>
+<th>Numeric Value (Intel)</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>performance</code></td>
+<td>0</td>
+<td>Maximum performance, ignore power</td>
+</tr>
+<tr>
+<td><code>balance_performance</code></td>
+<td>128</td>
+<td>Lean toward performance</td>
+</tr>
+<tr>
+<td><code>balance_power</code></td>
+<td>192</td>
+<td>Lean toward power savings</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td>255</td>
+<td>Maximum power savings</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>Platform-specific</td>
+<td>BIOS/firmware default</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://documentation.ubuntu.com/server/explanation/performance/perf-p-states/">Ubuntu
+Server Documentation — CPU Power States</a>: <em>“In general, lower EPP
+values tell a processor to favor performance while higher values tell it
+to favor lower power consumption.”</em></p>
+</blockquote>
+<h3 id="epp-configuration">6.3 EPP Configuration</h3>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current EPP for all cores</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cpu <span class="kw">in</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">dirname</span> <span class="va">$cpu</span> <span class="kw">|</span> <span class="fu">xargs</span> basename<span class="va">)</span><span class="st">: </span><span class="va">$(</span><span class="fu">cat</span> <span class="va">$cpu)</span><span class="st">&quot;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Set EPP for all cores</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> balance_performance <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Set numeric EPP value (Intel, 0-255)</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 100 <span class="kw">|</span> <span class="fu">sudo</span> tee /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Available preferences</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_available_preferences</span></code></pre></div>
+<h3 id="epp-caveats">6.4 EPP Caveats</h3>
+<ol type="1">
+<li><strong>EPP is a hint, not a command.</strong> The hardware may not
+honor it precisely.</li>
+<li><strong>EPP interacts with the governor.</strong> In
+<code>intel_pstate</code> active mode with <code>performance</code>
+governor, EPP is forced to 0 regardless of sysfs setting.</li>
+<li><strong>EPP effects vary by CPU model.</strong> The same EPP value
+may produce different behavior on different processor generations.</li>
+<li><strong>Task migration can cause inconsistency.</strong> If
+different cores have different EPP values, tasks migrated between them
+will experience different power/performance profiles.</li>
+</ol>
+<hr />
+<h2 id="production-commands-tools-reference">7. Production Commands
+&amp; Tools Reference</h2>
+<h3 id="essential-sysfs-paths">7.1 Essential sysfs Paths</h3>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Per-CPU Frequency Control ───</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/sys/devices/system/cpu/cpu</span><span class="op">&lt;</span>N<span class="op">&gt;</span>/cpufreq/</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_driver              <span class="co"># Current driver (intel_pstate, amd-pstate-epp, acpi-cpufreq)</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_governor            <span class="co"># Current governor</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_available_governors <span class="co"># Available governors</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_cur_freq            <span class="co"># Current frequency (KHz)</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_min_freq            <span class="co"># Minimum allowed frequency (KHz)</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scaling_max_freq            <span class="co"># Maximum allowed frequency (KHz)</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> cpuinfo_min_freq            <span class="co"># Hardware minimum frequency (KHz)</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> cpuinfo_max_freq            <span class="co"># Hardware maximum frequency (KHz)</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> cpuinfo_transition_latency  <span class="co"># Frequency transition time (ns)</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> energy_performance_preference        <span class="co"># EPP setting (if HWP/CPPC)</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> energy_performance_available_preferences  <span class="co"># Available EPP values</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> scaling_setspeed            <span class="co"># Set frequency (userspace governor only)</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Intel P-State Global Controls ───</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="ex">/sys/devices/system/cpu/intel_pstate/</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> status          <span class="co"># active | passive | off</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> no_turbo        <span class="co"># 0=turbo on, 1=turbo off</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> max_perf_pct    <span class="co"># Max performance % (0-100)</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> min_perf_pct    <span class="co"># Min performance % (0-100)</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> num_pstates     <span class="co"># Number of available P-states</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> turbo_pct       <span class="co"># Turbo range as % of total range</span></span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> hwp_dynamic_boost  <span class="co"># Dynamic boost for I/O-bound tasks</span></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── AMD P-State Global Controls ───</span></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a><span class="ex">/sys/devices/system/cpu/amd_pstate/</span></span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> status          <span class="co"># active | guided | passive | disable</span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> prefcore        <span class="co"># Preferred core ranking</span></span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── AMD Boost Control ───</span></span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a><span class="ex">/sys/devices/system/cpu/cpufreq/boost</span>  <span class="co"># 0=off, 1=on</span></span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── C-State Information ───</span></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a><span class="ex">/sys/devices/system/cpu/cpu</span><span class="op">&lt;</span>N<span class="op">&gt;</span>/cpuidle/</span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> state<span class="op">&lt;</span>M<span class="op">&gt;</span>/</span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── name        <span class="co"># C-state name (C1, C1E, C6, etc.)</span></span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── latency     <span class="co"># Exit latency (μs)</span></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── usage       <span class="co"># Number of times entered</span></span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── time        <span class="co"># Total time spent (μs)</span></span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── disable     <span class="co"># 0=enabled, 1=disabled</span></span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── residency   <span class="co"># Minimum residency time (μs)</span></span></code></pre></div>
+<h3 id="cpupower-tool-reference">7.2 cpupower Tool Reference</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Installation ───</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install linux-tools-common linux-tools-<span class="va">$(</span><span class="fu">uname</span> <span class="at">-r</span><span class="va">)</span>  <span class="co"># Ubuntu/Debian</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install kernel-tools                                  <span class="co"># RHEL/Fedora</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Frequency Information ───</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info                    <span class="co"># Current CPU frequency info</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info <span class="at">-p</span>                 <span class="co"># Current policy</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info <span class="at">-d</span>                 <span class="co"># Current driver</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info <span class="at">-g</span>                 <span class="co"># Current governor</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info <span class="at">-f</span>                 <span class="co"># Current frequency</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Set Governor ───</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> schedutil   <span class="co"># Set governor</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> performance</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-g</span> ondemand</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Set Frequency Limits ───</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-d</span> 1200MHz     <span class="co"># Set minimum frequency</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-u</span> 2400MHz     <span class="co"># Set maximum frequency</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower frequency-set <span class="at">-f</span> 2000MHz     <span class="co"># Set exact frequency (userspace only)</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Idle State Control ───</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> idle-info                         <span class="co"># Show C-state info</span></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-d</span> 3               <span class="co"># Disable C-state index 3</span></span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-e</span> 3               <span class="co"># Enable C-state index 3</span></span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower idle-set <span class="at">-D</span> 100             <span class="co"># Disable states with latency &gt; 100μs</span></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Monitor ───</span></span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> monitor                           <span class="co"># Real-time frequency/C-state monitoring</span></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> monitor <span class="at">-m</span> Mperf                  <span class="co"># Monitor specific module</span></span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Per-CPU Operations ───</span></span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower <span class="at">-c</span> 0-7 frequency-set <span class="at">-g</span> performance  <span class="co"># Set governor for CPUs 0-7</span></span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cpupower <span class="at">-c</span> all frequency-info                 <span class="co"># Info for all CPUs</span></span></code></pre></div>
+<h3 id="turbostat-intel-power-monitoring">7.3 turbostat — Intel Power
+Monitoring</h3>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Installation</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install linux-tools-<span class="va">$(</span><span class="fu">uname</span> <span class="at">-r</span><span class="va">)</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic monitoring (requires root)</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> turbostat <span class="at">--interval</span> 2</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Key columns:</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Avg_MHz  — Average frequency across interval</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Busy%    — CPU utilization</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Bzy_MHz  — Frequency while busy</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># TSC_MHz  — Time Stamp Counter frequency (base)</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co"># PkgWatt  — Package power consumption (Watts)</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co"># CorWatt  — Core power consumption (Watts)</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co"># C1%, C3%, C6% — Time spent in each C-state</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Monitor specific CPUs</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> turbostat <span class="at">--cpu</span> 0,1,2,3 <span class="at">--interval</span> 1</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Output to file for analysis</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> turbostat <span class="at">--interval</span> 5 <span class="at">--out</span> /tmp/turbostat.log <span class="kw">&amp;</span></span></code></pre></div>
+<h3 id="persistent-configuration">7.4 Persistent Configuration</h3>
+<h4 id="using-systemd-recommended">Using systemd (Recommended)</h4>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create /etc/systemd/system/cpu-governor.service</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">[Unit]</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="va">Description</span><span class="op">=</span>Set <span class="ex">CPU</span> Governor</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="va">After</span><span class="op">=</span>multi-user.target</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="ex">[Service]</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="va">Type</span><span class="op">=</span>oneshot</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="va">ExecStart</span><span class="op">=</span>/usr/bin/cpupower <span class="ex">frequency-set</span> <span class="at">-g</span> schedutil</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="va">RemainAfterExit</span><span class="op">=</span>yes</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="ex">[Install]</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="va">WantedBy</span><span class="op">=</span>multi-user.target</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable cpu-governor.service</span></code></pre></div>
+<h4 id="using-tuned-rhelcentos">Using TuneD (RHEL/CentOS)</h4>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install tuned</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install tuned</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Available profiles</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="ex">tuned-adm</span> list</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Key server profiles:</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co"># throughput-performance  — Max throughput, performance governor</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co"># latency-performance     — Min latency, performance governor, C-states limited</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co"># balanced                — Balance of power and performance</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="co"># powersave               — Maximum power savings</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Set profile</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tuned-adm profile throughput-performance</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="ex">tuned-adm</span> active</span></code></pre></div>
+<h4 id="using-grub-kernel-parameters">Using GRUB Kernel Parameters</h4>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /etc/default/grub — GRUB_CMDLINE_LINUX_DEFAULT additions:</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Intel P-state control</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>passive          <span class="co"># Use passive mode (enables all governors)</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>disable          <span class="co"># Disable intel_pstate, use acpi-cpufreq</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="va">intel_pstate</span><span class="op">=</span>no_hwp           <span class="co"># Disable Hardware P-states</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co"># AMD P-state control</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="va">amd_pstate</span><span class="op">=</span>active             <span class="co"># Use active (EPP) mode</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="va">amd_pstate</span><span class="op">=</span>guided             <span class="co"># Use guided mode</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="va">amd_pstate</span><span class="op">=</span>passive            <span class="co"># Use passive mode</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co"># C-state limits</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="ex">intel_idle.max_cstate=2</span>       <span class="co"># Limit Intel idle driver C-states</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="ex">processor.max_cstate=2</span>        <span class="co"># Limit ACPI processor C-states</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a><span class="va">idle</span><span class="op">=</span>poll                     <span class="co"># Disable C-states entirely (extreme latency)</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="co"># After editing:</span></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> update-grub <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> reboot</span></code></pre></div>
+<h3 id="monitoring-script-for-radiance-probes">7.5 Monitoring Script for
+Radiance Probes</h3>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># cpu_power_snapshot.sh — Collect CPU power state for Radiance probe</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage: ./cpu_power_snapshot.sh [output_file]</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="va">OUTPUT</span><span class="op">=</span><span class="va">${1</span><span class="op">:-</span>/tmp/cpu_power_snapshot.json<span class="va">}</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;{&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;timestamp&quot;: &quot;&#39;</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> +%Y-%m-%dT%H:%M:%SZ<span class="va">)</span><span class="st">&#39;&quot;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Scaling driver</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="va">DRIVER</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;unknown&quot;</span><span class="va">)</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;scaling_driver&quot;: &quot;&#39;</span><span class="va">$DRIVER</span><span class="st">&#39;&quot;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Governor</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="va">GOV</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;unknown&quot;</span><span class="va">)</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;governor&quot;: &quot;&#39;</span><span class="va">$GOV</span><span class="st">&#39;&quot;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Frequencies (KHz)</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="va">CUR</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="va">MIN</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="va">MAX</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;cur_freq_khz&quot;: &#39;</span><span class="va">$CUR</span><span class="st">&#39;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;min_freq_khz&quot;: &#39;</span><span class="va">$MIN</span><span class="st">&#39;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;max_freq_khz&quot;: &#39;</span><span class="va">$MAX</span><span class="st">&#39;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="co"># EPP</span></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a><span class="va">EPP</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;n/a&quot;</span><span class="va">)</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;epp&quot;: &quot;&#39;</span><span class="va">$EPP</span><span class="st">&#39;&quot;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Turbo</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-f</span> /sys/devices/system/cpu/intel_pstate/no_turbo <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>    <span class="va">NO_TURBO</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/intel_pstate/no_turbo<span class="va">)</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>    <span class="va">TURBO</span><span class="op">=</span><span class="va">$(</span><span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$NO_TURBO</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;0&quot;</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">&quot;true&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;false&quot;</span><span class="va">)</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="bu">[</span> <span class="ot">-f</span> /sys/devices/system/cpu/cpufreq/boost <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>    <span class="va">BOOST</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /sys/devices/system/cpu/cpufreq/boost<span class="va">)</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>    <span class="va">TURBO</span><span class="op">=</span><span class="va">$(</span><span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$BOOST</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;1&quot;</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">&quot;true&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;false&quot;</span><span class="va">)</span></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>    <span class="va">TURBO</span><span class="op">=</span><span class="st">&quot;unknown&quot;</span></span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;turbo_enabled&quot;: &#39;</span><span class="va">$TURBO</span><span class="st">&#39;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a><span class="co"># C-state residency</span></span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;cstates&quot;: [&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a><span class="va">FIRST</span><span class="op">=</span>true</span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> state_dir <span class="kw">in</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-d</span> <span class="st">&quot;</span><span class="va">$state_dir</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a>        <span class="va">NAME</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">${state_dir}</span><span class="st">name&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;unknown&quot;</span><span class="va">)</span></span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a>        <span class="va">USAGE</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">${state_dir}</span><span class="st">usage&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a>        <span class="va">TIME</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">${state_dir}</span><span class="st">time&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a>        <span class="va">LATENCY</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">${state_dir}</span><span class="st">latency&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a>        <span class="va">DISABLED</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">${state_dir}</span><span class="st">disable&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;0&quot;</span><span class="va">)</span></span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">[</span> <span class="st">&quot;</span><span class="va">$FIRST</span><span class="st">&quot;</span> <span class="ot">=</span> true <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span> <span class="va">FIRST</span><span class="op">=</span>false<span class="kw">;</span> <span class="cf">else</span> <span class="bu">echo</span> <span class="st">&#39;,&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">fi</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="at">-n</span> <span class="st">&#39;    {&quot;name&quot;:&quot;&#39;</span><span class="va">$NAME</span><span class="st">&#39;&quot;,&quot;usage&quot;:&#39;</span><span class="va">$USAGE</span><span class="st">&#39;,&quot;time_us&quot;:&#39;</span><span class="va">$TIME</span><span class="st">&#39;,&quot;latency_us&quot;:&#39;</span><span class="va">$LATENCY</span><span class="st">&#39;,&quot;disabled&quot;:&#39;</span><span class="va">$DISABLED</span><span class="st">&#39;}&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  ],&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a><span class="co"># CPU count</span></span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a><span class="va">CPU_COUNT</span><span class="op">=</span><span class="va">$(</span><span class="fu">nproc</span><span class="va">)</span></span>
+<span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;  &quot;cpu_count&quot;: &#39;</span><span class="va">$CPU_COUNT</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;}&quot;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span>
+<span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-64"><a href="#cb27-64" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;Snapshot written to </span><span class="va">$OUTPUT</span><span class="st">&quot;</span></span></code></pre></div>
+<hr />
+<h2 id="server-optimization-decision-matrix">8. Server Optimization
+Decision Matrix</h2>
+<h3 id="workload-based-governor-selection">8.1 Workload-Based Governor
+Selection</h3>
+<pre><code>                    ┌─────────────────────────────────────┐
+                    │     What is the workload type?       │
+                    └──────────────┬──────────────────────┘
+                                   │
+              ┌────────────────────┼────────────────────┐
+              ▼                    ▼                    ▼
+     Latency-Critical      Mixed/Variable         Batch/Throughput
+     (DB, trading, RT)     (web, API, k8s)        (analytics, CI)
+              │                    │                    │
+              ▼                    ▼                    ▼
+     ┌────────────┐      ┌──────────────┐     ┌──────────────┐
+     │ performance │      │  schedutil   │     │ conservative │
+     │ or          │      │  (preferred) │     │ or           │
+     │ EPP=perf    │      │  or          │     │ schedutil    │
+     │ C-state≤C1  │      │  ondemand    │     │ + deep       │
+     └────────────┘      │  EPP=bal_perf │     │ C-states     │
+                          └──────────────┘     └──────────────┘</code></pre>
+<h3 id="e-rad-optimization-levers">8.2 E-RAD Optimization Levers</h3>
+<p>For the Radiance optimization system, these are the controllable
+parameters ordered by impact:</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 13%" />
+<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lever</th>
+<th>Impact</th>
+<th>Latency Risk</th>
+<th>Reversibility</th>
+<th>Control Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Governor selection</strong></td>
+<td>High</td>
+<td>Medium</td>
+<td>Instant</td>
+<td>sysfs write</td>
+</tr>
+<tr>
+<td><strong>EPP setting</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>Instant</td>
+<td>sysfs write</td>
+</tr>
+<tr>
+<td><strong>Turbo boost on/off</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>Instant</td>
+<td>sysfs write</td>
+</tr>
+<tr>
+<td><strong>Max frequency cap</strong></td>
+<td>High</td>
+<td>Medium</td>
+<td>Instant</td>
+<td>sysfs write</td>
+</tr>
+<tr>
+<td><strong>C-state depth limit</strong></td>
+<td>Medium</td>
+<td>Low (reduces latency)</td>
+<td>Instant</td>
+<td>sysfs write or cpupower</td>
+</tr>
+<tr>
+<td><strong>Min frequency floor</strong></td>
+<td>Medium</td>
+<td>None</td>
+<td>Instant</td>
+<td>sysfs write</td>
+</tr>
+<tr>
+<td><strong>Per-core governor</strong></td>
+<td>Low-Medium</td>
+<td>Low</td>
+<td>Instant</td>
+<td>sysfs write per core</td>
+</tr>
+<tr>
+<td><strong>Scaling driver mode</strong></td>
+<td>High</td>
+<td>High</td>
+<td>Requires reboot</td>
+<td>Kernel param</td>
+</tr>
+</tbody>
+</table>
+<h3 id="optimization-profiles-for-radiance">8.3 Optimization Profiles
+for Radiance</h3>
+<h4 id="profile-maximum-performance">Profile: Maximum Performance</h4>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> performance</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/no_turbo  <span class="co"># Enable turbo</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 100 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> performance <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> idle-set <span class="at">-D</span> 10  <span class="co"># Limit C-states to C1</span></span></code></pre></div>
+<h4 id="profile-balanced-recommended-default">Profile: Balanced
+(Recommended Default)</h4>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> schedutil  <span class="co"># Or powersave on intel_pstate active</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/no_turbo  <span class="co"># Turbo on</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 100 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> balance_performance <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Allow all C-states (default)</span></span></code></pre></div>
+<h4 id="profile-power-saving">Profile: Power Saving</h4>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> schedutil  <span class="co"># Or powersave on intel_pstate active</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/no_turbo  <span class="co"># Turbo off</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 80 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> balance_power <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Allow all C-states (default)</span></span></code></pre></div>
+<h4 id="profile-aggressive-power-saving">Profile: Aggressive Power
+Saving</h4>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> schedutil</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/no_turbo  <span class="co"># Turbo off</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 60 <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> power <span class="kw">|</span> <span class="fu">tee</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/energy_performance_preference</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Allow all C-states including deepest</span></span></code></pre></div>
+<hr />
+<h2 id="quantified-energy-savings-research-case-studies">9. Quantified
+Energy Savings — Research &amp; Case Studies</h2>
+<h3 id="academic-research-summary">9.1 Academic Research Summary</h3>
+<h4 id="dvfs-power-savings-in-data-centers">DVFS Power Savings in Data
+Centers</h4>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Study</th>
+<th>Finding</th>
+<th>Savings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Krzywda et al., “Power-Performance Tradeoffs in Data Center Servers”
+(Umeå University, 2019)</td>
+<td>DVFS rarely reduces power of underloaded servers by more than 5%,
+but can limit max power of saturated servers by up to 20%</td>
+<td>5-20% depending on load</td>
+</tr>
+<tr>
+<td>Kuehn &amp; Mashaly, “DVFS-Power Management of Data Center Server
+Clusters” (Stuttgart, 2019)</td>
+<td>DVFS on job level can guarantee SLA while reducing energy; V and f
+cannot be changed independently</td>
+<td>10-30% with SLA compliance</td>
+</tr>
+<tr>
+<td>Huang et al., “Is the powersave governor really saving power?”
+(EPFL, 2024)</td>
+<td>Existing Linux governors often fall into non-optimal DVFS strategies
+for cloud workloads; CPU load metrics mislead</td>
+<td>GreenDVFS: 15-25% better than default</td>
+</tr>
+<tr>
+<td>Rattanaopas, “Energy-Efficient Per-Core DVFS for VM Management”
+(ECTI-CIT, 2025)</td>
+<td>Per-core DVFS governor outperforms Conservative, OnDemand, and
+Performance governors for parallel workloads</td>
+<td>Superior energy/Giga-instruction ratio</td>
+</tr>
+<tr>
+<td>Jelvani et al., “How to Increase Energy Efficiency with a Single
+Linux Command” (Rutgers, 2025)</td>
+<td>Simple governor/EPP changes can significantly improve energy
+efficiency</td>
+<td>Measurable with single command</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Source:</strong> Krzywda et al., <a
+href="https://arxiv.org/pdf/1903.05488">Power-Performance Tradeoffs in
+Data Center Servers: DVFS, CPU pinning, Horizontal, and Vertical
+Scaling</a>: <em>“DVFS rarely reduces the power consumption of
+underloaded servers by more than 5%, but it can be used to limit the
+maximal power consumption of a saturated server by up to 20% (at a cost
+of performance degradation).”</em></p>
+</blockquote>
+<h4 id="energy-proportional-computing">Energy-Proportional
+Computing</h4>
+<p>The foundational concept from Barroso &amp; Hölzle (Google, 2007): An
+ideal energy-proportional system should consume power proportional to
+its utilization. Real servers consume 50-60% of peak power even when
+idle.</p>
+<blockquote>
+<p><strong>Source:</strong> Sen &amp; Wood, <a
+href="https://research.cs.wisc.edu/multifacet/papers/ieeecomputer17_ep_new.pdf">Energy-Proportional
+Computing: A New Definition</a> (University of Wisconsin): <em>“Peak
+energy efficiency occurs at peak utilization and drops quickly as
+utilization decreases.”</em></p>
+</blockquote>
+<p><strong>Implication for Radiance:</strong> The gap between idle power
+and proportional power is the optimization opportunity. DVFS + C-states
+can narrow this gap by 15-40%.</p>
+<h3 id="industry-case-studies">9.2 Industry Case Studies</h3>
+<h4 id="google-data-centers">Google Data Centers</h4>
+<ul>
+<li>Google uses demand response to shift non-urgent compute tasks during
+grid stress</li>
+<li>Power oversubscription with priority-aware capping allows 20-40%
+more servers per power budget</li>
+<li>Custom power management integrated with workload scheduling</li>
+</ul>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://cloud.google.com/blog/products/infrastructure/using-demand-response-to-reduce-data-center-power-consumption">Google
+Cloud Blog — Using demand response to reduce data center power
+consumption</a> and Sakalkar et al., <a
+href="https://storage.googleapis.com/gweb-research2023-media/pubtools/5505.pdf">Data
+Center Power Oversubscription with a Medium Voltage Power Plane</a></p>
+</blockquote>
+<h4 id="proxmoxhomelab-community">Proxmox/Homelab Community</h4>
+<p>Real-world finding: Switching from <code>intel_pstate</code> to
+<code>acpi-cpufreq</code> with <code>powersave</code> governor on
+virtualization hosts reduced CPU temperature by ~10°C and power
+consumption noticeably, with minimal performance impact for typical VM
+workloads.</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://forum.proxmox.com/threads/fix-always-high-cpu-frequency-in-proxmox-host.84270/">Proxmox
+Forum — Fix always high CPU frequency</a>: <em>“I replaced the
+intel_pstate with acpi-cpufreq drive… great improvement, lower CPU
+voltage, lower temperature, yet not much noticeable performance
+impact.”</em></p>
+</blockquote>
+<h4 id="amd-epyc-9005-turin-with-amd-pstate">AMD EPYC 9005 (Turin) with
+amd-pstate</h4>
+<p>Phoronix benchmarks (2025) showed that using
+<code>amd-pstate-epp</code> with power profiles on 5th Gen EPYC achieved
+excellent performance-per-watt, with the
+<code>balance_performance</code> EPP providing near-maximum throughput
+at significantly reduced power.</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://www.phoronix.com/review/amd-epyc-pstate-efficiency">Phoronix
+— Excellent Power Efficiency With 5th Gen AMD EPYC Using amd-pstate
+&amp; Power Profiles</a></p>
+</blockquote>
+<h4 id="suse-optimization-guide-for-amd-epyc-9005">SUSE Optimization
+Guide for AMD EPYC 9005</h4>
+<p>SUSE’s best practices document for AMD EPYC 9005 with SLES 15 SP6
+provides detailed tuning guidance for computational workloads, including
+governor selection, NUMA-aware scheduling, and power profile
+configuration.</p>
+<blockquote>
+<p><strong>Source:</strong> <a
+href="https://documentation.suse.com/sbp/tuning-performance/html/SBP-AMD-EPYC-5-SLES15SP6/index.html">SUSE
+— Optimizing Linux for AMD EPYC 9005 Series Processors</a></p>
+</blockquote>
+<h3 id="quantified-savings-summary">9.3 Quantified Savings Summary</h3>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 33%" />
+<col style="width: 28%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Optimization</th>
+<th>Typical Power Savings</th>
+<th>Performance Impact</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>performance</code> → <code>schedutil</code></td>
+<td>15-30% at &lt;50% util</td>
+<td>&lt;5% throughput loss</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Disable turbo boost</td>
+<td>10-30W per socket</td>
+<td>10-25% single-thread loss</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Cap max frequency to 80%</td>
+<td>20-35% power reduction</td>
+<td>10-20% throughput loss</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>EPP <code>performance</code> → <code>balance_performance</code></td>
+<td>10-20%</td>
+<td>&lt;5%</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>EPP <code>performance</code> → <code>power</code></td>
+<td>25-40%</td>
+<td>15-30%</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Enable deep C-states (C6+)</td>
+<td>30-60% idle power</td>
+<td>+100-200μs wake latency</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Workload consolidation + C-states</td>
+<td>40-60% total</td>
+<td>Depends on consolidation</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Full DVFS optimization (E-RAD)</td>
+<td>20-45% total</td>
+<td>SLA-aware, &lt;5%</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-rad-integration-optimization-parameters">10. E-RAD
+Integration: Optimization Parameters</h2>
+<h3 id="probe-data-collection-requirements">10.1 Probe Data Collection
+Requirements</h3>
+<p>The Radiance probe should collect the following CPU power management
+data at regular intervals:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cpu_power_state&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;scaling_driver&quot;</span><span class="fu">:</span> <span class="st">&quot;intel_pstate | amd-pstate-epp | acpi-cpufreq&quot;</span><span class="fu">,</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;driver_mode&quot;</span><span class="fu">:</span> <span class="st">&quot;active | passive | guided&quot;</span><span class="fu">,</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;governor&quot;</span><span class="fu">:</span> <span class="st">&quot;performance | powersave | schedutil | ondemand | conservative | userspace&quot;</span><span class="fu">,</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;epp&quot;</span><span class="fu">:</span> <span class="st">&quot;performance | balance_performance | balance_power | power | &lt;numeric&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;turbo_enabled&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;max_perf_pct&quot;</span><span class="fu">:</span> <span class="dv">100</span><span class="fu">,</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;min_perf_pct&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;per_cpu&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;cpu_id&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;cur_freq_khz&quot;</span><span class="fu">:</span> <span class="dv">2400000</span><span class="fu">,</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;min_freq_khz&quot;</span><span class="fu">:</span> <span class="dv">800000</span><span class="fu">,</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;max_freq_khz&quot;</span><span class="fu">:</span> <span class="dv">3600000</span><span class="fu">,</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;governor&quot;</span><span class="fu">:</span> <span class="st">&quot;schedutil&quot;</span><span class="fu">,</span></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;epp&quot;</span><span class="fu">:</span> <span class="st">&quot;balance_performance&quot;</span></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cstate_config&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;max_cstate&quot;</span><span class="fu">:</span> <span class="dv">6</span><span class="fu">,</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;disabled_states&quot;</span><span class="fu">:</span> <span class="ot">[]</span><span class="fu">,</span></span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;residency&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;C0_pct&quot;</span><span class="fu">:</span> <span class="fl">45.2</span><span class="fu">,</span></span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;C1_pct&quot;</span><span class="fu">:</span> <span class="fl">10.3</span><span class="fu">,</span></span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;C1E_pct&quot;</span><span class="fu">:</span> <span class="fl">15.1</span><span class="fu">,</span></span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;C6_pct&quot;</span><span class="fu">:</span> <span class="fl">29.4</span></span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="optimization-actions-available-to-e-rad">10.2 Optimization
+Actions Available to E-RAD</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 27%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Action</th>
+<th>sysfs Path</th>
+<th>Value Range</th>
+<th>Latency</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set governor</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor</code></td>
+<td>Governor name</td>
+<td>&lt;1ms</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Set EPP</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference</code></td>
+<td>Named or 0-255</td>
+<td>&lt;1ms</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Toggle turbo</td>
+<td><code>/sys/devices/system/cpu/intel_pstate/no_turbo</code> or
+<code>.../cpufreq/boost</code></td>
+<td>0 or 1</td>
+<td>&lt;1ms</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Set max freq</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq</code></td>
+<td>KHz value</td>
+<td>&lt;1ms</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Set min freq</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpufreq/scaling_min_freq</code></td>
+<td>KHz value</td>
+<td>&lt;1ms</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Set max perf %</td>
+<td><code>/sys/devices/system/cpu/intel_pstate/max_perf_pct</code></td>
+<td>0-100</td>
+<td>&lt;1ms</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Disable C-state</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpuidle/state*/disable</code></td>
+<td>0 or 1</td>
+<td>&lt;1ms</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Set exact freq</td>
+<td><code>/sys/devices/system/cpu/cpu*/cpufreq/scaling_setspeed</code></td>
+<td>KHz (userspace only)</td>
+<td>&lt;1ms</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<h3 id="safety-constraints-for-e-rad">10.3 Safety Constraints for
+E-RAD</h3>
+<ol type="1">
+<li><strong>Never set min_freq &gt; max_freq</strong> — kernel will
+reject the write</li>
+<li><strong>Never disable all C-states</strong> — CPU will poll-wait,
+consuming maximum power</li>
+<li><strong>Governor changes reset frequency limits</strong> — re-apply
+limits after governor change</li>
+<li><strong>intel_pstate active mode limits governor choices</strong> —
+only <code>performance</code> and <code>powersave</code></li>
+<li><strong>Turbo disable is global</strong> — affects all cores
+simultaneously</li>
+<li><strong>EPP changes may not take effect immediately</strong> —
+hardware applies asynchronously</li>
+<li><strong>Some changes require root</strong> — probe must have
+appropriate privileges</li>
+<li><strong>Frequency limits are bounded by hardware</strong> — cannot
+exceed <code>cpuinfo_max_freq</code> or go below
+<code>cpuinfo_min_freq</code></li>
+</ol>
+<h3 id="recommended-e-rad-optimization-strategy">10.4 Recommended E-RAD
+Optimization Strategy</h3>
+<pre><code>Phase 1: Observe (first 5 minutes)
+  → Collect baseline: current governor, EPP, frequencies, C-state residency
+  → Measure: power consumption, CPU utilization pattern, latency metrics
+
+Phase 2: Classify Workload
+  → Latency-sensitive: high interrupt rate, low avg utilization, bursty
+  → Throughput: sustained high utilization, batch patterns
+  → Mixed: variable utilization, multiple workload types
+  → Idle: &lt;10% utilization sustained
+
+Phase 3: Apply Optimization (graduated)
+  Step 1: Set appropriate EPP (lowest risk, highest impact)
+  Step 2: Adjust governor if needed
+  Step 3: Tune turbo boost based on thermal/power budget
+  Step 4: Adjust frequency caps if power budget requires
+  Step 5: Tune C-states based on latency requirements
+
+Phase 4: Monitor &amp; Adjust
+  → Continuously monitor power, performance, thermals
+  → Roll back if SLA violations detected
+  → Learn from outcomes to improve future decisions</code></pre>
+<hr />
+<h2 id="references-sources">11. References &amp; Sources</h2>
+<h3 id="linux-kernel-documentation">Linux Kernel Documentation</h3>
+<ol type="1">
+<li><a
+href="https://kernel.org/doc/html/v5.17/admin-guide/pm/intel_pstate.html">intel_pstate
+CPU Performance Scaling Driver</a> — Official kernel docs</li>
+<li><a
+href="https://kernel.org/doc/html/latest/admin-guide/pm/cpufreq.html">CPU
+Performance Scaling (CPUFreq)</a> — Generic CPUFreq framework</li>
+<li><a
+href="https://www.kernel.org/doc/html/v5.19/admin-guide/pm/amd-pstate.html">amd-pstate
+CPU Performance Scaling Driver</a> — AMD CPPC driver</li>
+<li><a
+href="https://www.kernel.org/doc/html/v6.3/scheduler/schedutil.html">Schedutil
+Governor</a> — Scheduler-driven frequency scaling</li>
+</ol>
+<h3 id="distribution-documentation">Distribution Documentation</h3>
+<ol start="5" type="1">
+<li><a
+href="https://documentation.ubuntu.com/server/explanation/performance/perf-p-states/">Ubuntu
+Server — CPU Power States</a> — Ubuntu EPP and governor guide</li>
+<li><a
+href="https://ubuntu-server.qubitpi.org/en/latest/explanation/performance/perf-tune-cpupower/">Ubuntu
+Server — cpupower Tool</a> — cpupower usage</li>
+<li><a
+href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/monitoring_and_managing_system_status_and_performance/tuning-cpu-frequency-to-optimize-energy-consumption">Red
+Hat Enterprise Linux 8 — Tuning CPU Frequency</a> — RHEL cpupower
+guide</li>
+<li><a
+href="https://www.clearlinux.org/clear-linux-documentation/guides/maintenance/cpu-performance.html">Clear
+Linux — CPU Power and Performance</a> — Clear Linux power guide</li>
+<li><a
+href="https://documentation.suse.com/sbp/tuning-performance/html/SBP-AMD-EPYC-5-SLES15SP6/index.html">SUSE
+— Optimizing Linux for AMD EPYC 9005</a> — SUSE best practices</li>
+</ol>
+<h3 id="hardware-references">Hardware References</h3>
+<ol start="10" type="1">
+<li><a
+href="https://www.thomas-krenn.com/en/wiki/Processor_P-states_and_C-states">Thomas-Krenn
+Wiki — Processor P-states and C-states</a> — P-state/C-state
+overview</li>
+<li><a
+href="https://www.thomas-krenn.com/en/wiki/Setting_of_CPU_Governor_under_Linux">Thomas-Krenn
+Wiki — Setting of CPU Governor under Linux</a> — Governor
+configuration</li>
+<li><a
+href="https://edc.intel.com/content/www/us/en/design/products/ethernet/perf-tuning-guide-800-series-linux/">Intel
+Ethernet 800 Series — Linux Performance Tuning Guide</a> — C-state
+impact on networking</li>
+<li><a href="https://lenovopress.lenovo.com/lp0826.pdf">Lenovo Press —
+Using Cpufreq on Linux Servers to Manage Power Consumption</a> —
+Server-specific cpufreq guide</li>
+</ol>
+<h3 id="academic-papers">Academic Papers</h3>
+<ol start="14" type="1">
+<li>Krzywda et al., “Power-Performance Tradeoffs in Data Center Servers:
+DVFS, CPU pinning, Horizontal, and Vertical Scaling” — <a
+href="https://arxiv.org/pdf/1903.05488">arXiv:1903.05488</a></li>
+<li>Kuehn &amp; Mashaly, “DVFS-Power Management and Performance
+Engineering of Data Center Server Clusters” — <a
+href="https://dl.ifip.org/db/conf/wons/wons2019/141.pdf">WONS
+2019</a></li>
+<li>Huang, Costero &amp; Atienza, “Is the powersave governor really
+saving power?” — EPFL ESL, 2024</li>
+<li>Jelvani, Martin &amp; Nagarakatte, “How to Increase Energy
+Efficiency with a Single Linux Command” — <a
+href="https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/How-to-Increase-Energy-Efficiency-with/991032192741904646">Rutgers
+DCS-TR-760</a></li>
+<li>Sen &amp; Wood, “Energy-Proportional Computing: A New Definition” —
+<a
+href="https://research.cs.wisc.edu/multifacet/papers/ieeecomputer17_ep_new.pdf">UW-Madison</a></li>
+<li>Papadimitriou et al., “Adaptive Voltage/Frequency Scaling and Core
+Allocation for Balanced Energy and Performance on Multicore CPUs” — <a
+href="https://www.ceid.upatras.gr/webpages/faculty/gpapad/assets/papers/hpca2019_papadimitriou.pdf">HPCA
+2019</a></li>
+<li>Rattanaopas, “Energy-Efficient Per-Core DVFS for Virtual Machine
+Management in Cloud Data Centers” — <a
+href="https://ph01.tci-thaijo.org/index.php/ecticit/article/view/258820">ECTI-CIT
+2025</a></li>
+</ol>
+<h3 id="industry-case-studies-1">Industry &amp; Case Studies</h3>
+<ol start="21" type="1">
+<li><a
+href="https://cloud.google.com/blog/products/infrastructure/using-demand-response-to-reduce-data-center-power-consumption">Google
+Cloud — Using demand response to reduce data center power
+consumption</a></li>
+<li><a
+href="https://storage.googleapis.com/gweb-research2023-media/pubtools/5505.pdf">Google
+— Data Center Power Oversubscription</a></li>
+<li><a
+href="https://www.phoronix.com/review/amd-epyc-pstate-efficiency">Phoronix
+— AMD EPYC P-State Efficiency Benchmarks</a></li>
+<li><a
+href="https://www.phoronix.com/news/Linux-6.13-Power-Management">Phoronix
+— Linux 6.13 PM: EPYC Turin to AMD P-State</a></li>
+<li><a
+href="https://developers.redhat.com/articles/2025/08/26/vm-tuning-case-study-balancing-power-and-performance-amd-processors">Red
+Hat Developer — VM tuning case study: AMD processors</a></li>
+<li><a
+href="https://forum.proxmox.com/threads/fix-always-high-cpu-frequency-in-proxmox-host.84270/">Proxmox
+Forum — Fix always high CPU frequency</a></li>
+<li>Mark Callaghan, <a
+href="http://smalldatum.blogspot.com/2024/10/managing-cpu-frequency-for-amd-on.html">Managing
+CPU frequency for AMD on Ubuntu 22.04</a></li>
+</ol>
+<h3 id="open-source-tools">Open Source Tools</h3>
+<ol start="28" type="1">
+<li><a
+href="https://github.com/AdnanHodzic/auto-cpufreq">auto-cpufreq</a> —
+Automatic CPU frequency/governor optimizer</li>
+<li><a href="https://github.com/linrunner/TLP">TLP</a> — Advanced power
+management for Linux</li>
+<li><a
+href="https://github.com/intel/lkvs/blob/main/BM/pstate/intel_pstate_tests.sh">Intel
+LKVS — intel_pstate tests</a> — Intel’s own P-state test suite</li>
+</ol>
+<hr />
+<p><em>Document generated for ZON Radiance E-RAD Knowledge Corpus. This
+is a living document — update as kernel versions, hardware platforms,
+and research findings evolve.</em></p>
+</body>
+</html>

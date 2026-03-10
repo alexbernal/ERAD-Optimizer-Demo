@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SERVER OPTIMIZATION KNOWLEDGE CORPUS</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SERVER OPTIMIZATION KNOWLEDGE CORPUS</h1>
+</header>
+<h1 id="server-optimization-knowledge-corpus">Server Optimization
+Knowledge Corpus</h1>
+<h2
+id="the-definitive-reference-for-zon-radiance-energy-optimization">The
+Definitive Reference for ZON Radiance Energy Optimization</h2>
+<blockquote>
+<p><strong>Purpose</strong>: Comprehensive knowledge base for E-RAD
+learning and optimizer decision-making<br />
+<strong>Version</strong>: 1.0<br />
+<strong>Last Updated</strong>: March 5, 2026<br />
+<strong>Status</strong>: ACTIVE<br />
+<strong>Sources</strong>: Academic research, industry standards, vendor
+documentation, production case studies</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-cpu-power-management">CPU Power Management</a></li>
+<li><a href="#2-gpu-power-management">GPU Power Management</a></li>
+<li><a href="#3-data-center-energy-efficiency-standards">Data Center
+Energy Efficiency Standards</a></li>
+<li><a href="#4-workload-classification--detection">Workload
+Classification &amp; Detection</a></li>
+<li><a href="#5-ab-testing--statistical-validation">A/B Testing &amp;
+Statistical Validation</a></li>
+<li><a href="#6-optimization-decision-framework">Optimization Decision
+Framework</a></li>
+<li><a href="#7-quick-reference-tables">Quick Reference Tables</a></li>
+</ol>
+<hr />
+<h1 id="cpu-power-management">1. CPU Power Management</h1>
+<h2 id="linux-cpu-governors">1.1 Linux CPU Governors</h2>
+<p>CPU governors control how the processor scales frequency based on
+demand.</p>
+<h3 id="available-governors">Available Governors</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Governor</th>
+<th>Behavior</th>
+<th>Best For</th>
+<th>Energy Savings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>performance</strong></td>
+<td>Always max frequency</td>
+<td>Latency-critical workloads</td>
+<td>0% (baseline)</td>
+</tr>
+<tr>
+<td><strong>powersave</strong></td>
+<td>Always min frequency</td>
+<td>Idle/low-utilization servers</td>
+<td>15-40%</td>
+</tr>
+<tr>
+<td><strong>ondemand</strong></td>
+<td>Scales up quickly, down slowly</td>
+<td>General purpose</td>
+<td>10-20%</td>
+</tr>
+<tr>
+<td><strong>conservative</strong></td>
+<td>Scales up/down gradually</td>
+<td>Steady workloads</td>
+<td>15-25%</td>
+</tr>
+<tr>
+<td><strong>schedutil</strong></td>
+<td>Kernel scheduler-driven (modern)</td>
+<td>Modern kernels (4.7+)</td>
+<td>10-20%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="governor-selection-decision-tree">Governor Selection Decision
+Tree</h3>
+<pre><code>                    ┌─────────────────────────────────┐
+                    │ Is latency-critical (SLO &lt; 10ms)?│
+                    └───────────────┬─────────────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                   YES                             NO
+                    │                               │
+                    ▼                               ▼
+            ┌───────────────┐           ┌─────────────────────────┐
+            │  performance  │           │ Is CPU utilization &lt; 20%?│
+            └───────────────┘           └───────────────┬─────────┘
+                                                        │
+                                        ┌───────────────┴───────────────┐
+                                        │                               │
+                                       YES                             NO
+                                        │                               │
+                                        ▼                               ▼
+                                ┌───────────────┐           ┌─────────────────────┐
+                                │   powersave   │           │ Is workload steady? │
+                                └───────────────┘           └───────────┬─────────┘
+                                                                        │
+                                                        ┌───────────────┴───────────────┐
+                                                        │                               │
+                                                       YES                             NO
+                                                        │                               │
+                                                        ▼                               ▼
+                                                ┌───────────────┐               ┌───────────────┐
+                                                │ conservative  │               │   schedutil   │
+                                                └───────────────┘               └───────────────┘</code></pre>
+<h3 id="commands">Commands</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current governor</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set governor for all CPUs</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cpu <span class="kw">in</span> /sys/devices/system/cpu/cpu<span class="pp">*</span>/cpufreq/scaling_governor<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;powersave&quot;</span> <span class="op">&gt;</span> <span class="va">$cpu</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Using cpupower (recommended)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> powersave</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Check available governors</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors</span></code></pre></div>
+<h3 id="e-rad-integration">E-RAD Integration</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Threshold</th>
+<th>Recommended Governor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU utilization</td>
+<td>&lt; 10%</td>
+<td>powersave</td>
+</tr>
+<tr>
+<td>CPU utilization</td>
+<td>10-50%</td>
+<td>schedutil</td>
+</tr>
+<tr>
+<td>CPU utilization</td>
+<td>&gt; 50% + steady</td>
+<td>conservative</td>
+</tr>
+<tr>
+<td>CPU utilization</td>
+<td>&gt; 50% + bursty</td>
+<td>schedutil</td>
+</tr>
+<tr>
+<td>Latency-critical</td>
+<td>Any</td>
+<td>performance</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="p-states-and-c-states">1.2 P-States and C-States</h2>
+<h3 id="p-states-performance-states">P-States (Performance States)</h3>
+<p>P-states control CPU frequency and voltage while the CPU is
+active.</p>
+<table>
+<thead>
+<tr>
+<th>P-State</th>
+<th>Meaning</th>
+<th>Frequency</th>
+<th>Power</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Maximum performance</td>
+<td>Max</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Slightly reduced</td>
+<td>90% max</td>
+<td>High</td>
+</tr>
+<tr>
+<td>P2-Pn</td>
+<td>Progressively reduced</td>
+<td>Decreasing</td>
+<td>Decreasing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intel P-State Driver</strong> (intel_pstate):</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if intel_pstate is active</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set maximum frequency percentage (EPP - Energy Performance Preference)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 50 <span class="op">&gt;</span> /sys/devices/system/cpu/intel_pstate/max_perf_pct</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Energy Performance Bias (0=performance, 15=power saving)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Available values: performance, balance_performance, balance_power, power</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;balance_power&quot;</span> <span class="op">&gt;</span> /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference</span></code></pre></div>
+<h3 id="c-states-idle-states">C-States (Idle States)</h3>
+<p>C-states control power consumption when CPU cores are idle.</p>
+<table>
+<thead>
+<tr>
+<th>C-State</th>
+<th>Name</th>
+<th>Description</th>
+<th>Wake Latency</th>
+<th>Power Savings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>Active</td>
+<td>CPU executing</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Halt</td>
+<td>Clock stopped</td>
+<td>~1 μs</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>C1E</td>
+<td>Enhanced Halt</td>
+<td>Reduced voltage</td>
+<td>~10 μs</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Sleep</td>
+<td>L1/L2 flushed</td>
+<td>~100 μs</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Deep Sleep</td>
+<td>State saved, power gated</td>
+<td>~200 μs</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>C7+</td>
+<td>Deeper states</td>
+<td>Maximum savings</td>
+<td>~300+ μs</td>
+<td>85%+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C-State Management</strong>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check available C-states</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/name</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable a specific C-state (e.g., C6)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /sys/devices/system/cpu/cpu0/cpuidle/state4/disable</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current C-state usage</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/usage</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Kernel parameter to limit C-states</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Add to GRUB: intel_idle.max_cstate=2</span></span></code></pre></div>
+<h3 id="e-rad-c-state-guidance">E-RAD C-State Guidance</h3>
+<table>
+<thead>
+<tr>
+<th>Workload Type</th>
+<th>Recommended C-States</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency-critical (&lt;1ms)</td>
+<td>C0-C1 only</td>
+<td>Minimize wake latency</td>
+</tr>
+<tr>
+<td>Web servers (&lt;10ms SLO)</td>
+<td>C0-C3</td>
+<td>Balance latency/power</td>
+</tr>
+<tr>
+<td>Batch processing</td>
+<td>All (C0-C7+)</td>
+<td>Maximum savings</td>
+</tr>
+<tr>
+<td>Idle servers</td>
+<td>All (C0-C7+)</td>
+<td>Maximum savings</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="quantified-energy-savings">1.3 Quantified Energy Savings</h2>
+<h3 id="research-backed-numbers">Research-Backed Numbers</h3>
+<table>
+<thead>
+<tr>
+<th>Optimization</th>
+<th>Typical Savings</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>powersave on idle servers</td>
+<td>15-40%</td>
+<td>Multiple studies</td>
+</tr>
+<tr>
+<td>schedutil vs ondemand</td>
+<td>5-10%</td>
+<td>Linux kernel benchmarks</td>
+</tr>
+<tr>
+<td>Deeper C-states enabled</td>
+<td>10-30%</td>
+<td>Intel documentation</td>
+</tr>
+<tr>
+<td>DVFS (Dynamic Voltage/Frequency)</td>
+<td>20-50%</td>
+<td>Academic literature</td>
+</tr>
+<tr>
+<td>Combined CPU optimizations</td>
+<td>25-50%</td>
+<td>Google/Facebook case studies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="production-case-studies">Production Case Studies</h3>
+<p><strong>Google (2014)</strong>: - Implemented server-level power
+capping - Achieved 15% power reduction with &lt;2% performance impact -
+Used predictive models to anticipate load</p>
+<p><strong>Facebook (2016)</strong>: - Autoscale + DVFS combination -
+10-20% power savings during low-traffic periods - Per-server power
+budgets</p>
+<hr />
+<h1 id="gpu-power-management">2. GPU Power Management</h1>
+<h2 id="nvidia-gpu-management">2.1 NVIDIA GPU Management</h2>
+<h3 id="power-limit-control">Power Limit Control</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current power limit</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-q</span> <span class="at">-d</span> POWER</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set power limit (in watts) - requires root</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-pl</span> 200  <span class="co"># Set to 200W</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Set power limit for specific GPU</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-i</span> 0 <span class="at">-pl</span> 200</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Query supported power range</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-q</span> <span class="at">-d</span> POWER <span class="kw">|</span> <span class="fu">grep</span> <span class="st">&quot;Power Limit&quot;</span></span></code></pre></div>
+<h3 id="power-limit-guidelines">Power Limit Guidelines</h3>
+<table>
+<thead>
+<tr>
+<th>GPU State</th>
+<th>Recommended Power Limit</th>
+<th>Expected Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle (0-10% util)</td>
+<td>50-60% of TDP</td>
+<td>40-50% power savings</td>
+</tr>
+<tr>
+<td>Light load (10-50%)</td>
+<td>70-80% of TDP</td>
+<td>20-30% power savings</td>
+</tr>
+<tr>
+<td>Heavy load (50-90%)</td>
+<td>90-100% of TDP</td>
+<td>Minimal savings</td>
+</tr>
+<tr>
+<td>Full load (&gt;90%)</td>
+<td>100% of TDP</td>
+<td>Don’t limit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="persistence-mode">Persistence Mode</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Enable persistence mode (recommended for servers)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-pm</span> 1</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check persistence mode status</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-q</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">&quot;Persistence Mode&quot;</span></span></code></pre></div>
+<p><strong>Why Persistence Mode Matters</strong>: - Without: GPU driver
+unloads between jobs → high restart latency - With: Driver stays loaded
+→ faster job starts, stable power management - <strong>Always enable for
+production servers</strong></p>
+<h3 id="clock-management">Clock Management</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lock clocks to specific frequency (for consistent performance)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-lgc</span> 1200,1200  <span class="co"># Lock to 1200 MHz</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset to default (auto-scaling)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-rgc</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Application clock settings</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-ac</span> 5001,1590  <span class="co"># Set memory,graphics clocks</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Query available clocks</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-q</span> <span class="at">-d</span> SUPPORTED_CLOCKS</span></code></pre></div>
+<h3 id="e-rad-gpu-optimization-matrix">E-RAD GPU Optimization
+Matrix</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 25%" />
+<col style="width: 26%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>GPU Utilization</th>
+<th>Memory Bandwidth</th>
+<th>Recommended Action</th>
+<th>Expected Savings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;10%</td>
+<td>&lt;10%</td>
+<td>Power limit to 50% TDP</td>
+<td>40-50%</td>
+</tr>
+<tr>
+<td>10-30%</td>
+<td>Any</td>
+<td>Power limit to 70% TDP</td>
+<td>20-30%</td>
+</tr>
+<tr>
+<td>30-70%</td>
+<td>&lt;50%</td>
+<td>Power limit to 85% TDP</td>
+<td>10-15%</td>
+</tr>
+<tr>
+<td>&gt;70%</td>
+<td>Any</td>
+<td>No limit</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="amd-gpu-management-rocm">2.2 AMD GPU Management (ROCm)</h2>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List GPUs</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">-a</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set power cap (in watts)</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">--setpoweroverdrive</span> 200</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Check current power</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">--showpower</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Set fan speed (percentage)</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">--setfan</span> 70</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset to defaults</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">--resetfans</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ex">rocm-smi</span> <span class="at">--resetpoweroverdrive</span></span></code></pre></div>
+<hr />
+<h2 id="gpu-power-capping-research">2.3 GPU Power Capping Research</h2>
+<h3 id="key-findings">Key Findings</h3>
+<p><strong>MIT Study (2021)</strong> - Power Capping for DNN Training: -
+20% power reduction possible with &lt;5% training time increase - Sweet
+spot at 80-90% of TDP for most workloads - Memory-bound workloads more
+tolerant of power capping</p>
+<p><strong>NVIDIA Research (2020)</strong> - Data Center GPU Efficiency:
+- 30W reduction per GPU with minimal performance impact - Persistence
+mode essential for consistent measurements - Temperature affects power
+efficiency (cooler = more efficient)</p>
+<h3 id="safe-power-capping-rules">Safe Power Capping Rules</h3>
+<pre><code>IF gpu_utilization &lt; 20% AND gpu_memory_used &lt; 20%:
+    SAFE to reduce power limit to 50-60%
+    
+ELIF gpu_utilization &lt; 50% OR gpu_memory_bandwidth &lt; 50%:
+    SAFE to reduce power limit to 70-80%
+    
+ELIF training_job AND not_final_epoch:
+    CAUTIOUS reduction to 85-90%
+    
+ELSE:
+    DO NOT reduce power limit</code></pre>
+<hr />
+<h1 id="data-center-energy-efficiency-standards">3. Data Center Energy
+Efficiency Standards</h1>
+<h2 id="pue-power-usage-effectiveness">3.1 PUE (Power Usage
+Effectiveness)</h2>
+<h3 id="definition">Definition</h3>
+<pre><code>PUE = Total Facility Energy / IT Equipment Energy</code></pre>
+<table>
+<thead>
+<tr>
+<th>PUE Value</th>
+<th>Rating</th>
+<th>Industry Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.0+</td>
+<td>Poor</td>
+<td>Legacy data centers</td>
+</tr>
+<tr>
+<td>2.0-2.5</td>
+<td>Average</td>
+<td>Typical enterprise</td>
+</tr>
+<tr>
+<td>1.5-2.0</td>
+<td>Good</td>
+<td>Modern facilities</td>
+</tr>
+<tr>
+<td>1.2-1.5</td>
+<td>Excellent</td>
+<td>Best-in-class</td>
+</tr>
+<tr>
+<td>1.0-1.2</td>
+<td>World-class</td>
+<td>Hyperscalers (Google, Facebook)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-zon-radiance-impacts">What ZON Radiance Impacts</h3>
+<p>ZON Radiance primarily affects <strong>IT Equipment Energy</strong>
+(the denominator):</p>
+<pre><code>PUE = (Cooling + Power Distribution + Lighting + IT Equipment) / IT Equipment
+
+If IT Equipment goes DOWN, PUE goes UP (worse).
+If IT Equipment stays same but does MORE work, effective PUE improves.</code></pre>
+<p><strong>Key Insight</strong>: ZON Radiance improves <strong>energy
+efficiency</strong> (work per watt), not raw PUE.</p>
+<h3 id="metrics-zon-radiance-tracks">Metrics ZON Radiance Tracks</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Energy Efficiency</td>
+<td>Useful work / Energy consumed</td>
+<td>Maximize</td>
+</tr>
+<tr>
+<td>Power Proportionality</td>
+<td>Power scales with utilization</td>
+<td>Achieve</td>
+</tr>
+<tr>
+<td>Carbon Intensity</td>
+<td>kg CO2 / kWh</td>
+<td>Minimize</td>
+</tr>
+<tr>
+<td>Savings Rate</td>
+<td>% energy reduction vs baseline</td>
+<td>15-25%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="industry-standards">3.2 Industry Standards</h2>
+<h3 id="epa-energy-star-for-data-centers">EPA ENERGY STAR for Data
+Centers</h3>
+<p>Requirements: - PUE ≤ 1.5 (or top 25% of facilities) - Power metering
+at rack level - Documented efficiency practices - Annual reporting</p>
+<h3 id="the-green-grid">The Green Grid</h3>
+<p>Best practices: - Measure PUE monthly minimum - Track partial PUE
+(pPUE) by area - Implement hot/cold aisle containment - Optimize airflow
+management</p>
+<h3 id="eu-code-of-conduct-for-data-centre-energy-efficiency">EU Code of
+Conduct for Data Centre Energy Efficiency</h3>
+<p>Voluntary requirements: - IT equipment efficiency targets - Power
+management policies required - Monitoring and reporting obligations -
+Renewable energy commitments</p>
+<hr />
+<h2 id="hyperscaler-case-studies">3.3 Hyperscaler Case Studies</h2>
+<h3 id="google">Google</h3>
+<ul>
+<li>PUE: 1.10 (average across fleet)</li>
+<li>Techniques:
+<ul>
+<li>Machine learning for cooling optimization (40% reduction)</li>
+<li>Server-level power capping</li>
+<li>Custom-designed efficient servers</li>
+<li>Free cooling where possible</li>
+</ul></li>
+</ul>
+<h3 id="microsoft-azure">Microsoft Azure</h3>
+<ul>
+<li>PUE: 1.12 (newest facilities)</li>
+<li>Techniques:
+<ul>
+<li>Underwater data centers (Project Natick)</li>
+<li>AI-driven cooling</li>
+<li>Hydrogen fuel cells for backup</li>
+</ul></li>
+</ul>
+<h3 id="meta-facebook">Meta (Facebook)</h3>
+<ul>
+<li>PUE: 1.10 (Prineville)</li>
+<li>Techniques:
+<ul>
+<li>Open Compute Project hardware</li>
+<li>Evaporative cooling</li>
+<li>Custom power distribution</li>
+</ul></li>
+</ul>
+<hr />
+<h1 id="workload-classification-detection">4. Workload Classification
+&amp; Detection</h1>
+<h2 id="workload-taxonomy">4.1 Workload Taxonomy</h2>
+<h3 id="primary-classifications">Primary Classifications</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 40%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>Characteristics</th>
+<th>Detection Signals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU-bound</strong></td>
+<td>High CPU, low I/O wait</td>
+<td>CPU% &gt; 70%, iowait &lt; 5%</td>
+</tr>
+<tr>
+<td><strong>Memory-bound</strong></td>
+<td>High memory bandwidth</td>
+<td>Memory bandwidth &gt; 60%, CPU stalls</td>
+</tr>
+<tr>
+<td><strong>I/O-bound</strong></td>
+<td>High disk/network I/O</td>
+<td>iowait &gt; 20%, low CPU%</td>
+</tr>
+<tr>
+<td><strong>GPU-bound</strong></td>
+<td>High GPU utilization</td>
+<td>GPU% &gt; 70%</td>
+</tr>
+<tr>
+<td><strong>Idle</strong></td>
+<td>Low everything</td>
+<td>CPU &lt; 10%, no active processes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detailed-classification-matrix">Detailed Classification
+Matrix</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                      WORKLOAD CLASSIFICATION MATRIX                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  CPU Utilization                                                            │
+│       │                                                                     │
+│  HIGH │  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐              │
+│  &gt;70% │  │ CPU-BOUND   │   │  BALANCED   │   │  GPU-BOUND  │              │
+│       │  │             │   │  COMPUTE    │   │  + CPU      │              │
+│       │  │ Optimize:   │   │             │   │             │              │
+│       │  │ P-states    │   │ Optimize:   │   │ Optimize:   │              │
+│       │  │ careful     │   │ Both CPU    │   │ GPU power   │              │
+│       │  └─────────────┘   │ and GPU     │   │ primarily   │              │
+│       │                    └─────────────┘   └─────────────┘              │
+│  MED  │  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐              │
+│ 20-70%│  │ MEMORY or   │   │  MIXED      │   │  GPU-BOUND  │              │
+│       │  │ I/O BOUND   │   │  WORKLOAD   │   │             │              │
+│       │  │             │   │             │   │ Optimize:   │              │
+│       │  │ Check iowait│   │ Apply       │   │ GPU power   │              │
+│       │  │ &amp; mem BW    │   │ conservative│   │ limit safe  │              │
+│       │  └─────────────┘   │ settings    │   └─────────────┘              │
+│       │                    └─────────────┘                                 │
+│  LOW  │  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐              │
+│  &lt;20% │  │    IDLE     │   │  GPU-ONLY   │   │ GPU-BOUND   │              │
+│       │  │             │   │  WORKLOAD   │   │ (light)     │              │
+│       │  │ Optimize:   │   │             │   │             │              │
+│       │  │ Aggressive  │   │ Optimize:   │   │ Optimize:   │              │
+│       │  │ power save  │   │ CPU to min  │   │ Reduce GPU  │              │
+│       │  └─────────────┘   │ GPU active  │   │ power limit │              │
+│       │                    └─────────────┘   └─────────────┘              │
+│       └─────────────────────────────────────────────────────────────────── │
+│                 LOW              MEDIUM              HIGH                   │
+│                &lt;30%             30-70%              &gt;70%                    │
+│                         GPU Utilization                                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="detection-methods">4.2 Detection Methods</h2>
+<h3 id="metric-thresholds">Metric Thresholds</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify_workload(metrics):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    cpu <span class="op">=</span> metrics[<span class="st">&#39;cpu_percent&#39;</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    gpu <span class="op">=</span> metrics[<span class="st">&#39;gpu_percent&#39;</span>] <span class="kw">or</span> <span class="dv">0</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    iowait <span class="op">=</span> metrics[<span class="st">&#39;iowait_percent&#39;</span>]</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    mem_bw <span class="op">=</span> metrics[<span class="st">&#39;memory_bandwidth_percent&#39;</span>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Idle detection (highest priority)</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> cpu <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">and</span> gpu <span class="op">&lt;</span> <span class="dv">10</span>:</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;IDLE&#39;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># GPU-bound detection</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> gpu <span class="op">&gt;</span> <span class="dv">70</span>:</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;GPU_BOUND&#39;</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CPU-bound detection</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> cpu <span class="op">&gt;</span> <span class="dv">70</span> <span class="kw">and</span> iowait <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;CPU_BOUND&#39;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># I/O-bound detection</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> iowait <span class="op">&gt;</span> <span class="dv">20</span>:</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;IO_BOUND&#39;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Memory-bound detection</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mem_bw <span class="op">&gt;</span> <span class="dv">60</span> <span class="kw">and</span> cpu <span class="op">&lt;</span> <span class="dv">70</span>:</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;MEMORY_BOUND&#39;</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Default</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&#39;MIXED&#39;</span></span></code></pre></div>
+<h3 id="time-of-day-patterns">Time-of-Day Patterns</h3>
+<table>
+<thead>
+<tr>
+<th>Time Window</th>
+<th>Typical Pattern</th>
+<th>Optimization Opportunity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00-06:00</td>
+<td>Batch jobs, low interactive</td>
+<td>Aggressive power saving</td>
+</tr>
+<tr>
+<td>06:00-09:00</td>
+<td>Ramp up</td>
+<td>Prepare for load</td>
+</tr>
+<tr>
+<td>09:00-12:00</td>
+<td>Peak morning</td>
+<td>Performance priority</td>
+</tr>
+<tr>
+<td>12:00-14:00</td>
+<td>Slight dip</td>
+<td>Moderate savings possible</td>
+</tr>
+<tr>
+<td>14:00-18:00</td>
+<td>Sustained high</td>
+<td>Performance priority</td>
+</tr>
+<tr>
+<td>18:00-22:00</td>
+<td>Wind down</td>
+<td>Increasing savings</td>
+</tr>
+<tr>
+<td>22:00-00:00</td>
+<td>Night processing</td>
+<td>Batch optimization</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="optimization-strategies-by-workload">4.3 Optimization Strategies
+by Workload</h2>
+<h3 id="cpu-bound-workloads">CPU-Bound Workloads</h3>
+<pre><code>Recommendations:
+- Governor: schedutil or conservative (NOT powersave)
+- P-states: Allow full range
+- C-states: Limit to C1/C1E (minimize wake latency)
+- Expected savings: 5-15%
+
+Commands:
+cpupower frequency-set -g schedutil
+echo 2 &gt; /sys/devices/system/cpu/cpu*/cpuidle/state3/disable</code></pre>
+<h3 id="gpu-bound-workloads">GPU-Bound Workloads</h3>
+<pre><code>Recommendations:
+- CPU: Can use powersave (CPU not bottleneck)
+- GPU: Active management based on utilization
+- Power limit: Dynamic based on GPU%
+
+Commands:
+cpupower frequency-set -g powersave
+nvidia-smi -pl $(calculate_optimal_power_limit)</code></pre>
+<h3 id="idle-servers">Idle Servers</h3>
+<pre><code>Recommendations:
+- Governor: powersave
+- C-states: Enable all (C6+)
+- GPU: Power limit to 50% TDP
+- Expected savings: 30-50%
+
+Commands:
+cpupower frequency-set -g powersave
+nvidia-smi -pl 100  # Assuming 200W TDP</code></pre>
+<h3 id="io-bound-workloads">I/O-Bound Workloads</h3>
+<pre><code>Recommendations:
+- Governor: powersave (CPU waiting on I/O anyway)
+- C-states: Enable deep states
+- Focus: I/O scheduler optimization instead
+
+Commands:
+cpupower frequency-set -g powersave
+echo mq-deadline &gt; /sys/block/sda/queue/scheduler</code></pre>
+<hr />
+<h1 id="ab-testing-statistical-validation">5. A/B Testing &amp;
+Statistical Validation</h1>
+<h2 id="experiment-design">5.1 Experiment Design</h2>
+<h3 id="infrastructure-ab-testing-vs-web-ab-testing">Infrastructure A/B
+Testing vs Web A/B Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Web A/B</th>
+<th>Infrastructure A/B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample size</td>
+<td>Millions of users</td>
+<td>Tens of servers</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td>Click rates</td>
+<td>Power, performance</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Days</td>
+<td>Hours to days</td>
+</tr>
+<tr>
+<td>Noise sources</td>
+<td>User behavior</td>
+<td>Workload variation</td>
+</tr>
+<tr>
+<td>Rollback cost</td>
+<td>Low</td>
+<td>Medium-high</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experiment-structure">Experiment Structure</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                         A/B EXPERIMENT STRUCTURE                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  PHASE 1: BASELINE COLLECTION (5-15 minutes)                                │
+│  ─────────────────────────────────────────────                              │
+│  • Measure: Power (W), CPU%, Latency (ms), Throughput                       │
+│  • Both control and treatment groups measured                               │
+│  • Establish pre-experiment similarity                                       │
+│                                                                             │
+│  PHASE 2: APPLY TREATMENT                                                   │
+│  ─────────────────────────────                                              │
+│  • Apply optimization to treatment group only                               │
+│  • Control group unchanged                                                  │
+│  • Wait for stabilization (1-2 minutes)                                     │
+│                                                                             │
+│  PHASE 3: TREATMENT COLLECTION (5-15 minutes)                               │
+│  ─────────────────────────────────────────────                              │
+│  • Measure same metrics on both groups                                      │
+│  • Ensure sufficient samples for statistical power                          │
+│                                                                             │
+│  PHASE 4: STATISTICAL ANALYSIS                                              │
+│  ──────────────────────────────                                             │
+│  • Compare treatment vs control                                             │
+│  • Calculate effect size and p-value                                        │
+│  • Make decision                                                            │
+│                                                                             │
+│  PHASE 5: DECISION &amp; ROLLOUT                                                │
+│  ─────────────────────────────                                              │
+│  • Winner: Roll out to all similar servers                                  │
+│  • No winner: Revert treatment group, record learning                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="statistical-methods">5.2 Statistical Methods</h2>
+<h3 id="welchs-t-test-primary-method">Welch’s t-test (Primary
+Method)</h3>
+<p>For comparing means when variances may differ:</p>
+<pre><code>t = (x̄₁ - x̄₂) / √(s₁²/n₁ + s₂²/n₂)
+
+Where:
+- x̄₁, x̄₂ = sample means
+- s₁², s₂² = sample variances
+- n₁, n₂ = sample sizes</code></pre>
+<p><strong>Python Implementation</strong>:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_groups(control, treatment):</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    t_stat, p_value <span class="op">=</span> stats.ttest_ind(control, treatment, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    effect_size <span class="op">=</span> (treatment.mean() <span class="op">-</span> control.mean()) <span class="op">/</span> control.std()</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;t_statistic&#39;</span>: t_stat,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;p_value&#39;</span>: p_value,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;effect_size&#39;</span>: effect_size,</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;significant&#39;</span>: p_value <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<h3 id="decision-criteria">Decision Criteria</h3>
+<table>
+<thead>
+<tr>
+<th>p-value</th>
+<th>Effect Size (Cohen’s d)</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0.05</td>
+<td>&gt; 0.2 (small)</td>
+<td>Significant, consider rollout</td>
+</tr>
+<tr>
+<td>&lt; 0.05</td>
+<td>&gt; 0.5 (medium)</td>
+<td>Significant, recommend rollout</td>
+</tr>
+<tr>
+<td>&lt; 0.05</td>
+<td>&gt; 0.8 (large)</td>
+<td>Highly significant, strong rollout</td>
+</tr>
+<tr>
+<td>≥ 0.05</td>
+<td>Any</td>
+<td>Not significant, do not rollout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="minimum-sample-sizes">Minimum Sample Sizes</h3>
+<p>For detecting a 10% power reduction with 80% statistical power:</p>
+<table>
+<thead>
+<tr>
+<th>Variance (CV)</th>
+<th>Minimum Samples per Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low (10%)</td>
+<td>16 measurements</td>
+</tr>
+<tr>
+<td>Medium (20%)</td>
+<td>64 measurements</td>
+</tr>
+<tr>
+<td>High (30%)</td>
+<td>144 measurements</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of Thumb</strong>: Collect at least <strong>5 minutes of
+1-second samples</strong> (300 samples) per group.</p>
+<hr />
+<h2 id="handling-confounding-variables">5.3 Handling Confounding
+Variables</h2>
+<h3 id="time-of-day-effects">Time-of-Day Effects</h3>
+<p><strong>Problem</strong>: Workload varies by time, confounding power
+measurements.</p>
+<p><strong>Solution</strong>: 1. Run experiments at same time of day 2.
+Use paired measurements (same time windows) 3. Normalize by
+utilization</p>
+<h3 id="workload-variation">Workload Variation</h3>
+<p><strong>Problem</strong>: Different workloads running during
+measurement.</p>
+<p><strong>Solution</strong>: 1. Ensure control and treatment have
+similar workload 2. Use covariate adjustment (ANCOVA) 3. Block by
+workload type</p>
+<h3 id="temperature-effects">Temperature Effects</h3>
+<p><strong>Problem</strong>: Power consumption varies with
+temperature.</p>
+<p><strong>Solution</strong>: 1. Include temperature as covariate 2.
+Ensure similar ambient conditions 3. Wait for thermal equilibrium after
+changes</p>
+<hr />
+<h2 id="sequential-testing-optional">5.4 Sequential Testing
+(Optional)</h2>
+<p>For faster decisions when effect is large:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sequential_test(samples_control, samples_treatment, alpha<span class="op">=</span><span class="fl">0.05</span>, beta<span class="op">=</span><span class="fl">0.2</span>):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">    O&#39;Brien-Fleming stopping boundaries for sequential testing.</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Allows early stopping if effect is clearly significant.</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Simplified: actual boundaries depend on number of looks</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    interim_results <span class="op">=</span> compare_groups(samples_control, samples_treatment)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Very conservative early stopping (p &lt; 0.001)</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> interim_results[<span class="st">&#39;p_value&#39;</span>] <span class="op">&lt;</span> <span class="fl">0.001</span>:</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;STOP_SIGNIFICANT&#39;</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Clear no-effect (p &gt; 0.5 with large sample)</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> interim_results[<span class="st">&#39;p_value&#39;</span>] <span class="op">&gt;</span> <span class="fl">0.5</span> <span class="kw">and</span> <span class="bu">len</span>(samples_control) <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;STOP_NOT_SIGNIFICANT&#39;</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&#39;CONTINUE&#39;</span></span></code></pre></div>
+<hr />
+<h1 id="optimization-decision-framework">6. Optimization Decision
+Framework</h1>
+<h2 id="e-rad-decision-flow">6.1 E-RAD Decision Flow</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                     E-RAD OPTIMIZATION DECISION FLOW                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  INPUT: Server metrics (CPU%, GPU%, memory, power, temperature)             │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ STEP 1: CLASSIFY WORKLOAD                                            │   │
+│  │ → Idle / CPU-bound / GPU-bound / I/O-bound / Mixed                   │   │
+│  └───────────────────────────────────┬─────────────────────────────────┘   │
+│                                      │                                      │
+│  ┌───────────────────────────────────▼─────────────────────────────────┐   │
+│  │ STEP 2: QUERY E-RAD EFFECTIVENESS SCORES                             │   │
+│  │ → For this workload type, what has worked before?                    │   │
+│  │ → What should we avoid? (failure registry)                           │   │
+│  └───────────────────────────────────┬─────────────────────────────────┘   │
+│                                      │                                      │
+│  ┌───────────────────────────────────▼─────────────────────────────────┐   │
+│  │ STEP 3: RANK AVAILABLE OPTIMIZATIONS                                 │   │
+│  │ → Score = effectiveness × (1 - failure_risk)                         │   │
+│  │ → Filter by safety constraints                                       │   │
+│  └───────────────────────────────────┬─────────────────────────────────┘   │
+│                                      │                                      │
+│  ┌───────────────────────────────────▼─────────────────────────────────┐   │
+│  │ STEP 4: SELECT TOP OPTION OR EXPERIMENT                              │   │
+│  │ → High confidence (&gt;80%): Apply directly                             │   │
+│  │ → Medium confidence (50-80%): Run A/B experiment                     │   │
+│  │ → Low confidence (&lt;50%): Skip or explore cautiously                  │   │
+│  └───────────────────────────────────┬─────────────────────────────────┘   │
+│                                      │                                      │
+│  ┌───────────────────────────────────▼─────────────────────────────────┐   │
+│  │ STEP 5: EXECUTE AND RECORD                                           │   │
+│  │ → Apply optimization via Probe MCP                                   │   │
+│  │ → Measure outcome                                                    │   │
+│  │ → Update E-RAD effectiveness scores                                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  OUTPUT: Optimization applied (or not) + Learning recorded                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr />
+<h2 id="safety-constraints">6.2 Safety Constraints</h2>
+<h3 id="hard-constraints-never-violate">Hard Constraints (Never
+Violate)</h3>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 20%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature</td>
+<td>Don’t optimize if temp &gt; 85°C</td>
+<td>Risk of thermal throttling/damage</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Don’t reduce power if SLO violation active</td>
+<td>Fix performance first</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Don’t change if server unstable</td>
+<td>Avoid cascading failures</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>Max 1 optimization per 15 minutes</td>
+<td>Allow stabilization</td>
+</tr>
+</tbody>
+</table>
+<h3 id="soft-constraints-prefer-to-follow">Soft Constraints (Prefer to
+Follow)</h3>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 19%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+<th>Flexibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business hours</td>
+<td>Conservative during peak</td>
+<td>Can override if clearly safe</td>
+</tr>
+<tr>
+<td>Recent changes</td>
+<td>Wait 30 min after any change</td>
+<td>Can override for rollback</td>
+</tr>
+<tr>
+<td>Cluster coordination</td>
+<td>Don’t optimize &gt;10% of cluster at once</td>
+<td>Can override for urgent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="rollback-strategy">6.3 Rollback Strategy</h2>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_optimization_with_rollback(server, optimization, timeout_seconds<span class="op">=</span><span class="dv">300</span>):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Apply optimization with automatic rollback on failure.</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Record baseline state</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    baseline <span class="op">=</span> record_current_state(server)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Apply optimization</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    apply_optimization(server, optimization)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Monitor for timeout period</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> time.time()</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> time.time() <span class="op">-</span> start <span class="op">&lt;</span> timeout_seconds:</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>        current <span class="op">=</span> get_current_metrics(server)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Check for immediate failures</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> current[<span class="st">&#39;errors&#39;</span>] <span class="op">&gt;</span> baseline[<span class="st">&#39;errors&#39;</span>] <span class="op">*</span> <span class="dv">2</span>:</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>            rollback(server, baseline)</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>            record_failure(optimization, <span class="st">&#39;error_spike&#39;</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Check for performance degradation</span></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> current[<span class="st">&#39;latency_p99&#39;</span>] <span class="op">&gt;</span> baseline[<span class="st">&#39;latency_p99&#39;</span>] <span class="op">*</span> <span class="fl">1.5</span>:</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>            rollback(server, baseline)</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>            record_failure(optimization, <span class="st">&#39;latency_degradation&#39;</span>)</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>        time.sleep(<span class="dv">10</span>)</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Success - record learning</span></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>    record_success(optimization, baseline, current)</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span></code></pre></div>
+<hr />
+<h1 id="quick-reference-tables">7. Quick Reference Tables</h1>
+<h2 id="cpu-governor-quick-reference">7.1 CPU Governor Quick
+Reference</h2>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 33%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Governor</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle server</td>
+<td>powersave</td>
+<td><code>cpupower frequency-set -g powersave</code></td>
+</tr>
+<tr>
+<td>Web server (SLO &lt;10ms)</td>
+<td>performance</td>
+<td><code>cpupower frequency-set -g performance</code></td>
+</tr>
+<tr>
+<td>Batch processing</td>
+<td>schedutil</td>
+<td><code>cpupower frequency-set -g schedutil</code></td>
+</tr>
+<tr>
+<td>Mixed workload</td>
+<td>schedutil</td>
+<td><code>cpupower frequency-set -g schedutil</code></td>
+</tr>
+<tr>
+<td>Database server</td>
+<td>conservative</td>
+<td><code>cpupower frequency-set -g conservative</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="gpu-power-limit-quick-reference">7.2 GPU Power Limit Quick
+Reference</h2>
+<table>
+<thead>
+<tr>
+<th>GPU Utilization</th>
+<th>Recommended Power Limit</th>
+<th>nvidia-smi Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;10% (idle)</td>
+<td>50% TDP</td>
+<td><code>nvidia-smi -pl &lt;TDP*0.5&gt;</code></td>
+</tr>
+<tr>
+<td>10-30%</td>
+<td>70% TDP</td>
+<td><code>nvidia-smi -pl &lt;TDP*0.7&gt;</code></td>
+</tr>
+<tr>
+<td>30-70%</td>
+<td>85% TDP</td>
+<td><code>nvidia-smi -pl &lt;TDP*0.85&gt;</code></td>
+</tr>
+<tr>
+<td>&gt;70%</td>
+<td>100% TDP</td>
+<td><code>nvidia-smi -pl &lt;TDP&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="expected-energy-savings">7.3 Expected Energy Savings</h2>
+<table>
+<thead>
+<tr>
+<th>Optimization</th>
+<th>Typical Savings</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>powersave on idle</td>
+<td>15-40%</td>
+<td>High</td>
+</tr>
+<tr>
+<td>GPU power limit (idle GPU)</td>
+<td>30-50%</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Deep C-states</td>
+<td>10-30%</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Combined optimizations</td>
+<td>25-50%</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Night mode (aggressive)</td>
+<td>30-60%</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<h2 id="risk-assessment-quick-reference">7.4 Risk Assessment Quick
+Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Risk Level</th>
+<th>When to Apply</th>
+<th>Requires Experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOW</td>
+<td>E-RAD confidence &gt;80%, proven strategy</td>
+<td>No</td>
+</tr>
+<tr>
+<td>MEDIUM</td>
+<td>E-RAD confidence 50-80%</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td>HIGH</td>
+<td>E-RAD confidence &lt;50% or new strategy</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>CRITICAL</td>
+<td>Untested on this server type</td>
+<td>Required + approval</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="appendix-a-commands-cheatsheet">Appendix A: Commands
+Cheatsheet</h1>
+<h2 id="cpu">CPU</h2>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># View current settings</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-info</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Change governor</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-g</span> <span class="op">&lt;</span>governor<span class="op">&gt;</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Set frequency limits</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="ex">cpupower</span> frequency-set <span class="at">-d</span> <span class="op">&lt;</span>min_freq<span class="op">&gt;</span> -u <span class="op">&lt;</span>max_freq<span class="op">&gt;</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co"># C-state control</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="pp">*</span>/name</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /sys/devices/system/cpu/cpu0/cpuidle/state<span class="op">&lt;</span>N<span class="op">&gt;</span>/disable</span></code></pre></div>
+<h2 id="gpu-nvidia">GPU (NVIDIA)</h2>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Status</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-q</span> <span class="at">-d</span> POWER</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Power management</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-pl</span> <span class="op">&lt;</span>watts<span class="op">&gt;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-pm</span> 1</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Clock control</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-lgc</span> <span class="op">&lt;</span>min<span class="op">&gt;</span>,<span class="op">&lt;</span>max<span class="op">&gt;</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-rgc</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Per-GPU</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">-i</span> <span class="op">&lt;</span>gpu_id<span class="op">&gt;</span> -pl <span class="op">&lt;</span>watts<span class="op">&gt;</span></span></code></pre></div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CPU power (Intel RAPL)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># System power (if available)</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ipmitool</span> sensor reading <span class="st">&quot;System Power&quot;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperature</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="ex">sensors</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/class/thermal/thermal_zone<span class="pp">*</span>/temp</span></code></pre></div>
+<hr />
+<h1 id="appendix-b-glossary">Appendix B: Glossary</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C-state</strong></td>
+<td>CPU idle state; deeper states = more power savings, higher wake
+latency</td>
+</tr>
+<tr>
+<td><strong>P-state</strong></td>
+<td>CPU performance state; controls frequency/voltage while active</td>
+</tr>
+<tr>
+<td><strong>Governor</strong></td>
+<td>Linux kernel policy for CPU frequency scaling</td>
+</tr>
+<tr>
+<td><strong>DVFS</strong></td>
+<td>Dynamic Voltage and Frequency Scaling</td>
+</tr>
+<tr>
+<td><strong>PUE</strong></td>
+<td>Power Usage Effectiveness; ratio of total facility power to IT
+power</td>
+</tr>
+<tr>
+<td><strong>TDP</strong></td>
+<td>Thermal Design Power; maximum sustained power a chip is designed
+for</td>
+</tr>
+<tr>
+<td><strong>EPP</strong></td>
+<td>Energy Performance Preference; Intel P-state tuning parameter</td>
+</tr>
+<tr>
+<td><strong>RAPL</strong></td>
+<td>Running Average Power Limit; Intel power monitoring/capping
+interface</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>This knowledge corpus is maintained by the ZON Radiance
+engineering team and updated as new research and production experience
+becomes available.</em></p>
+<p><strong>Document History</strong> - 2026-03-05 v1.0: Initial
+comprehensive corpus created</p>
+</body>
+</html>
